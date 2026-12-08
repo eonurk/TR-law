@@ -76,3 +76,4 @@ import TRLaw.Gen.Chunk073
 import TRLaw.Gen.Chunk074
 import TRLaw.Gen.Chunk075
 import TRLaw.Gen.Chunk076
+import TRLaw.Bills

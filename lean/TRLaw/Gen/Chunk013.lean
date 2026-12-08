@@ -11,9 +11,9 @@ set_option maxRecDepth 100000
 /-- ORGANİZE SANAYİ BÖLGELERİ KANUNU -/
 def a_K_4562_5 : Act :=
   { id := "K-4562-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2601, 2700, 2800, 2900, 1000100, 1000200, 1000300, 1000400, 1000500, 1000600, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001100, 2001200, 2001300, 2001400, 2001500, 2001600, 2001700],
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2601, 2700, 2800, 2900, 1000100, 1000200, 1000300, 1000400, 1000500, 1000600, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001200, 2001300, 2001400, 2001500, 2001600, 2001700],
     repealed := [],
-    annulled := [] }
+    annulled := [2001100] }
 
 def a_K_4562_5_claims : List Claim := [
   ⟨"CBY-20047114-5 madde 4", 400, .resolves⟩,
@@ -185,8 +185,8 @@ theorem a_K_4629_5_refs_checked : a_K_4629_5.check a_K_4629_5_claims = true := b
 /-- BİREYSEL EMEKLİLİK TASARRUF VE YATIRIM SİSTEMİ KANUNU -/
 def a_K_4632_5 : Act :=
   { id := "K-4632-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2001, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 1000100, 1000200, 2000100, 2000200, 2000300, 2000400, 2000500],
-    repealed := [2000],
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2001, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 1000100, 1000200, 2000100, 2000200, 2000300, 2000400, 2000500],
+    repealed := [],
     annulled := [] }
 
 def a_K_4632_5_claims : List Claim := [
@@ -228,7 +228,7 @@ def a_K_4632_5_claims : List Claim := [
   ⟨"KY-13382-5 madde 2", 2001, .resolves⟩,
   ⟨"KY-13382-5 madde 20", 2200, .resolves⟩,
   ⟨"KY-14956-5 madde 3", 100, .resolves⟩,
-  ⟨"KY-15295-5 madde 3", 2000, .repealed⟩,
+  ⟨"KY-15295-5 madde 3", 2000, .resolves⟩,
   ⟨"KY-16748-5 madde 3", 1000200, .resolves⟩,
   ⟨"KY-16748-5 madde 3", 2000200, .resolves⟩,
   ⟨"KY-16748-5 madde 3", 400, .resolves⟩,
@@ -266,9 +266,9 @@ theorem a_K_4632_5_refs_checked : a_K_4632_5.check a_K_4632_5_claims = true := b
 /-- ŞEKER KANUNU -/
 def a_K_4634_5 : Act :=
   { id := "K-4634-5",
-    inForce := [100, 200, 201, 300, 400, 500, 600, 1100, 1200, 1300, 1400, 1500, 1000100, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001100],
+    inForce := [100, 200, 201, 300, 400, 500, 600, 1100, 1200, 1300, 1400, 1500, 1000100, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700, 2000900, 2001000, 2001100],
     repealed := [700, 800, 900, 1000],
-    annulled := [] }
+    annulled := [2000800] }
 
 def a_K_4634_5_claims : List Claim := [
   ⟨"CBY-4079-5 madde 3", 400, .resolves⟩,
@@ -295,8 +295,8 @@ theorem a_K_4634_5_refs_checked : a_K_4634_5.check a_K_4634_5_claims = true := b
 /-- MİLLÎ SAVUNMA BAKANLIĞI AKARYAKIT İKMAL VE NATO POL TESİSLERİNE İLİŞKİN BAZI DÜZENLEMELER HAKKINDA KANUN -/
 def a_K_4636_5 : Act :=
   { id := "K-4636-5",
-    inForce := [800, 900, 1000, 1100, 1400, 1500, 1600, 1000200],
-    repealed := [100, 200, 300, 400, 500, 600, 700, 1200, 1300, 1000100, 1000300, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700],
+    inForce := [600, 800, 900, 1000, 1100, 1300, 1400, 1500, 1600, 1000200],
+    repealed := [100, 200, 300, 400, 500, 700, 1200, 1000100, 1000300, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700],
     annulled := [] }
 
 def a_K_4636_5_claims : List Claim := [
@@ -498,9 +498,9 @@ theorem a_K_4686_5_refs_checked : a_K_4686_5.check a_K_4686_5_claims = true := b
 /-- KAMU GÖREVLİLERİ SENDİKALARI VE TOPLU SÖZLEŞME KANUNU -/
 def a_K_4688_5 : Act :=
   { id := "K-4688-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3600, 3700, 3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001100, 2001200, 2001300, 2001400, 2001500, 2001600, 2001700],
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3600, 3700, 3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001100, 2001200, 2001300, 2001400, 2001600, 2001700],
     repealed := [3500],
-    annulled := [] }
+    annulled := [2001500] }
 
 def a_K_4688_5_claims : List Claim := [
   ⟨"K-4688-5 madde 21", 2800, .resolves⟩,
@@ -547,15 +547,15 @@ theorem a_K_4691_5_refs_checked : a_K_4691_5.check a_K_4691_5_claims = true := b
 /-- HAZİNEYE AİT TAŞINMAZ MALLARIN DEĞERLENDİRİLMESİ VE KATMA DEĞER VERGİSİ KANUNUNDA DEĞİŞİKLİK YAPILMASI HAKKINDA KANUN -/
 def a_K_4706_5 : Act :=
   { id := "K-4706-5",
-    inForce := [100, 200, 300, 400, 500, 700, 701, 702, 800, 900, 1000, 1000100, 1000200, 1000300, 1000400, 1000500, 1000600, 1000700, 2000100, 2000300, 2000400, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001100, 2001200, 2001300, 2001400, 2001500, 2001600, 2001700, 2001800, 2001900, 2002000, 2002100, 2002200, 2002300, 2002400, 2002500, 2002600, 2002700, 2002800, 2002900, 2003000, 2003100],
+    inForce := [100, 200, 400, 500, 700, 701, 702, 800, 900, 1000, 1000100, 1000200, 1000300, 1000400, 1000500, 1000600, 1000700, 2000100, 2000300, 2000400, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001100, 2001200, 2001300, 2001400, 2001500, 2001600, 2001700, 2001800, 2001900, 2002000, 2002100, 2002200, 2002300, 2002400, 2002500, 2002600, 2002700, 2002800, 2002900, 2003000, 2003100],
     repealed := [600, 2000200],
-    annulled := [] }
+    annulled := [300] }
 
 def a_K_4706_5_claims : List Claim := [
   ⟨"K-2873-5 geçici madde 4", 2002300, .resolves⟩,
   ⟨"K-4706-5 madde 4", 500, .resolves⟩,
   ⟨"K-4706-5 madde 5", 400, .resolves⟩,
-  ⟨"K-4706-5 madde 7", 300, .resolves⟩,
+  ⟨"K-4706-5 madde 7", 300, .annulled⟩,
   ⟨"K-4706-5 madde 7", 400, .resolves⟩,
   ⟨"K-4706-5 madde 7", 500, .resolves⟩,
   ⟨"K-4706-5 ek madde 6", 400, .resolves⟩,
@@ -951,9 +951,9 @@ theorem a_K_4733_5_refs_checked : a_K_4733_5.check a_K_4733_5_claims = true := b
 /-- KAMU İHALE KANUNU -/
 def a_K_4734_5 : Act :=
   { id := "K-4734-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 4700, 4800, 4900, 5000, 5100, 5200, 5300, 5400, 5500, 5600, 5700, 5800, 5900, 6000, 6100, 6200, 6300, 6400, 6500, 6600, 6700, 6800, 6900, 7000, 1000100, 1000200, 1000300, 1000400, 1000500, 1000600, 1000700, 1000800, 1000900, 1001000, 1001100, 1001200, 1001300, 2000100, 2000200, 2000300, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001100, 2001200, 2001300, 2001400, 2001500, 2001600, 2001800, 2001900, 2002000, 2002100],
-    repealed := [2000400, 2001700],
-    annulled := [] }
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 4700, 4800, 4900, 5000, 5100, 5200, 5300, 5400, 5500, 5600, 5700, 5800, 5900, 6000, 6100, 6200, 6300, 6400, 6500, 6600, 6700, 6800, 6900, 7000, 1000100, 1000200, 1000300, 1000400, 1000500, 1000600, 1000700, 1000800, 1000900, 1001000, 1001100, 1001200, 1001300, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600, 2000700, 2000800, 2000900, 2001000, 2001100, 2001200, 2001300, 2001400, 2001500, 2001600, 2001800, 2001900, 2002000],
+    repealed := [2001700],
+    annulled := [2002100] }
 
 def a_K_4734_5_claims : List Claim := [
   ⟨"CBY-10453-5 madde 1", 300, .resolves⟩,
@@ -1186,7 +1186,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"CBY-4416-5 madde 36", 5300, .resolves⟩,
   ⟨"CBY-5203-5 madde 6", 4800, .resolves⟩,
   ⟨"CBY-5203-5 madde 11", 300, .resolves⟩,
-  ⟨"CBY-5203-5 madde 11", 2000400, .repealed⟩,
+  ⟨"CBY-5203-5 madde 11", 2000400, .resolves⟩,
   ⟨"CBY-5738-5 madde 3", 300, .resolves⟩,
   ⟨"CBY-5738-5 madde 3", 1001100, .resolves⟩,
   ⟨"CBY-5738-5 madde 23", 5800, .resolves⟩,
@@ -1438,6 +1438,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"K-4734-5 ek madde 9", 300, .resolves⟩,
   ⟨"K-4734-5 ek madde 11", 300, .resolves⟩,
   ⟨"K-4734-5 geçici madde 3", 6700, .resolves⟩,
+  ⟨"K-4734-5 geçici madde 4", 300, .resolves⟩,
   ⟨"K-4734-5 geçici madde 5", 5300, .resolves⟩,
   ⟨"K-4734-5 geçici madde 6", 5300, .resolves⟩,
   ⟨"K-4734-5 geçici madde 8", 3500, .resolves⟩,
@@ -1446,7 +1447,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"K-4734-5 geçici madde 18", 1100, .resolves⟩,
   ⟨"K-4734-5 geçici madde 19", 2000, .resolves⟩,
   ⟨"K-4734-5 geçici madde 20", 1001100, .resolves⟩,
-  ⟨"K-4734-5 geçici madde 20", 2000400, .repealed⟩,
+  ⟨"K-4734-5 geçici madde 20", 2000400, .resolves⟩,
   ⟨"K-4734-5 madde 69", 5300, .resolves⟩,
   ⟨"K-4734-5 madde 69", 2000100, .resolves⟩,
   ⟨"K-4734-5 madde 69", 2000500, .resolves⟩,
@@ -1459,6 +1460,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"K-4857-5 madde 112", 6200, .resolves⟩,
   ⟨"K-4857-5 madde 112", 1000800, .resolves⟩,
   ⟨"K-4857-5 geçici madde 12", 6200, .resolves⟩,
+  ⟨"K-4904-5 madde 15", 2200, .resolves⟩,
   ⟨"K-5018-5 madde 28", 6200, .resolves⟩,
   ⟨"K-5234-5 geçici madde 6", 2100, .resolves⟩,
   ⟨"K-5275-5 geçici madde 7", 2100, .resolves⟩,
@@ -1487,15 +1489,15 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KHK-375-5 geçici madde 23", 2200, .resolves⟩,
   ⟨"KHK-659-5 madde 5", 2200, .resolves⟩,
   ⟨"KY-10206-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-10206-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-10206-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-10206-5 madde 13", 2100, .resolves⟩,
   ⟨"KY-10206-5 geçici madde 1", 300, .resolves⟩,
-  ⟨"KY-10206-5 geçici madde 1", 2000400, .repealed⟩,
+  ⟨"KY-10206-5 geçici madde 1", 2000400, .resolves⟩,
   ⟨"KY-10312-5 madde 1", 300, .resolves⟩,
   ⟨"KY-10312-5 madde 2", 300, .resolves⟩,
-  ⟨"KY-10312-5 madde 2", 2000400, .repealed⟩,
+  ⟨"KY-10312-5 madde 2", 2000400, .resolves⟩,
   ⟨"KY-10312-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-10312-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-10312-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-10312-5 madde 4", 300, .resolves⟩,
   ⟨"KY-10312-5 madde 6", 300, .resolves⟩,
   ⟨"KY-10312-5 madde 31", 300, .resolves⟩,
@@ -1545,7 +1547,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-12592-5 madde 37", 1700, .resolves⟩,
   ⟨"KY-12661-5 madde 1", 300, .resolves⟩,
   ⟨"KY-12661-5 madde 2", 300, .resolves⟩,
-  ⟨"KY-12661-5 madde 2", 2000400, .repealed⟩,
+  ⟨"KY-12661-5 madde 2", 2000400, .resolves⟩,
   ⟨"KY-12661-5 madde 3", 300, .resolves⟩,
   ⟨"KY-12661-5 madde 6", 300, .resolves⟩,
   ⟨"KY-12661-5 madde 39", 2200, .resolves⟩,
@@ -1564,7 +1566,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-12766-5 geçici madde 2", 4100, .resolves⟩,
   ⟨"KY-12766-5 geçici madde 8", 2100, .resolves⟩,
   ⟨"KY-12851-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-12851-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-12851-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-12851-5 madde 4", 200, .resolves⟩,
   ⟨"KY-12911-5 madde 2", 5300, .resolves⟩,
   ⟨"KY-12911-5 madde 3", 400, .resolves⟩,
@@ -1753,11 +1755,11 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-12919-5 madde 45", 5300, .resolves⟩,
   ⟨"KY-12920-5 madde 2", 5300, .resolves⟩,
   ⟨"KY-13010-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-13010-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-13010-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-13010-5 madde 5", 2700, .resolves⟩,
   ⟨"KY-13240-5 madde 1", 300, .resolves⟩,
   ⟨"KY-13240-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-13240-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-13240-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-13240-5 madde 43", 3400, .resolves⟩,
   ⟨"KY-13791-5 madde 12", 2200, .resolves⟩,
   ⟨"KY-13973-5 madde 112", 300, .resolves⟩,
@@ -1769,7 +1771,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-14563-5 madde 1", 300, .resolves⟩,
   ⟨"KY-14563-5 madde 2", 300, .resolves⟩,
   ⟨"KY-14563-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-14563-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-14563-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-14563-5 madde 12", 2200, .resolves⟩,
   ⟨"KY-14563-5 madde 34", 300, .resolves⟩,
   ⟨"KY-14611-5 madde 19", 2200, .resolves⟩,
@@ -1781,7 +1783,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-14732-5 madde 56", 2200, .resolves⟩,
   ⟨"KY-14732-5 madde 58", 2200, .resolves⟩,
   ⟨"KY-14972-5 madde 2", 300, .resolves⟩,
-  ⟨"KY-14972-5 madde 2", 2000400, .repealed⟩,
+  ⟨"KY-14972-5 madde 2", 2000400, .resolves⟩,
   ⟨"KY-14972-5 madde 10", 300, .resolves⟩,
   ⟨"KY-14972-5 madde 12", 600, .resolves⟩,
   ⟨"KY-14972-5 madde 13", 1000, .resolves⟩,
@@ -1834,7 +1836,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-21415-5 madde 1", 300, .resolves⟩,
   ⟨"KY-21415-5 madde 2", 300, .resolves⟩,
   ⟨"KY-21415-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-21415-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-21415-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-21415-5 madde 6", 300, .resolves⟩,
   ⟨"KY-21415-5 madde 6", 2200, .resolves⟩,
   ⟨"KY-21415-5 madde 15", 2100, .resolves⟩,
@@ -1860,7 +1862,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-34042-5 madde 6", 300, .resolves⟩,
   ⟨"KY-34271-5 madde 1", 300, .resolves⟩,
   ⟨"KY-34271-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-34271-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-34271-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-34271-5 madde 4", 300, .resolves⟩,
   ⟨"KY-34271-5 madde 21", 2100, .resolves⟩,
   ⟨"KY-34271-5 madde 42", 6000, .resolves⟩,
@@ -1875,8 +1877,8 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-34706-5 madde 1", 300, .resolves⟩,
   ⟨"KY-34706-5 madde 2", 300, .resolves⟩,
   ⟨"KY-34706-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-34706-5 madde 3", 2000400, .repealed⟩,
-  ⟨"KY-34706-5 madde 6", 2000400, .repealed⟩,
+  ⟨"KY-34706-5 madde 3", 2000400, .resolves⟩,
+  ⟨"KY-34706-5 madde 6", 2000400, .resolves⟩,
   ⟨"KY-34706-5 madde 9", 300, .resolves⟩,
   ⟨"KY-34706-5 madde 22", 2100, .resolves⟩,
   ⟨"KY-34706-5 madde 23", 2200, .resolves⟩,
@@ -1897,7 +1899,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-38738-5 madde 1", 300, .resolves⟩,
   ⟨"KY-38738-5 madde 2", 300, .resolves⟩,
   ⟨"KY-38738-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-38738-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-38738-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-38738-5 madde 23", 2100, .resolves⟩,
   ⟨"KY-38738-5 madde 23", 300, .resolves⟩,
   ⟨"KY-38738-5 madde 46", 3400, .resolves⟩,
@@ -1906,7 +1908,7 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-38828-5 madde 28", 6200, .resolves⟩,
   ⟨"KY-38971-5 madde 1", 300, .resolves⟩,
   ⟨"KY-38971-5 madde 2", 300, .resolves⟩,
-  ⟨"KY-38971-5 madde 2", 2000400, .repealed⟩,
+  ⟨"KY-38971-5 madde 2", 2000400, .resolves⟩,
   ⟨"KY-38971-5 madde 5", 300, .resolves⟩,
   ⟨"KY-38971-5 madde 12", 1100, .resolves⟩,
   ⟨"KY-38971-5 madde 17", 2100, .resolves⟩,
@@ -1937,13 +1939,13 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-40697-5 madde 4", 300, .resolves⟩,
   ⟨"KY-41095-5 madde 11", 2200, .resolves⟩,
   ⟨"KY-42394-5 madde 1", 300, .resolves⟩,
-  ⟨"KY-42394-5 madde 1", 2000400, .repealed⟩,
+  ⟨"KY-42394-5 madde 1", 2000400, .resolves⟩,
   ⟨"KY-42394-5 madde 2", 300, .resolves⟩,
-  ⟨"KY-42394-5 madde 2", 2000400, .repealed⟩,
+  ⟨"KY-42394-5 madde 2", 2000400, .resolves⟩,
   ⟨"KY-42394-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-42394-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-42394-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-42394-5 madde 4", 300, .resolves⟩,
-  ⟨"KY-42394-5 madde 4", 2000400, .repealed⟩,
+  ⟨"KY-42394-5 madde 4", 2000400, .resolves⟩,
   ⟨"KY-42394-5 madde 5", 500, .resolves⟩,
   ⟨"KY-42394-5 madde 19", 2100, .resolves⟩,
   ⟨"KY-42394-5 madde 20", 2200, .resolves⟩,
@@ -1962,18 +1964,18 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-42515-5 madde 3", 400, .resolves⟩,
   ⟨"KY-42515-5 madde 12", 1700, .resolves⟩,
   ⟨"KY-42515-5 geçici madde 2", 2100, .resolves⟩,
-  ⟨"KY-42560-5 madde 1", 2000400, .repealed⟩,
+  ⟨"KY-42560-5 madde 1", 2000400, .resolves⟩,
   ⟨"KY-42560-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-42560-5 madde 3", 2000400, .repealed⟩,
-  ⟨"KY-42560-5 madde 4", 2000400, .repealed⟩,
+  ⟨"KY-42560-5 madde 3", 2000400, .resolves⟩,
+  ⟨"KY-42560-5 madde 4", 2000400, .resolves⟩,
   ⟨"KY-42560-5 madde 4", 300, .resolves⟩,
-  ⟨"KY-42560-5 madde 5", 2000400, .repealed⟩,
-  ⟨"KY-42560-5 madde 16", 2000400, .repealed⟩,
+  ⟨"KY-42560-5 madde 5", 2000400, .resolves⟩,
+  ⟨"KY-42560-5 madde 16", 2000400, .resolves⟩,
   ⟨"KY-42560-5 madde 36", 2200, .resolves⟩,
   ⟨"KY-42677-5 madde 1", 300, .resolves⟩,
   ⟨"KY-42677-5 madde 2", 300, .resolves⟩,
   ⟨"KY-42677-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-42677-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-42677-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-42677-5 madde 9", 600, .resolves⟩,
   ⟨"KY-42677-5 madde 13", 2200, .resolves⟩,
   ⟨"KY-42677-5 madde 13", 300, .resolves⟩,
@@ -1986,9 +1988,9 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-42779-5 madde 3", 1000, .resolves⟩,
   ⟨"KY-42779-5 madde 6", 1000, .resolves⟩,
   ⟨"KY-43916-5 madde 1", 300, .resolves⟩,
-  ⟨"KY-43916-5 madde 1", 2000400, .repealed⟩,
+  ⟨"KY-43916-5 madde 1", 2000400, .resolves⟩,
   ⟨"KY-43916-5 madde 2", 300, .resolves⟩,
-  ⟨"KY-43916-5 madde 2", 2000400, .repealed⟩,
+  ⟨"KY-43916-5 madde 2", 2000400, .resolves⟩,
   ⟨"KY-43916-5 madde 26", 2200, .resolves⟩,
   ⟨"KY-43916-5 madde 44", 1000, .resolves⟩,
   ⟨"KY-4603-5 madde 2", 300, .resolves⟩,
@@ -2016,16 +2018,16 @@ def a_K_4734_5_claims : List Claim := [
   ⟨"KY-5491-5 madde 2", 300, .resolves⟩,
   ⟨"KY-5491-5 madde 3", 200, .resolves⟩,
   ⟨"KY-5491-5 madde 3", 300, .resolves⟩,
-  ⟨"KY-5491-5 madde 3", 2000400, .repealed⟩,
+  ⟨"KY-5491-5 madde 3", 2000400, .resolves⟩,
   ⟨"KY-5576-5 geçici madde 2", 300, .resolves⟩,
-  ⟨"KY-5576-5 geçici madde 2", 2000400, .repealed⟩,
+  ⟨"KY-5576-5 geçici madde 2", 2000400, .resolves⟩,
   ⟨"KY-5576-5 geçici madde 3", 300, .resolves⟩,
-  ⟨"KY-5576-5 geçici madde 3", 2000400, .repealed⟩,
+  ⟨"KY-5576-5 geçici madde 3", 2000400, .resolves⟩,
   ⟨"KY-5738-5 madde 1", 200, .resolves⟩,
   ⟨"KY-5738-5 madde 3", 200, .resolves⟩,
   ⟨"KY-9346-5 madde 1", 300, .resolves⟩,
   ⟨"KY-9346-5 madde 2", 300, .resolves⟩,
-  ⟨"KY-9346-5 madde 2", 2000400, .repealed⟩,
+  ⟨"KY-9346-5 madde 2", 2000400, .resolves⟩,
   ⟨"KY-9346-5 madde 53", 1000, .resolves⟩,
   ⟨"KY-9346-5 madde 53", 1100, .resolves⟩,
   ⟨"KY-9346-5 madde 53", 1700, .resolves⟩,
@@ -2313,9 +2315,9 @@ theorem a_K_474_5_refs_checked : a_K_474_5.check a_K_474_5_claims = true := by d
 /-- MALİ SEKTÖRE OLAN BORÇLARIN YENİDEN YAPILANDIRILMASI VE BAZI KANUNLARDA DEĞİŞİKLİK YAPILMASI HAKKINDA KANUN -/
 def a_K_4743_5 : Act :=
   { id := "K-4743-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 2000100, 2000200, 2000300],
+    inForce := [100, 200, 300, 400, 500, 600, 800, 900, 2000100, 2000200, 2000300],
     repealed := [],
-    annulled := [] }
+    annulled := [700] }
 
 def a_K_4743_5_claims : List Claim := [
   ⟨"K-4743-5 geçici madde 1", 100, .resolves⟩,

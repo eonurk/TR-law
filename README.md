@@ -2,15 +2,16 @@
 
 This tool reads the in-force Turkish legislation and resolves every reference one provision makes to another, at the level of
 article (*madde*), paragraph (*fıkra*), clause (*bent*) and sub-clause. It reports references that point at nothing, at repealed
-text or at repealed laws, and names of institutions that no longer exist. Each finding is traced to the amendment that wrote the citing
+or annulled text or at repealed laws, and names of institutions that no longer exist. Each finding is traced to the amendment that wrote the citing
 text and to the act that removed its target. Each reference verdict is then re-checked by the Lean 4 kernel.
 
 The findings are in [`out/REPORT.md`](out/REPORT.md). The machine-readable list is in `out/findings.jsonl`.
 
-This is step 1 of a larger plan:
+The plan has three steps:
 
-1. **A proved reference layer** (this repository).
-2. **Bill linting:** run the same checks on a draft law against the corpus before it is enacted.
+1. **A proved reference layer:** done; see below.
+2. **Bill linting:** run the same checks on a law's amendments against the corpus before they take effect. Done for
+   laws adopted by the Assembly; see [`out/BILLS.md`](out/BILLS.md) and [Bill linting](#bill-linting).
 3. **A rules layer:** read the obligations and conditions in each provision and look for logical conflicts.
 
 ## Corpus
@@ -49,6 +50,18 @@ python -m trlaw.leangen             # lean/TRLaw/Gen/*.lean
 python -m trlaw.report              # out/REPORT.md
 ```
 
+Bill linting (step 2):
+
+```bash
+python -m trlaw.billfetch laws --since 01.01.2024   # data/bills/law-NNNN.htm from tbmm.gov.tr
+python -m trlaw.billcheck backtest                  # out/bill_backtest.json: parser vs the corpus's amendment marks
+python -m trlaw.billcheck pending                   # lint every law the corpus has not absorbed: out/bills/
+python -m trlaw.billcheck lint 7599                 # one law: out/bills/law-7599.json
+python -m trlaw.billlean 7599                       # lean/TRLaw/Bills/L7599.lean
+(cd lean && lake build)
+python -m trlaw.billreport                          # out/BILLS.md
+```
+
 Lean 4.36 is pinned in `lean/lean-toolchain`; there are no Lean dependencies beyond core.
 
 ## How it works
@@ -63,7 +76,9 @@ grouped headers ("MADDE 38 – 43 – (Mülga …)", "MADDE 4 ila 12 – (… ye
 - annulled by the Constitutional Court (*iptal*);
 - merged into another act (*işlenmiştir*).
 
-Status comes from the inline annotations, read in order, so "Mülga …; Yeniden düzenleme …" counts as in force. The parser also
+Status comes from the inline annotations, read in order, so "Mülga …; Yeniden düzenleme …" (or "İptal: …, Yeniden
+düzenleme: …") counts as in force. An annotation that names a part ("İptal birinci fıkra: …", "Mülga ibare: …") removes only that
+part. An article with nothing left in force is gone, whatever its header names. The parser also
 separates out text that belongs to other acts or to no article:
 
 - appendices of provisions that could not be merged ("… İŞLENEMEYEN HÜKÜMLER");
@@ -114,6 +129,54 @@ theorem a_K_5510_5_refs_checked : a_K_5510_5.check a_K_5510_5_claims = true := b
 `Lean.ofReduceBool`, so the compiler is not trusted. The Lean side proves the verdicts follow from the article tables; it does not
 prove the parser read the tables correctly from the HTML. That part rests on the hand checks in the report.
 
+## Bill linting
+
+**Reading a law** (`trlaw/bill.py`). An amending law is a list of articles, and each sentence of an amending article names a
+place and a verb:
+
+> 5510 sayılı Kanunun 60 ıncı maddesinin birinci fıkrasının (g) bendinde yer alan “…” ibaresi “…” şeklinde değiştirilmiştir.
+
+The parser masks quoted wording and act namings, then reads the rest as tokens. Places are act, madde, fıkra, bent, alt bent, a
+definition named by its term, paragraph, sentence, title, section and annex. Verbs are *eklenmiş*, *değiştirilmiş*,
+*yürürlükten kaldırılmış*, *çıkarılmış*, *yeniden düzenlenmiş* and *teselsül ettirilmiş*. Positions are "… sonra gelmek üzere",
+*başına* and *sonuna*. The parser also handles:
+
+- coordination ("(c) bendi ile yedinci cümlesi") and relabelling ("mevcut (f) bendi (g) bendi olarak");
+- anaphors ("aynı fıkranın", "bu cümleden sonra");
+- list scopes ("… Kanununun; a) … b) …");
+- verbs shared by the items of a list.
+
+Each operation gets the quoted blocks that are its new text, matched by their printed labels ("GEÇİCİ MADDE 114-", "(3)", "ğ)").
+
+**Backtest.** Consolidated amendments carry a mark naming the law and its article ("Değişik: …-7566/9 md."). For the 2026 laws
+the corpus has absorbed, `billcheck backtest` checks the parsed operations against those marks, both ways.
+
+**Checks** (`trlaw/billcheck.py`). Before the bill, every operation is checked against the corpus. Its target must exist and be in
+force, or be repealed if it says so. Its quoted wording must occur in the place named, and its anchor must be there. Added article
+numbers must be free and follow on, and added bent letters must follow the fıkra's own lettering: older acts skip ç, ğ, ı, ö, ş and ü.
+The operations are then applied to a positional model of the amended articles. Inserting a fıkra moves the later ones down, and
+repealing one keeps its place. Two things are checked against the model:
+
+- references in the bill's new text;
+- every reference already in the corpus into what the bill changes. One that now points at a repealed provision, or at a
+  different fıkra under the same number, is reported.
+
+A law that has left no mark in the corpus has not been consolidated, so the corpus is still its pre-bill state; those are the laws
+`billcheck pending` lints.
+
+**Lean** (`lean/TRLaw/BillKernel.lean`). An act is a list of articles, an article a list of fıkras, a fıkra a list of bents, each with
+a status. Places are positions. `Op` is the set of structural steps, `applyAll` runs them, `check` recomputes claimed verdicts and
+`check_sound` proves what a passing check means. `Op.frame` proves that a step on one act leaves the others alone. For each law,
+`trlaw/billlean.py` writes the acts as the corpus has them (`pre`), the bill's steps (`ops`) and three theorems, all proved with
+`decide +kernel`:
+
+- the claims the operations rest on hold before the bill;
+- the claims about the new text hold after it;
+- the claims about existing references hold before and after it.
+
+The steps are first replayed in a Python mirror of the kernel, so a disagreement with the linter is reported with names, not
+as a failed `decide`.
+
 ## Limits
 
 - **Editorial texts.** The consolidated texts are the editors' rendering, not the Resmî Gazete originals. A missing provision can
@@ -136,8 +199,16 @@ trlaw/refs.py      reference extraction and scope rules
 trlaw/check.py     resolution and findings
 trlaw/leangen.py   Lean module generator
 trlaw/report.py    out/REPORT.md
-lean/TRLaw/Kernel.lean   hand-written kernel and soundness lemma
-lean/TRLaw/Gen/          generated tables, claims, theorems
+trlaw/billfetch.py law texts and committee reports from tbmm.gov.tr
+trlaw/bill.py      law text -> amending operations
+trlaw/billcheck.py backtest, lint, post-bill model
+trlaw/billlean.py  Lean module generator for one law
+trlaw/billreport.py out/BILLS.md
+lean/TRLaw/Kernel.lean      hand-written kernel and soundness lemma
+lean/TRLaw/BillKernel.lean  hand-written bill kernel: structure, steps, lookups, soundness
+lean/TRLaw/Gen/             generated tables, claims, theorems
+lean/TRLaw/Bills/           generated per-law modules
 data/index/        listing snapshot (raw texts and parses are not committed)
-out/               findings, stats, redirect clauses, report
+data/bills/        law texts from tbmm.gov.tr
+out/               findings, stats, redirect clauses, report; bill results in out/bills/ and out/BILLS.md
 ```

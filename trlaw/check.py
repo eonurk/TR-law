@@ -426,6 +426,10 @@ def run(verbose: bool = False):
                             stats["range_inner_gone"] += 1
                             continue
                         rec = {"src": aid, "src_art": art["code"], "tgt": tgt_id, "code": code}
+                        if len(r.codes) == 1 and (r.fikra or r.bent):
+                            # sub-article level, for bill impact analysis (trlaw.billcheck)
+                            rec["fikra"], rec["bent"] = r.fikra, r.bent
+                        rec["src_fikra"] = u["fikra"]
                         if ta is None:
                             if code in C.loose.get(tgt_id, set()):
                                 stats["parse_suspect"] += 1
@@ -588,9 +592,12 @@ def check_sub(findings, stats, base, act, art, u, ta, fikra, bent, relative, ref
             stats["repealed_by_citing_act"] += 1
             return
         if not live and not (relative and fikra == u["fikra"]):
+            rem = next(({"removed_by": removed_label(a), "date": a.get("date"), "how": a["label"]}
+                        for x in ta["units"] if x["fikra"] == fikra
+                        for a in x.get("annotations") or [] if a["kind"] in ("mulga", "iptal")), None)
             findings.append({**base, "kind": "ref_to_repealed_fikra", "target_act": base.get("target_act", act["id"]),
                              "target": ta["label"], "fikra_cited": fikra, "relative": relative,
-                             "provenance": unit_provenance(act, art, u)})
+                             "provenance": unit_provenance(act, art, u), "removal": rem})
             stats["ref_to_repealed_fikra"] += 1
             return
     if bent and len(bent) == 2:

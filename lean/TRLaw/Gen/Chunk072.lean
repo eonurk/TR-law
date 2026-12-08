@@ -8,6 +8,42 @@ open TRLaw
 -- long codes (TTK, 1,535 articles) nest deeper than the default limit
 set_option maxRecDepth 100000
 
+/-- KARAYOLLARI TRAFİK YÖNETMELİĞİ -/
+def a_KY_8182_5 : Act :=
+  { id := "KY-8182-5",
+    inForce := [100, 200, 300, 400, 500, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 3000, 5300, 6000, 6200, 6300, 6400, 6500, 6600, 6700, 6800, 7500, 7600, 7900, 8000, 8100, 8200, 8300, 8400, 8500, 8600, 8700, 8800, 8900, 9000, 9100, 9200, 9300, 9400, 9500, 9600, 9700, 9800, 9900, 10000, 10100, 10200, 10300, 10400, 10500, 10600, 10700, 10800, 10900, 11000, 11100, 11200, 11300, 11400, 11500, 11600, 11700, 11800, 11900, 12000, 12100, 12200, 12300, 12400, 12500, 12600, 12700, 12800, 12900, 13000, 13100, 13200, 13300, 13500, 13600, 13700, 13800, 13900, 14000, 14200, 14300, 14400, 14500, 14600, 14700, 14800, 14900, 15000, 15100, 15200, 15300, 15400, 15500, 15600, 15700, 15800, 15900, 16000, 16100, 16200, 16300, 16400, 16500, 16600, 16700, 16800, 16900, 17000, 17100, 17200, 17300, 17400, 17600, 17700, 17800, 17900, 18000, 18100, 18200, 1000100, 1000200, 1000300, 1000400, 2000300, 2000400, 2000700, 2000800, 2001000, 2001100, 2001200, 2001300],
+    repealed := [600, 700, 800, 900, 2800, 2900, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 4700, 4800, 4900, 5000, 5100, 5101, 5200, 5400, 5500, 5600, 5700, 5800, 5900, 6100, 6900, 7000, 7100, 7200, 7300, 7400, 7700, 7800, 13400, 14100, 17500, 2000100, 2000200, 2000500, 2000600, 2000900],
+    annulled := [] }
+
+def a_KY_8182_5_claims : List Claim := [
+  ⟨"KY-8182-5 madde 10", 12300, .resolves⟩,
+  ⟨"KY-8182-5 madde 27", 2600, .resolves⟩,
+  ⟨"KY-8182-5 madde 64", 12500, .resolves⟩,
+  ⟨"KY-8182-5 madde 66", 12800, .resolves⟩,
+  ⟨"KY-8182-5 madde 80", 2000800, .resolves⟩,
+  ⟨"KY-8182-5 madde 80", 8000, .resolves⟩,
+  ⟨"KY-8182-5 madde 83", 8700, .resolves⟩,
+  ⟨"KY-8182-5 madde 87", 7600, .resolves⟩,
+  ⟨"KY-8182-5 madde 92", 8800, .resolves⟩,
+  ⟨"KY-8182-5 madde 94", 9500, .resolves⟩,
+  ⟨"KY-8182-5 madde 94", 13800, .resolves⟩,
+  ⟨"KY-8182-5 madde 101", 10000, .resolves⟩,
+  ⟨"KY-8182-5 madde 125", 13300, .resolves⟩,
+  ⟨"KY-8182-5 madde 125", 5300, .resolves⟩,
+  ⟨"KY-8182-5 madde 125", 12800, .resolves⟩,
+  ⟨"KY-8182-5 madde 136", 13400, .repealed⟩,
+  ⟨"KY-8182-5 madde 155", 15400, .resolves⟩,
+  ⟨"KY-8182-5 madde 156", 15400, .resolves⟩,
+  ⟨"KY-8182-5 madde 161", 700, .repealed⟩,
+  ⟨"KY-8182-5 madde 161", 800, .repealed⟩,
+  ⟨"KY-8182-5 geçici madde 4", 15000, .resolves⟩,
+  ⟨"KY-8182-5 geçici madde 7", 12200, .resolves⟩,
+  ⟨"KY-8182-5 geçici madde 8", 8000, .resolves⟩,
+  ⟨"KY-8182-5 geçici madde 10", 7600, .resolves⟩
+]
+
+theorem a_KY_8182_5_refs_checked : a_KY_8182_5.check a_KY_8182_5_claims = true := by decide +kernel
+
 /-- YAKALAMA, GÖZALTINA ALMA VE İFADE ALMA YÖNETMELİĞİ -/
 def a_KY_8197_5 : Act :=
   { id := "KY-8197-5",
@@ -117,8 +153,8 @@ theorem a_KY_8315_5_refs_checked : a_KY_8315_5.check a_KY_8315_5_claims = true :
 /-- KORUMA, UYGULAMA VE DENETİM BÜROLARI, PROJE BÜROLARI İLE EĞİTİM BİRİMLERİNİN KURULUŞ, İZİN, ÇALIŞMA USUL VE ESASLARINA DAİR YÖNETMELİK -/
 def a_KY_8323_5 : Act :=
   { id := "KY-8323-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1300, 1400, 1500, 1600, 1700, 1800],
-    repealed := [1200],
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800],
+    repealed := [],
     annulled := [] }
 
 def a_KY_8323_5_claims : List Claim := [
@@ -871,8 +907,8 @@ theorem a_KY_9190_5_refs_checked : a_KY_9190_5.check a_KY_9190_5_claims = true :
 /-- EMNİYET TEŞKİLATI KANTİN YÖNETMELİĞİ -/
 def a_KY_9196_5 : Act :=
   { id := "KY-9196-5",
-    inForce := [100, 200, 201, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 2000100],
-    repealed := [2300],
+    inForce := [100, 200, 201, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 2000100],
+    repealed := [],
     annulled := [] }
 
 def a_KY_9196_5_claims : List Claim := [
@@ -984,19 +1020,5 @@ def a_KY_9262_5_claims : List Claim := [
 ]
 
 theorem a_KY_9262_5_refs_checked : a_KY_9262_5.check a_KY_9262_5_claims = true := by decide +kernel
-
-/-- 3290 SAYILI KANUN İLE BAZI MADDELERİ DEĞİŞTİRİLEN VE BAZI MADDELER EKLENEN 2981 SAYILI KANUN GEREĞİNCE KURULAN FONUN HARCAMA ESASLARINI DÜZENLEYEN YÖN -/
-def a_KY_9263_5 : Act :=
-  { id := "KY-9263-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1400, 1500, 1600, 1700, 1800, 1900],
-    repealed := [1300],
-    annulled := [] }
-
-def a_KY_9263_5_claims : List Claim := [
-  ⟨"KY-9263-5 madde 6", 500, .resolves⟩,
-  ⟨"KY-9263-5 madde 8", 500, .resolves⟩
-]
-
-theorem a_KY_9263_5_refs_checked : a_KY_9263_5.check a_KY_9263_5_claims = true := by decide +kernel
 
 end TRLaw.Gen

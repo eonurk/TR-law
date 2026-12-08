@@ -1,9 +1,10 @@
 {
- "acts": 3056,
+ "acts": 3057,
  "modules": 77,
  "claims": {
-  "resolves": 51015,
-  "repealed": 914
+  "resolves": 51076,
+  "repealed": 837,
+  "annulled": 63
  },
- "claims_total": 51929
+ "claims_total": 51976
 }

@@ -70,7 +70,8 @@ HEADER_BARE = re.compile(
     r"^(?P<kind>EK\s+GEÇİCİ|Ek\s+Geçici|EK|Ek|GEÇİCİ|Geçici|MÜKERRER|Mükerrer)?\s*(?:MADDE|Madde)\s*(?P<first>" + _NUM + r")\s*$"
 )
 
-ANN_KEYS = r"(?:Değişik|Ek|Mülga|İptal|Yeniden\s+düzenleme|Mükerrer|Yürürlükten\s+kaldırma)"
+# the editors also write "Yeniden Düzenleme", "Yeniden düzenlenen bent", "Yeniden Düzenlenme"
+ANN_KEYS = r"(?:Değişik|Ek|Mülga|İptal|Yeniden\s+[Dd]üzenle\w*|Mükerrer|Yürürlükten\s+[Kk]aldır\w*)"
 ANN_PREFIX = r"(?:Başlığı(?:yla|\s+ile)?\s+[Bb]irlikte\s+)?"  # "(Başlığı ile Birlikte Değişik:RG-…)"
 ANNOTATION = re.compile(r"\(\s*(?P<label>" + ANN_PREFIX + ANN_KEYS + r"[^():]{0,80}?)\s*:\s*(?P<body>[^()]{0,400}?)\)")
 # "29/6/2005 – 5377/2 md."  or "2/7/2018-KHK-703/41 md."
@@ -194,7 +195,8 @@ def parse_num(s: str) -> tuple[int, int]:
 def parse_annotation(m: re.Match) -> Annotation:
     label = " ".join(m.group("label").split())
     body = m.group("body")
-    low = re.sub(r"^başlığı\S*\s+(?:ile\s+)?birlikte\s+", "", label.lower())
+    # str.lower() turns "İ" into "i" + U+0307, which "(İptal: …)" never matched
+    low = re.sub(r"^başlığı\S*\s+(?:ile\s+)?birlikte\s+", "", label.replace("İ", "i").replace("I", "ı").lower())
     if low.startswith("mülga") or low.startswith("yürürlükten"):
         kind = "mulga"
     elif low.startswith("iptal"):
@@ -225,7 +227,9 @@ def parse_annotation(m: re.Match) -> Annotation:
     return a
 
 
-ANN_SPLIT = re.compile(r";\s*(?=" + ANN_KEYS + r"[^():]{0,80}?\s*:)")
+# "; " or ", " before the next event: "(İptal: Anayasa Mahkemesinin … Kararı ile,
+# Yeniden düzenleme: 18/5/1994 - KHK-527/8 md.)"
+ANN_SPLIT = re.compile(r"[;,]\s*(?=" + ANN_KEYS + r"[^():]{0,80}?\s*:)")
 
 
 def strip_annotations(text: str) -> tuple[str, list[Annotation]]:
@@ -239,6 +243,17 @@ def strip_annotations(text: str) -> tuple[str, list[Annotation]]:
             anns.append(parse_annotation(pm) if pm else parse_annotation(m))
     out = ANNOTATION.sub(" ", text)
     return " ".join(out.split()), anns
+
+
+# what an annotation's label names beyond its event: "(İptal birinci fıkra: …)",
+# "(Mülga ibare: …)". PART: not the whole article; SUBPART: not the whole unit
+PART = re.compile(r"fıkra|bent|cümle|ibare|paragraf|tanım|cetvel|liste|tablo|kısım|bölüm")
+SUBPART = re.compile(r"cümle|ibare|paragraf|tanım|cetvel|liste|tablo")
+
+
+def ann_rest(a: Annotation) -> str:
+    low = re.sub(r"^başlığı\S*\s+(?:ile\s+)?birlikte\s+", "", a.label.replace("İ", "i").replace("I", "ı").lower())
+    return re.sub(r"^(?:değişik|ek|mülga|iptal|yeniden\s+düzenle\w*|mükerrer|yürürlükten\s+kaldır\w*)\s*", "", low)
 
 
 def removed_status(anns: list[Annotation]) -> str | None:
@@ -258,6 +273,15 @@ def only_status(text_wo_ann: str) -> bool:
     t = re.sub(r"[\s.,;:…\-–—‒]+", " ", text_wo_ann)
     t = re.sub(r"^\s*\d{1,3}\s*$", "", t)  # an unlinked footnote number
     return len(t.strip()) == 0
+
+
+# "GEÇİCİ MADDE l8 –", "Madde 4l7 –": the editors typed a letter for the digit 1
+DIGIT_TYPO = re.compile(r"^((?:(?:EK|Ek)\s+)?(?:(?:GEÇİCİ|Geçici|EK|Ek|MÜKERRER|Mükerrer)\s+)?(?:MADDE|Madde)\s*)"
+                        r"(?=[lI\d]*\d)([lI\d]*[lI][lI\d]*)(?=\s*[-–—])")
+
+
+def digit_typos(t: str) -> str:
+    return DIGIT_TYPO.sub(lambda m: m.group(1) + m.group(2).replace("l", "1").replace("I", "1"), t)
 
 
 def is_heading(p: Para) -> bool:
@@ -286,6 +310,19 @@ def parse_footnote(text: str) -> dict:
     if v:
         d["verb"] = v.group(1).lower()
     return d
+
+
+def settle_status(a: Article) -> None:
+    """An article with nothing left in force is gone, even when its header
+    names parts: "Madde 17 – (İptal birinci fıkra: …) (Ek fıkra: …) (İptal
+    ikinci fıkra: …)". It takes the status of its last removed part."""
+    if a.status != "in_force" or not a.units:
+        return
+    if any(u.status in ("in_force", "processed") and not only_status(u.text) for u in a.units):
+        return
+    removed = [u.status for u in a.units if u.status in ("mulga", "iptal")]
+    if removed:
+        a.status = removed[-1]
 
 
 def merge_bent_continuations(a: Article) -> None:
@@ -416,7 +453,7 @@ def parse_act(meta: dict, html: str) -> dict:
                 cur_bent = None
         status = "in_force"
         if only_status(body) and anns:
-            status = removed_status(anns) or "in_force"
+            status = removed_status([a for a in anns if not SUBPART.search(ann_rest(a))]) or "in_force"
         cur.units.append(Unit(
             text=body, fikra=cur_fikra, bent=cur_bent if (bm or am or fm) else None, alt=alt,
             status=status, annotations=anns, footnotes=p.footnotes, in_table=p.in_table,
@@ -430,7 +467,7 @@ def parse_act(meta: dict, html: str) -> dict:
     appendix: list[dict] = []
     main_articles = articles
     for p in paras:
-        t = p.text
+        t = digit_typos(p.text)
         # The consolidated text ends with provisions of *other* (amending)
         # acts that could not be merged in ("... KANUNA İŞLENEMEYEN
         # HÜKÜMLER"), then a table of amendment dates. In those provisions
@@ -549,9 +586,10 @@ def parse_act(meta: dict, html: str) -> dict:
             body, anns = strip_annotations(remainder)
             label = code_label(code) + (" (numarasız)" if unnumbered else "")
             status = "in_force"
+            whole = [a for a in anns if not PART.search(ann_rest(a))]
             if only_status(body):
-                if removed_status(anns):
-                    status = removed_status(anns)
+                if removed_status(whole):
+                    status = removed_status(whole)
                 elif re.search(r"yer(?:ler)?ine\s+işlenmiştir|ilgili\s+olup", remainder):
                     status = "processed"
             if re.search(r"yer(?:ler)?ine\s+işlenmiştir", remainder):
@@ -572,8 +610,17 @@ def parse_act(meta: dict, html: str) -> dict:
                     cur.fikra_explicit = True
                 add_unit(cur, remainder, p, None)
             elif body or anns:
-                # status-only header: keep a unit so provenance is preserved
-                cur.units.append(Unit(text=body, fikra=None, bent=None, alt=None, status=status,
+                # status-only header: keep a unit so provenance is preserved. "Madde 14 –
+                # (İptal birinci fıkra: …)" names a fıkra: that one is gone, the article is not
+                fo = FIKRA_ANN.match(remainder.strip())
+                n_ann = fikra_ordinal(fo.group("o")) if fo and status == "in_force" else None
+                if n_ann:
+                    fikra_counter = n_ann
+                    cur_fikra = n_ann
+                    status_u = removed_status(anns) or "in_force"
+                else:
+                    status_u = status
+                cur.units.append(Unit(text=body, fikra=n_ann, bent=None, alt=None, status=status_u,
                                       annotations=anns, footnotes=p.footnotes))
             continue
         if is_heading(p):
@@ -593,6 +640,7 @@ def parse_act(meta: dict, html: str) -> dict:
     articles = main_articles
     for a in articles:
         merge_bent_continuations(a)
+        settle_status(a)
     for ap in appendix:
         ap["articles"] = [asdict(a) for a in ap.pop("_arts")]
 

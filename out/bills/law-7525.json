@@ -1,0 +1,87 @@
+{
+ "law": "7525",
+ "title": "AVRUPA KONSEYİ İMTİYAZ VE MUAFİYETLERİ UMUMÎ ANLAŞMASINA EK ÜÇÜNCÜ PROTOKOLÜN ONAYLANMASINA DAİR 29/8/1961 TARİHLİ VE 358 SAYILI KANUNA EK KANUNDA DEĞİŞİKLİK YAPILMASI HAKKINDA KANUN",
+ "accepted": "28/7/2024",
+ "acts": [
+  {
+   "cited": "11/7/1972 tarihli ve 1608 sayılı Avrupa Konseyi İmtiyaz ve Muafiyetleri Umumî Anlaşmasına ek Üçüncü Protokolün onaylanmasına dair 29/8/1961 tarihli ve 358 sayılı Kanuna Ek Kanunun",
+   "act": null,
+   "status": "not_in_corpus"
+  }
+ ],
+ "ops": [
+  {
+   "bill_article": 1,
+   "item": "",
+   "verb": "amend",
+   "act": null,
+   "place": "madde 1 / fıkra 1 / cümle 1",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "100 527 000 ECU’ya"
+   ],
+   "new": [
+    "689 600 000 Avro’ya"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 1,
+   "item": "",
+   "verb": "amend",
+   "act": null,
+   "place": "madde 1 / fıkra 1 / cümle 2",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "Bakanlar Kurulu"
+   ],
+   "new": [
+    "Cumhurbaşkanı"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 2,
+   "item": "",
+   "verb": "amend",
+   "act": null,
+   "place": "madde 3",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "Bakanlar Kurulu"
+   ],
+   "new": [
+    "Cumhurbaşkanı"
+   ],
+   "object": null,
+   "blocks": []
+  }
+ ],
+ "steps": [],
+ "findings": [
+  {
+   "kind": "act_unresolved",
+   "severity": "info",
+   "message": "11/7/1972 tarihli ve 1608 sayılı Avrupa Konseyi İmtiyaz ve Muafiyetleri Umumî Anlaşmasına ek Üçüncü Protokolün onaylanmasına dair 29/8/1961 tarihli ve 358 sayılı Kanuna Ek Kanunun: not_in_corpus",
+   "cited": "11/7/1972 tarihli ve 1608 sayılı Avrupa Konseyi İmtiyaz ve Muafiyetleri Umumî Anlaşmasına ek Üçüncü Protokolün onaylanmasına dair 29/8/1961 tarihli ve 358 sayılı Kanuna Ek Kanunun"
+  }
+ ],
+ "pre_claims": [],
+ "newtext_refs": [],
+ "impact": [],
+ "stats": {
+  "ops": 3,
+  "ops_act_unresolved": 3
+ },
+ "by_severity": {
+  "info": 1
+ },
+ "by_kind": {
+  "act_unresolved": 1
+ }
+}

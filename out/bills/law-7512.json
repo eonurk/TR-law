@@ -1,0 +1,113 @@
+{
+ "law": "7512",
+ "title": "DIŞİŞLERİ TEŞKİLATINI GÜÇLENDİRME VAKFI KANUNU",
+ "accepted": "30/5/2024",
+ "acts": [
+  {
+   "cited": "31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun",
+   "act": "K-5510-5",
+   "status": "ok"
+  }
+ ],
+ "ops": [
+  {
+   "bill_article": 9,
+   "item": "(1)",
+   "verb": "add",
+   "act": "K-5510-5",
+   "place": "ek madde 20 / fıkra 1",
+   "anchor": [
+    "ibare",
+    "Türk Arkeoloji ve Kültürel Miras Vakfı,"
+   ],
+   "where": "after",
+   "old": [],
+   "new": [
+    "Dışişleri Teşkilatını Güçlendirme Vakfı,"
+   ],
+   "object": null,
+   "blocks": []
+  }
+ ],
+ "steps": [
+  {
+   "op": 0,
+   "act": "K-5510-5",
+   "steps": []
+  }
+ ],
+ "findings": [
+  {
+   "kind": "target_missing",
+   "severity": "error",
+   "message": "ek madde 20 fıkra 1 not in K-5510-5",
+   "bill_article": 9,
+   "item": "(1)",
+   "verb": "add",
+   "act": "K-5510-5",
+   "act_title": "SOSYAL SİGORTALAR VE GENEL SAĞLIK SİGORTASI KANUNU",
+   "place": "ek madde 20 / fıkra 1",
+   "clause": "31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun ek 20 nci maddesinin birinci fıkrasına “Türk Arkeoloji ve Kültürel Miras Vakfı,” ibaresinden sonra gelmek üzere “Dışişleri Teşkilatını Güçlendirme Vakfı,” ibaresi eklenmiştir.",
+   "missing": [
+    "ek madde 20 fıkra 1"
+   ]
+  },
+  {
+   "kind": "target_repealed",
+   "severity": "error",
+   "message": "ek madde 20 (iptal): the bill amends text that is no longer in force",
+   "bill_article": 9,
+   "item": "(1)",
+   "verb": "add",
+   "act": "K-5510-5",
+   "act_title": "SOSYAL SİGORTALAR VE GENEL SAĞLIK SİGORTASI KANUNU",
+   "place": "ek madde 20 / fıkra 1",
+   "clause": "31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun ek 20 nci maddesinin birinci fıkrasına “Türk Arkeoloji ve Kültürel Miras Vakfı,” ibaresinden sonra gelmek üzere “Dışişleri Teşkilatını Güçlendirme Vakfı,” ibaresi eklenmiştir.",
+   "gone": [
+    "ek madde 20 (iptal)"
+   ]
+  },
+  {
+   "kind": "anchor_missing",
+   "severity": "error",
+   "message": "anchor “Türk Arkeoloji ve Kültürel Miras Vakfı,” not in the place named",
+   "bill_article": 9,
+   "item": "(1)",
+   "verb": "add",
+   "act": "K-5510-5",
+   "act_title": "SOSYAL SİGORTALAR VE GENEL SAĞLIK SİGORTASI KANUNU",
+   "place": "ek madde 20 / fıkra 1",
+   "clause": "31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun ek 20 nci maddesinin birinci fıkrasına “Türk Arkeoloji ve Kültürel Miras Vakfı,” ibaresinden sonra gelmek üzere “Dışişleri Teşkilatını Güçlendirme Vakfı,” ibaresi eklenmiştir.",
+   "anchor": "Türk Arkeoloji ve Kültürel Miras Vakfı,"
+  }
+ ],
+ "pre_claims": [
+  {
+   "op": 0,
+   "bill_article": 9,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-5510-5",
+   "code": 1002000,
+   "fk": 1,
+   "bent": 0,
+   "what": "target",
+   "verdict": "annulled"
+  }
+ ],
+ "newtext_refs": [],
+ "impact": [],
+ "stats": {
+  "ops": 1
+ },
+ "by_severity": {
+  "error": 3
+ },
+ "by_kind": {
+  "target_missing": 1,
+  "target_repealed": 1,
+  "anchor_missing": 1
+ }
+}

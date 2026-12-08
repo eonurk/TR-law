@@ -8,6 +8,20 @@ open TRLaw
 -- long codes (TTK, 1,535 articles) nest deeper than the default limit
 set_option maxRecDepth 100000
 
+/-- 3290 SAYILI KANUN İLE BAZI MADDELERİ DEĞİŞTİRİLEN VE BAZI MADDELER EKLENEN 2981 SAYILI KANUN GEREĞİNCE KURULAN FONUN HARCAMA ESASLARINI DÜZENLEYEN YÖN -/
+def a_KY_9263_5 : Act :=
+  { id := "KY-9263-5",
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1400, 1500, 1600, 1700, 1800, 1900],
+    repealed := [1300],
+    annulled := [] }
+
+def a_KY_9263_5_claims : List Claim := [
+  ⟨"KY-9263-5 madde 6", 500, .resolves⟩,
+  ⟨"KY-9263-5 madde 8", 500, .resolves⟩
+]
+
+theorem a_KY_9263_5_refs_checked : a_KY_9263_5.check a_KY_9263_5_claims = true := by decide +kernel
+
 /-- SAHTE BANKNOTLARIN İNCELENMESİ VE DEĞERLENDİRİLMESİNDE UYULACAK USUL VE ESASLAR HAKKINDA YÖNETMELİK -/
 def a_KY_9270_5 : Act :=
   { id := "KY-9270-5",
@@ -203,8 +217,8 @@ theorem a_KY_9415_5_refs_checked : a_KY_9415_5.check a_KY_9415_5_claims = true :
 /-- SIVILAŞTIRILMIŞ PETROL GAZLARI (LPG) PİYASASI LİSANS YÖNETMELİĞİ -/
 def a_KY_9433_5 : Act :=
   { id := "KY-9433-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 900, 1000, 1100, 1200, 1201, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3600, 3700, 3900, 4000, 4100, 4200, 4400, 4500, 4600, 4700, 4800, 2000100, 2000200, 2000300, 2000400, 2000500],
-    repealed := [800, 3100, 3200, 3300, 3400, 3500, 3800, 4300],
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1201, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3600, 3700, 3900, 4000, 4100, 4200, 4400, 4500, 4600, 4700, 4800, 2000100, 2000200, 2000300, 2000400, 2000500],
+    repealed := [3100, 3200, 3300, 3400, 3500, 3800, 4300],
     annulled := [] }
 
 def a_KY_9433_5_claims : List Claim := [
@@ -559,8 +573,8 @@ theorem a_KY_9581_5_refs_checked : a_KY_9581_5.check a_KY_9581_5_claims = true :
 /-- TELEKOMÜNİKASYON YOLUYLA YAPILAN İLETİŞİMİN TESPİTİ, DİNLENMESİ, SİNYAL BİLGİLERİNİN DEĞERLENDİRİLMESİ VE KAYDA ALINMASINA DAİR USUL VE ESASLAR İLE TE -/
 def a_KY_9596_5 : Act :=
   { id := "KY-9596-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1900, 2000, 2100, 2101, 2200, 2201, 2300, 2500, 2600, 2700, 2800, 2900, 2000100, 2000200],
-    repealed := [1800, 2400],
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2101, 2200, 2201, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 2000100, 2000200],
+    repealed := [],
     annulled := [] }
 
 def a_KY_9596_5_claims : List Claim := [
@@ -687,24 +701,5 @@ def a_KY_9656_5_claims : List Claim := [
 ]
 
 theorem a_KY_9656_5_refs_checked : a_KY_9656_5.check a_KY_9656_5_claims = true := by decide +kernel
-
-/-- MİLLÎ SAVUNMA BAKANLIĞI PERSONELİ GÖREVDE YÜKSELME VE UNVAN DEĞİŞİKLİĞİ YÖNETMELİĞİ -/
-def a_KY_9686_5 : Act :=
-  { id := "KY-9686-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 900, 1300, 1301, 1400, 1600, 1700, 1701, 1800, 1900, 2000, 2100, 2201, 2202, 2300, 2400, 1000100, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600],
-    repealed := [800, 1000, 1100, 1200, 1500, 2200],
-    annulled := [] }
-
-def a_KY_9686_5_claims : List Claim := [
-  ⟨"KY-9686-5 madde 4", 500, .resolves⟩,
-  ⟨"KY-9686-5 madde 7", 500, .resolves⟩,
-  ⟨"KY-9686-5 madde 18", 1600, .resolves⟩,
-  ⟨"KY-9686-5 madde 21", 500, .resolves⟩,
-  ⟨"KY-9686-5 geçici madde 1", 700, .resolves⟩,
-  ⟨"KY-9686-5 geçici madde 3", 500, .resolves⟩,
-  ⟨"KY-9686-5 geçici madde 6", 500, .resolves⟩
-]
-
-theorem a_KY_9686_5_refs_checked : a_KY_9686_5.check a_KY_9686_5_claims = true := by decide +kernel
 
 end TRLaw.Gen

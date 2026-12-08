@@ -1,0 +1,958 @@
+{
+ "law": "7599",
+ "title": "YENİLENEBİLİR ENERJİ KAYNAKLARININ ELEKTRİK ENERJİSİ ÜRETİMİ AMAÇLI KULLANIMINA İLİŞKİN KANUN İLE BAZI KANUNLARDA DEĞİŞİKLİK YAPILMASINA DAİR KANUN",
+ "accepted": "3/12/2026",
+ "acts": [
+  {
+   "cited": "10/3/1983 tarihli ve 2803 sayılı Jandarma Teşkilat, Görev ve Yetkileri Kanununun",
+   "act": "K-2803-5",
+   "status": "ok"
+  },
+  {
+   "cited": "5/6/1986 tarihli ve 3308 sayılı Mesleki Eğitim Kanununun",
+   "act": "K-3308-5",
+   "status": "ok"
+  },
+  {
+   "cited": "25/8/1999 tarihli ve 4447 sayılı İşsizlik Sigortası Kanununun",
+   "act": "K-4447-5",
+   "status": "ok"
+  },
+  {
+   "cited": "18/4/2001 tarihli ve 4646 sayılı Doğal Gaz Piyasası Kanununun",
+   "act": "K-4646-5",
+   "status": "ok"
+  },
+  {
+   "cited": "25/4/2001 tarihli ve 4652 sayılı Polis Yüksek Öğretim Kanununa",
+   "act": "K-4652-5",
+   "status": "ok"
+  },
+  {
+   "cited": "10/5/2005 tarihli ve 5346 sayılı Yenilenebilir Enerji Kaynaklarının Elektrik Enerjisi Üretimi Amaçlı Kullanımına İlişkin Kanunun",
+   "act": "K-5346-5",
+   "status": "ok"
+  },
+  {
+   "cited": "31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununa",
+   "act": "K-5510-5",
+   "status": "ok"
+  },
+  {
+   "cited": "13/6/2006 tarihli ve 5520 sayılı Kurumlar Vergisi Kanununun",
+   "act": "K-5520-5",
+   "status": "ok"
+  },
+  {
+   "cited": "14/3/2013 tarihli ve 6446 sayılı Elektrik Piyasası Kanununun",
+   "act": "K-6446-5",
+   "status": "ok"
+  }
+ ],
+ "ops": [
+  {
+   "bill_article": 1,
+   "item": "",
+   "verb": "strike",
+   "act": "K-2803-5",
+   "place": "madde 13/A / fıkra 12 / cümle 5",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "nitelikleri ile"
+   ],
+   "new": [],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 1,
+   "item": "",
+   "verb": "add",
+   "act": "K-2803-5",
+   "place": "madde 13/A",
+   "anchor": [
+    "fikra",
+    [
+     13
+    ]
+   ],
+   "where": "after",
+   "old": [],
+   "new": [],
+   "object": "fıkra",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 1,
+   "item": "",
+   "verb": "amend",
+   "act": "K-2803-5",
+   "place": "madde 13/A / mevcut fıkra 14 / cümle 1",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "şekilde",
+   "blocks": [
+    1
+   ]
+  },
+  {
+   "bill_article": 1,
+   "item": "",
+   "verb": "amend",
+   "act": "K-2803-5",
+   "place": "madde 13/A / mevcut fıkra 14 / cümle 4",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "yaş sınırları veya hizmet sürelerine ilişkin hususlarda,"
+   ],
+   "new": [
+    "ilgisine göre"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 2,
+   "item": "",
+   "verb": "amend",
+   "act": "K-3308-5",
+   "place": "geçici madde 12 / fıkra 1 / cümle 3",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "on"
+   ],
+   "new": [
+    "her defasında bir eğitim ve öğretim yılı olmak üzere on beş"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 2,
+   "item": "",
+   "verb": "amend",
+   "act": "K-3308-5",
+   "place": "geçici madde 12 / fıkra 4",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "Bakanlık ve Türkiye İş Kurumu"
+   ],
+   "new": [
+    "Cumhurbaşkanı"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 3,
+   "item": "",
+   "verb": "amend",
+   "act": "K-4447-5",
+   "place": "geçici madde 10 / fıkra 12",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "31/12/2025"
+   ],
+   "new": [
+    "31/12/2028"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 3,
+   "item": "",
+   "verb": "amend",
+   "act": "K-4447-5",
+   "place": "geçici madde 10 / fıkra 12",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "31/12/2026"
+   ],
+   "new": [
+    "31/12/2029"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 4,
+   "item": "",
+   "verb": "amend",
+   "act": "K-4646-5",
+   "place": "madde 4 / fıkra 4 / bent (d) / alt bent (1) / paragraf 1 / cümle 4",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "şekilde",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 5,
+   "item": "",
+   "verb": "add",
+   "act": "K-4646-5",
+   "place": "(whole act)",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "geçici madde",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 6,
+   "item": "",
+   "verb": "add",
+   "act": "K-4652-5",
+   "place": "(whole act)",
+   "anchor": [
+    "art",
+    [
+     1000
+    ]
+   ],
+   "where": "after",
+   "old": [],
+   "new": [],
+   "object": "madde",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 7,
+   "item": "",
+   "verb": "amend",
+   "act": "K-5346-5",
+   "place": "madde 4 / fıkra 2 / cümle 2",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "şekilde",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 7,
+   "item": "",
+   "verb": "add",
+   "act": "K-5346-5",
+   "place": "madde 4 / fıkra 2",
+   "anchor": [
+    "cumle",
+    [
+     2
+    ]
+   ],
+   "where": "after",
+   "old": [],
+   "new": [],
+   "object": "cümle",
+   "blocks": [
+    1
+   ]
+  },
+  {
+   "bill_article": 8,
+   "item": "",
+   "verb": "amend",
+   "act": "K-5346-5",
+   "place": "madde 6 / fıkra 2 / cümle 1, 2",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "şekilde",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 9,
+   "item": "",
+   "verb": "add",
+   "act": "K-5510-5",
+   "place": "(whole act)",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "geçici madde",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 10,
+   "item": "",
+   "verb": "add",
+   "act": "K-5510-5",
+   "place": "(whole act)",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "geçici madde",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 11,
+   "item": "",
+   "verb": "add",
+   "act": "K-5520-5",
+   "place": "madde 32 / fıkra 8",
+   "anchor": [
+    "ibare",
+    "vergisi oranı,"
+   ],
+   "where": "after",
+   "old": [],
+   "new": [
+    "(kıymetli maden rafinerileri, petrol rafinerileri, tütün mamulleri ve alkollü içki üreticileri hariç)"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 12,
+   "item": "",
+   "verb": "add",
+   "act": "K-6446-5",
+   "place": "madde 7 / fıkra 7",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "cümle",
+   "blocks": [
+    0
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "op": 0,
+   "act": "K-2803-5",
+   "steps": [
+    [
+     "touchFikra",
+     1301,
+     12
+    ]
+   ]
+  },
+  {
+   "op": 1,
+   "act": "K-2803-5",
+   "steps": [
+    [
+     "addFikras",
+     1301,
+     13,
+     [
+      13,
+      3,
+      2,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "op": 2,
+   "act": "K-2803-5",
+   "steps": [
+    [
+     "touchFikra",
+     1301,
+     19
+    ]
+   ]
+  },
+  {
+   "op": 3,
+   "act": "K-2803-5",
+   "steps": [
+    [
+     "touchFikra",
+     1301,
+     19
+    ]
+   ]
+  },
+  {
+   "op": 4,
+   "act": "K-3308-5",
+   "steps": [
+    [
+     "touchFikra",
+     2001200,
+     1
+    ]
+   ]
+  },
+  {
+   "op": 5,
+   "act": "K-3308-5",
+   "steps": [
+    [
+     "touchFikra",
+     2001200,
+     4
+    ]
+   ]
+  },
+  {
+   "op": 6,
+   "act": "K-4447-5",
+   "steps": [
+    [
+     "touchFikra",
+     2001000,
+     12
+    ]
+   ]
+  },
+  {
+   "op": 7,
+   "act": "K-4447-5",
+   "steps": [
+    [
+     "touchFikra",
+     2001000,
+     12
+    ]
+   ]
+  },
+  {
+   "op": 8,
+   "act": "K-4646-5",
+   "steps": [
+    [
+     "touchFikra",
+     400,
+     4
+    ]
+   ]
+  },
+  {
+   "op": 9,
+   "act": "K-4646-5",
+   "steps": [
+    [
+     "addArt",
+     2001000,
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "op": 10,
+   "act": "K-4652-5",
+   "steps": [
+    [
+     "addArt",
+     1001,
+     [
+      0,
+      14
+     ]
+    ]
+   ]
+  },
+  {
+   "op": 11,
+   "act": "K-5346-5",
+   "steps": [
+    [
+     "touchFikra",
+     400,
+     2
+    ]
+   ]
+  },
+  {
+   "op": 12,
+   "act": "K-5346-5",
+   "steps": [
+    [
+     "touchFikra",
+     400,
+     2
+    ]
+   ]
+  },
+  {
+   "op": 13,
+   "act": "K-5346-5",
+   "steps": [
+    [
+     "touchFikra",
+     600,
+     2
+    ]
+   ]
+  },
+  {
+   "op": 14,
+   "act": "K-5510-5",
+   "steps": [
+    [
+     "addArt",
+     2011300,
+     [
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "op": 15,
+   "act": "K-5510-5",
+   "steps": [
+    [
+     "addArt",
+     2011400,
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "op": 16,
+   "act": "K-5520-5",
+   "steps": [
+    [
+     "touchFikra",
+     3200,
+     8
+    ]
+   ]
+  },
+  {
+   "op": 17,
+   "act": "K-6446-5",
+   "steps": [
+    [
+     "touchFikra",
+     700,
+     7
+    ]
+   ]
+  }
+ ],
+ "findings": [],
+ "pre_claims": [
+  {
+   "op": 0,
+   "bill_article": 1,
+   "verb": "strike",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-2803-5",
+   "code": 1301,
+   "fk": 12,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 1,
+   "bill_article": 1,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-2803-5",
+   "code": 1301,
+   "fk": 0,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 1,
+   "bill_article": 1,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-2803-5",
+   "code": 1301,
+   "fk": 13,
+   "bent": 0,
+   "what": "anchor",
+   "verdict": "resolves"
+  },
+  {
+   "op": 2,
+   "bill_article": 1,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-2803-5",
+   "code": 1301,
+   "fk": 14,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 3,
+   "bill_article": 1,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-2803-5",
+   "code": 1301,
+   "fk": 14,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 4,
+   "bill_article": 2,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-3308-5",
+   "code": 2001200,
+   "fk": 1,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 5,
+   "bill_article": 2,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-3308-5",
+   "code": 2001200,
+   "fk": 4,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 6,
+   "bill_article": 3,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4447-5",
+   "code": 2001000,
+   "fk": 12,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 7,
+   "bill_article": 3,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4447-5",
+   "code": 2001000,
+   "fk": 12,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 8,
+   "bill_article": 4,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4646-5",
+   "code": 400,
+   "fk": 4,
+   "bent": 4,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 9,
+   "bill_article": 5,
+   "verb": "add",
+   "expected": [
+    "missing"
+   ],
+   "act": "K-4646-5",
+   "code": 2001000,
+   "fk": 0,
+   "bent": 0,
+   "what": "new number",
+   "verdict": "missing"
+  },
+  {
+   "op": 10,
+   "bill_article": 6,
+   "verb": "add",
+   "expected": [
+    "missing"
+   ],
+   "act": "K-4652-5",
+   "code": 1001,
+   "fk": 0,
+   "bent": 0,
+   "what": "new number",
+   "verdict": "missing"
+  },
+  {
+   "op": 10,
+   "bill_article": 6,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4652-5",
+   "code": 1000,
+   "fk": 0,
+   "bent": 0,
+   "what": "anchor",
+   "verdict": "resolves"
+  },
+  {
+   "op": 11,
+   "bill_article": 7,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-5346-5",
+   "code": 400,
+   "fk": 2,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 12,
+   "bill_article": 7,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-5346-5",
+   "code": 400,
+   "fk": 2,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 13,
+   "bill_article": 8,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-5346-5",
+   "code": 600,
+   "fk": 2,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 14,
+   "bill_article": 9,
+   "verb": "add",
+   "expected": [
+    "missing"
+   ],
+   "act": "K-5510-5",
+   "code": 2011300,
+   "fk": 0,
+   "bent": 0,
+   "what": "new number",
+   "verdict": "missing"
+  },
+  {
+   "op": 15,
+   "bill_article": 10,
+   "verb": "add",
+   "expected": [
+    "missing"
+   ],
+   "act": "K-5510-5",
+   "code": 2011400,
+   "fk": 0,
+   "bent": 0,
+   "what": "new number",
+   "verdict": "missing"
+  },
+  {
+   "op": 16,
+   "bill_article": 11,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-5520-5",
+   "code": 3200,
+   "fk": 8,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 17,
+   "bill_article": 12,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-6446-5",
+   "code": 700,
+   "fk": 7,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  }
+ ],
+ "newtext_refs": [
+  {
+   "op": 1,
+   "bill_article": 1,
+   "src_act": "K-2803-5",
+   "tgt": "K-5237-5",
+   "code": 5300,
+   "fikra": null,
+   "bent": null,
+   "cited": "53 üncü maddesinde",
+   "verdict": "resolves",
+   "pos": [
+    0,
+    0
+   ]
+  },
+  {
+   "op": 1,
+   "bill_article": 1,
+   "src_act": "K-2803-5",
+   "tgt": "K-2803-5",
+   "code": 1301,
+   "fikra": 14,
+   "bent": null,
+   "cited": "Bu maddenin ondördüncü fıkrasının",
+   "verdict": "resolves",
+   "pos": [
+    14,
+    0
+   ],
+   "verdict_sub": "resolves"
+  },
+  {
+   "op": 2,
+   "bill_article": 1,
+   "src_act": "K-2803-5",
+   "tgt": "K-2803-5",
+   "code": 1301,
+   "fikra": 15,
+   "bent": null,
+   "cited": "onbeşinci fıkradaki",
+   "verdict": "resolves",
+   "pos": [
+    15,
+    0
+   ],
+   "verdict_sub": "resolves"
+  },
+  {
+   "op": 9,
+   "bill_article": 5,
+   "src_act": "K-4646-5",
+   "tgt": "KHK-233-5",
+   "code": 3500,
+   "fikra": null,
+   "bent": null,
+   "cited": "35 inci maddesinde",
+   "verdict": "resolves",
+   "pos": [
+    0,
+    0
+   ]
+  },
+  {
+   "op": 10,
+   "bill_article": 6,
+   "src_act": "K-4652-5",
+   "tgt": "K-5237-5",
+   "code": 5300,
+   "fikra": null,
+   "bent": null,
+   "cited": "53 üncü maddesinde",
+   "verdict": "resolves",
+   "pos": [
+    0,
+    0
+   ]
+  },
+  {
+   "op": 15,
+   "bill_article": 10,
+   "src_act": "K-5510-5",
+   "tgt": "K-5510-5",
+   "code": 6000,
+   "fikra": 1,
+   "bent": "g",
+   "cited": "60 ıncı maddesinin birinci fıkrasının (g) bendi",
+   "verdict": "resolves",
+   "pos": [
+    1,
+    7
+   ],
+   "verdict_sub": "resolves"
+  }
+ ],
+ "impact": [],
+ "stats": {
+  "ops": 18,
+  "ibare_checked": 6,
+  "newtext_refs": 6
+ },
+ "by_severity": {},
+ "by_kind": {}
+}

@@ -1,0 +1,48 @@
+{
+ "law": "7457",
+ "title": "2023 YILI MERKEZİ YÖNETİM BÜTÇE KANUNU İLE BAĞLI CETVELLERİNDE DEĞİŞİKLİK YAPILMASINA DAİR KANUN",
+ "accepted": "15/7/2023",
+ "acts": [
+  {
+   "cited": "10/12/2003 tarihli ve 5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanununa",
+   "act": "K-5018-5",
+   "status": "ok"
+  }
+ ],
+ "ops": [
+  {
+   "bill_article": 1,
+   "item": "(1)",
+   "verb": "add",
+   "act": "K-5018-5",
+   "place": "ek ıı",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "annex",
+   "blocks": []
+  }
+ ],
+ "steps": [],
+ "findings": [
+  {
+   "kind": "parse_blocks",
+   "severity": "info",
+   "message": "MADDE 1: no quoted text for “annex”"
+  }
+ ],
+ "pre_claims": [],
+ "newtext_refs": [],
+ "impact": [],
+ "stats": {
+  "ops": 1,
+  "ops_out_of_model": 1
+ },
+ "by_severity": {
+  "info": 1
+ },
+ "by_kind": {
+  "parse_blocks": 1
+ }
+}

@@ -1,0 +1,1374 @@
+{
+ "law": "DEMO",
+ "title": "KAMU İHALE KANUNU İLE BAZI KANUNLARDA DEĞİŞİKLİK YAPILMASINA DAİR KANUN TEKLİFİ (ÖRNEK)",
+ "accepted": null,
+ "acts": [
+  {
+   "cited": "4/1/2002 tarihli ve 4734 sayılı Kamu İhale Kanununun",
+   "act": "K-4734-5",
+   "status": "ok"
+  }
+ ],
+ "ops": [
+  {
+   "bill_article": 1,
+   "item": "",
+   "verb": "add",
+   "act": "K-4734-5",
+   "place": "madde 10",
+   "anchor": [
+    "fikra",
+    [
+     3
+    ]
+   ],
+   "where": "after",
+   "old": [],
+   "new": [],
+   "object": "fıkra",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 1,
+   "item": "",
+   "verb": "renumber",
+   "act": "K-4734-5",
+   "place": "madde 10",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 2,
+   "item": "",
+   "verb": "amend",
+   "act": "K-4734-5",
+   "place": "madde 54 / fıkra 6",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "Bakanlar Kurulunca"
+   ],
+   "new": [
+    "Cumhurbaşkanınca"
+   ],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 3,
+   "item": "",
+   "verb": "add",
+   "act": "K-4734-5",
+   "place": "(whole act)",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": "ek madde",
+   "blocks": [
+    0
+   ]
+  },
+  {
+   "bill_article": 4,
+   "item": "",
+   "verb": "repeal",
+   "act": "K-4734-5",
+   "place": "geçici madde 17",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 5,
+   "item": "",
+   "verb": "repeal",
+   "act": "K-4734-5",
+   "place": "madde 65",
+   "anchor": null,
+   "where": null,
+   "old": [],
+   "new": [],
+   "object": null,
+   "blocks": []
+  },
+  {
+   "bill_article": 6,
+   "item": "",
+   "verb": "amend",
+   "act": "K-4734-5",
+   "place": "madde 10 / fıkra 4 / bent (e)",
+   "anchor": null,
+   "where": null,
+   "old": [
+    "beş yıl"
+   ],
+   "new": [
+    "üç yıl"
+   ],
+   "object": null,
+   "blocks": []
+  }
+ ],
+ "steps": [
+  {
+   "op": 0,
+   "act": "K-4734-5",
+   "steps": [
+    [
+     "addFikras",
+     1000,
+     3,
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "op": 1,
+   "act": "K-4734-5",
+   "steps": []
+  },
+  {
+   "op": 2,
+   "act": "K-4734-5",
+   "steps": [
+    [
+     "touchFikra",
+     5400,
+     6
+    ]
+   ]
+  },
+  {
+   "op": 3,
+   "act": "K-4734-5",
+   "steps": [
+    [
+     "addArt",
+     1001300,
+     [
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "op": 4,
+   "act": "K-4734-5",
+   "steps": [
+    [
+     "repealArt",
+     2001700
+    ]
+   ]
+  },
+  {
+   "op": 5,
+   "act": "K-4734-5",
+   "steps": [
+    [
+     "repealArt",
+     6500
+    ]
+   ]
+  },
+  {
+   "op": 6,
+   "act": "K-4734-5",
+   "steps": [
+    [
+     "touchFikra",
+     1000,
+     5
+    ]
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "kind": "impact_repealed",
+   "severity": "error",
+   "message": "22 reference(s) in force cite madde 65 of K-4734-5: repealed after the bill",
+   "target": "K-4734-5",
+   "target_article": "madde 65",
+   "fikra": null,
+   "citing": [
+    "CBY-11220-5 madde 32",
+    "CBY-11221-5 madde 31",
+    "CBY-1548-5 madde 20",
+    "CBY-2031-5 madde 33",
+    "CBY-2391-5 madde 31",
+    "CBY-2419-5 madde 40",
+    "CBY-2536-5 madde 40",
+    "CBY-2782-5 madde 42",
+    "CBY-2814-5 madde 41",
+    "CBY-4416-5 madde 25",
+    "CBY-6807-5 madde 39",
+    "CBY-758-5 madde 26",
+    "CBY-758-5 madde 37",
+    "CBY-7672-5 madde 46",
+    "CBY-7804-5 madde 22",
+    "CBY-7804-5 madde 34",
+    "CBY-8959-5 madde 43",
+    "CBY-9-5 madde 47",
+    "CBY-9128-5 madde 39",
+    "CBY-9652-5 madde 52"
+   ],
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "kind": "impact_repealed",
+   "severity": "error",
+   "message": "7 reference(s) in force cite madde 65 fıkra 1 of K-4734-5: repealed after the bill",
+   "target": "K-4734-5",
+   "target_article": "madde 65",
+   "fikra": 1,
+   "citing": [
+    "KY-12766-5 madde 24",
+    "KY-12911-5 madde 8",
+    "KY-12916-5 madde 7",
+    "KY-12917-5 madde 6",
+    "KY-12918-5 madde 6",
+    "KY-12919-5 madde 4",
+    "KY-31439-5 madde 46"
+   ],
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "kind": "newtext_sub_missing",
+   "severity": "error",
+   "message": "new text cites madde 4 fıkra 1 (ç) of K-5510-5: missing after the bill",
+   "bill_article": 1,
+   "item": "",
+   "verb": "add",
+   "act": "K-4734-5",
+   "act_title": "KAMU İHALE KANUNU",
+   "place": "madde 10",
+   "clause": "4/1/2002 tarihli ve 4734 sayılı Kamu İhale Kanununun 10 uncu maddesinin üçüncü fıkrasından sonra gelmek üzere aşağıdaki fıkra eklenmiş ve diğer fıkralar buna göre teselsül ettirilmiştir.",
+   "cited": "06 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun 4 üncü maddesinin birinci fıkrasının (ç) bendi kapsamındaki sigortalılık kayıtlarını d",
+   "target": "K-5510-5",
+   "target_article": "madde 4"
+  },
+  {
+   "kind": "ibare_not_found",
+   "severity": "error",
+   "message": "“Bakanlar Kurulunca” does not occur in the place named",
+   "bill_article": 2,
+   "item": "",
+   "verb": "amend",
+   "act": "K-4734-5",
+   "act_title": "KAMU İHALE KANUNU",
+   "place": "madde 54 / fıkra 6",
+   "clause": "4734 sayılı Kanunun 54 üncü maddesinin altıncı fıkrasında yer alan “Bakanlar Kurulunca” ibaresi “Cumhurbaşkanınca” şeklinde değiştirilmiştir.",
+   "ibare": "Bakanlar Kurulunca",
+   "scope": "fikra",
+   "scope_text": "İtirazen şikayette bulunanlardan 53 üncü maddenin (j) bendinin (2) nolu alt bendinde belirtilen bedelin dört katı tutarına kadar başvuru teminatı alınmasına Cumhurbaşkanınca karar verilebilir. Başvuru teminatları Kurum hesaplarına yatırılır. Bu teminatlar Kurum gelirleri ile ilişkilendirilmeksizin ayrı hesaplarda tutulur."
+  },
+  {
+   "kind": "added_number_taken",
+   "severity": "error",
+   "message": "ek madde 13 already exists in K-4734-5 (in_force)",
+   "bill_article": 3,
+   "item": "",
+   "verb": "add",
+   "act": "K-4734-5",
+   "act_title": "KAMU İHALE KANUNU",
+   "place": "(whole act)",
+   "clause": "4734 sayılı Kanuna aşağıdaki ek madde eklenmiştir.",
+   "new": "ek madde 13",
+   "existing_status": "in_force"
+  },
+  {
+   "kind": "already_repealed",
+   "severity": "error",
+   "message": "geçici madde 17 (mulga): already gone before this bill",
+   "bill_article": 4,
+   "item": "",
+   "verb": "repeal",
+   "act": "K-4734-5",
+   "act_title": "KAMU İHALE KANUNU",
+   "place": "geçici madde 17",
+   "clause": "4734 sayılı Kanunun geçici 17 nci maddesi yürürlükten kaldırılmıştır.",
+   "gone": [
+    "geçici madde 17 (mulga)"
+   ]
+  },
+  {
+   "kind": "bill_self_ref",
+   "severity": "error",
+   "message": "entry-into-force article 7 names article 9, which the bill lacks",
+   "bill_article": 7
+  },
+  {
+   "kind": "impact_shifted",
+   "severity": "warning",
+   "message": "26 reference(s) in force cite madde 10 fıkra 4 of K-4734-5: shifted after the bill",
+   "target": "K-4734-5",
+   "target_article": "madde 10",
+   "fikra": 4,
+   "citing": [
+    "CBY-2765-5 madde 20",
+    "CBY-2782-5 madde 26",
+    "CBY-3373-5 madde 15",
+    "CBY-9-5 madde 20",
+    "CBY-9652-5 madde 13",
+    "KY-12528-5 madde 10",
+    "KY-12911-5 madde 71",
+    "KY-12911-5 madde 71",
+    "KY-12916-5 madde 69",
+    "KY-12916-5 madde 69",
+    "KY-12917-5 madde 67",
+    "KY-12917-5 madde 67",
+    "KY-12918-5 madde 68",
+    "KY-12918-5 madde 68",
+    "KY-12919-5 madde 28",
+    "KY-12919-5 madde 28",
+    "KY-12919-5 madde 43",
+    "KY-12919-5 madde 43",
+    "KY-31245-5 madde 79",
+    "KY-31341-5 madde 12"
+   ],
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "kind": "impact_shifted",
+   "severity": "warning",
+   "message": "2 reference(s) in force cite madde 10 fıkra 5 of K-4734-5: shifted after the bill",
+   "target": "K-4734-5",
+   "target_article": "madde 10",
+   "fikra": 5,
+   "citing": [
+    "KY-20034-5 madde 10",
+    "KY-34704-5 madde 10"
+   ],
+   "bill_articles": [
+    1
+   ]
+  }
+ ],
+ "pre_claims": [
+  {
+   "op": 0,
+   "bill_article": 1,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4734-5",
+   "code": 1000,
+   "fk": 0,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 0,
+   "bill_article": 1,
+   "verb": "add",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4734-5",
+   "code": 1000,
+   "fk": 3,
+   "bent": 0,
+   "what": "anchor",
+   "verdict": "resolves"
+  },
+  {
+   "op": 1,
+   "bill_article": 1,
+   "verb": "renumber",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4734-5",
+   "code": 1000,
+   "fk": 0,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 2,
+   "bill_article": 2,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4734-5",
+   "code": 5400,
+   "fk": 6,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 3,
+   "bill_article": 3,
+   "verb": "add",
+   "expected": [
+    "missing"
+   ],
+   "act": "K-4734-5",
+   "code": 1001300,
+   "fk": 0,
+   "bent": 0,
+   "what": "new number",
+   "verdict": "resolves"
+  },
+  {
+   "op": 4,
+   "bill_article": 4,
+   "verb": "repeal",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4734-5",
+   "code": 2001700,
+   "fk": 0,
+   "bent": 0,
+   "what": "target",
+   "verdict": "repealed"
+  },
+  {
+   "op": 5,
+   "bill_article": 5,
+   "verb": "repeal",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4734-5",
+   "code": 6500,
+   "fk": 0,
+   "bent": 0,
+   "what": "target",
+   "verdict": "resolves"
+  },
+  {
+   "op": 6,
+   "bill_article": 6,
+   "verb": "amend",
+   "expected": [
+    "resolves"
+   ],
+   "act": "K-4734-5",
+   "code": 1000,
+   "fk": 4,
+   "bent": 5,
+   "what": "target",
+   "verdict": "resolves"
+  }
+ ],
+ "newtext_refs": [
+  {
+   "op": 0,
+   "bill_article": 1,
+   "src_act": "K-4734-5",
+   "tgt": "K-5510-5",
+   "code": 400,
+   "fikra": 1,
+   "bent": "ç",
+   "cited": "4 üncü maddesinin birinci fıkrasının (ç) bendi",
+   "verdict": "resolves",
+   "pos": [
+    1,
+    4
+   ],
+   "verdict_sub": "missing"
+  }
+ ],
+ "impact": [
+  {
+   "src": "CBY-2765-5",
+   "src_art": "madde 20",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "CBY-2782-5",
+   "src_art": "madde 26",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "CBY-3373-5",
+   "src_art": "madde 15",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "CBY-9-5",
+   "src_art": "madde 20",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "CBY-9652-5",
+   "src_art": "madde 13",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12528-5",
+   "src_art": "madde 10",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12911-5",
+   "src_art": "madde 71",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12911-5",
+   "src_art": "madde 71",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12916-5",
+   "src_art": "madde 69",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12916-5",
+   "src_art": "madde 69",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12917-5",
+   "src_art": "madde 67",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12917-5",
+   "src_art": "madde 67",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12918-5",
+   "src_art": "madde 68",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12918-5",
+   "src_art": "madde 68",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12919-5",
+   "src_art": "madde 28",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12919-5",
+   "src_art": "madde 28",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12919-5",
+   "src_art": "madde 43",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-12919-5",
+   "src_art": "madde 43",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-20034-5",
+   "src_art": "madde 10",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 5,
+   "bent": null,
+   "pos": 5,
+   "after": "shifted",
+   "orig_after": 4,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-31245-5",
+   "src_art": "madde 79",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-31341-5",
+   "src_art": "madde 12",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-34704-5",
+   "src_art": "madde 10",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 5,
+   "bent": null,
+   "pos": 5,
+   "after": "shifted",
+   "orig_after": 4,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-34706-5",
+   "src_art": "madde 34",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-38971-5",
+   "src_art": "madde 35",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-42394-5",
+   "src_art": "madde 65",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-42677-5",
+   "src_art": "madde 40",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-43916-5",
+   "src_art": "madde 44",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "KY-43916-5",
+   "src_art": "madde 44",
+   "tgt": "K-4734-5",
+   "article": "madde 10",
+   "code": 1000,
+   "fikra": 4,
+   "bent": null,
+   "pos": 4,
+   "after": "shifted",
+   "orig_after": 0,
+   "bill_articles": [
+    1
+   ]
+  },
+  {
+   "src": "CBY-11220-5",
+   "src_art": "madde 32",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-11221-5",
+   "src_art": "madde 31",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-1548-5",
+   "src_art": "madde 20",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-2031-5",
+   "src_art": "madde 33",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-2391-5",
+   "src_art": "madde 31",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-2419-5",
+   "src_art": "madde 40",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-2536-5",
+   "src_art": "madde 40",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-2782-5",
+   "src_art": "madde 42",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-2814-5",
+   "src_art": "madde 41",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-4416-5",
+   "src_art": "madde 25",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-6807-5",
+   "src_art": "madde 39",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-758-5",
+   "src_art": "madde 26",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-758-5",
+   "src_art": "madde 37",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-7672-5",
+   "src_art": "madde 46",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-7804-5",
+   "src_art": "madde 22",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-7804-5",
+   "src_art": "madde 34",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-8959-5",
+   "src_art": "madde 43",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-9-5",
+   "src_art": "madde 47",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-9128-5",
+   "src_art": "madde 39",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "CBY-9652-5",
+   "src_art": "madde 52",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-12766-5",
+   "src_art": "madde 24",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": 1,
+   "bent": "a",
+   "pos": 1,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-12911-5",
+   "src_art": "madde 8",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": 1,
+   "bent": "a",
+   "pos": 1,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-12916-5",
+   "src_art": "madde 7",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": 1,
+   "bent": "a",
+   "pos": 1,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-12917-5",
+   "src_art": "madde 6",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": 1,
+   "bent": "a",
+   "pos": 1,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-12918-5",
+   "src_art": "madde 6",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": 1,
+   "bent": "a",
+   "pos": 1,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-12919-5",
+   "src_art": "madde 4",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": 1,
+   "bent": "a",
+   "pos": 1,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-14972-5",
+   "src_art": "madde 25",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-31439-5",
+   "src_art": "madde 46",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": 1,
+   "bent": "a",
+   "pos": 1,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  },
+  {
+   "src": "KY-42394-5",
+   "src_art": "madde 73",
+   "tgt": "K-4734-5",
+   "article": "madde 65",
+   "code": 6500,
+   "fikra": null,
+   "bent": null,
+   "pos": 0,
+   "after": "repealed",
+   "orig_after": null,
+   "bill_articles": [
+    5
+   ]
+  }
+ ],
+ "stats": {
+  "ops": 7,
+  "ibare_checked": 2,
+  "newtext_refs": 1
+ },
+ "by_severity": {
+  "error": 7,
+  "warning": 2
+ },
+ "by_kind": {
+  "impact_repealed": 2,
+  "newtext_sub_missing": 1,
+  "ibare_not_found": 1,
+  "added_number_taken": 1,
+  "already_repealed": 1,
+  "bill_self_ref": 1,
+  "impact_shifted": 2
+ }
+}

@@ -1,5 +1,8 @@
 # downloaded and derived corpus (re-create with the pipeline in README.md)
 data/raw/
+data/bills/*.htm
+data/bills/*.pdf
+data/bills/*.txt
 data/parsed/
 data/resolved_refs.json
 data/*.log

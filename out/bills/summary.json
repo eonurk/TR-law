@@ -1,0 +1,865 @@
+{
+ "laws": [
+  {
+   "law": "7448",
+   "title": "KUZEY ATLANTİK ANTLAŞMASINA FİNLANDİYA CUMHURİYETİNİN KATILIMINA İLİŞKİN PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "30/3/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7449",
+   "title": "TÜRKİYE CUMHURİYETİ İLE BİRLEŞİK ARAP EMİRLİKLERİ ARASINDA KAPSAMLI EKONOMİK ORTAKLIK ANLAŞMASI VE ANLAŞMADA DEĞİŞİKLİK YAPILMASINA DAİR NOTALARIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "30/3/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7452",
+   "title": "OLAĞANÜSTÜ HAL KAPSAMINDA YERLEŞME VE YAPILAŞMAYA İLİŞKİN CUMHURBAŞKANLIĞI KARARNAMESİNİN KABUL EDİLMESİNE DAİR KANUN",
+   "accepted": "5/4/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7453",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÛMETİ İLE ETİYOPYA FEDERAL DEMOKRATİK CUMHURİYETİ HÜKÛMETİ ARASINDA ASKERÎ ÇERÇEVE ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "5/4/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7454",
+   "title": "SÜRÜCÜ BELGELERİNİN KARŞILIKLI OLARAK TANINMASI VE DEĞİŞİMİNE İLİŞKİN TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE İTALYAN CUMHURİYETİ HÜKÜMETİ ARASINDA ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "5/4/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7455",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE KUZEY KIBRIS TÜRK CUMHURİYETİ HÜKÜMETİ ARASINDA ULUSAL SÜRÜCÜ BELGELERİNİN/SÜRÜŞ EHLİYETLERİNİN KARŞILIKLI OLARAK TANINMASI VE DEĞİŞİMİ ANLAŞMASINDA DEĞİŞİKLİK YAPILMASINA DAİR ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "5/7/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7457",
+   "title": "2023 YILI MERKEZİ YÖNETİM BÜTÇE KANUNU İLE BAĞLI CETVELLERİNDE DEĞİŞİKLİK YAPILMASINA DAİR KANUN",
+   "accepted": "15/7/2023",
+   "state": "stale",
+   "stats": {
+    "ops": 1,
+    "ops_out_of_model": 1
+   },
+   "by_severity": {
+    "info": 1
+   },
+   "by_kind": {
+    "parse_blocks": 1
+   }
+  },
+  {
+   "law": "7458",
+   "title": "TÜRK DİLİ KONUŞAN ÜLKELER İŞBİRLİĞİ KONSEYİNİN KURULMASINA İLİŞKİN NAHÇIVAN ANLAŞMASINDA DEĞİŞİKLİK YAPILMASINA DAİR PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "3/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7459",
+   "title": "HÜKÜMETLERARASI KURU LİMANLAR ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "4/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7460",
+   "title": "DÜNYA TİCARET ÖRGÜTÜNÜ KURAN MARAKEŞ ANLAŞMASINI TADİL EDEN PROTOKOL VE PROTOKOLÜN EKİ BALIKÇILIK SÜBVANSİYONLARI ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "4/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7461",
+   "title": "SPİTSBERGEN İLE İLGİLİ OLARAK 9 ŞUBAT 1920 TARİHİNDE PARİS’TE İMZALANAN ANTLAŞMAYA KATILMAMIZIN UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "4/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7462",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE SİERRA LEONE CUMHURİYETİ HÜKÜMETİ ARASINDA GELİR ÜZERİNDEN ALINAN VERGİLERDE ÇİFTE VERGİLENDİRMEYİ ÖNLEME VE VERGİ KAÇAKÇILIĞI İLE VERGİDEN KAÇINMAYA ENGEL OLMA ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "5/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7463",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE NİJERYA FEDERAL CUMHURİYETİ HÜKÜMETİ ARASINDA GELİR ÜZERİNDEN ALINAN VERGİLERDE ÇİFTE VERGİLENDİRMEYİ ÖNLEME VE VERGİ KAÇAKÇILIĞI İLE VERGİDEN KAÇINMAYA ENGEL OLMA ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "5/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7465",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE KIRGIZ CUMHURİYETİ HÜKÜMETİ ARASINDA 14 EKİM 1994 TARİHİNDE İMZALANAN HAVA HİZMETLERİ ANLAŞMASINI TADİL EDEN PROTOKOLÜN NOTALARLA BİRLİKTE ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "26/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7466",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE SENEGAL CUMHURİYETİ HÜKÜMETİ ARASINDA GELİR ÜZERİNDEN ALINAN VERGİLERDE ÇİFTE VERGİLENDİRMEYİ ÖNLEME VE VERGİ KAÇAKÇILIĞINA ENGEL OLMA ANLAŞMASI VE EKİ PROTOKOLÜN ANLAŞMADA DEĞİŞİKLİK YAPILMASINA DAİR NOTALARLA BİRLİKTE ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "26/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7467",
+   "title": "TÜRKİYE CUMHURİYETİ İLE KONGO DEMOKRATİK CUMHURİYETİ ARASINDA GELİR ÜZERİNDEN ALINAN VERGİLERDE ÇİFTE VERGİLENDİRMEYİ ÖNLEME VE VERGİ KAÇAKÇILIĞI İLE VERGİDEN KAÇINMAYA ENGEL OLMA ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "26/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7468",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE SRİ LANKA DEMOKRATİK SOSYALİST CUMHURİYETİ HÜKÜMETİ ARASINDA GELİR ÜZERİNDEN ALINAN VERGİLERDE ÇİFTE VERGİLENDİRMEYİ ÖNLEME VE VERGİ KAÇAKÇILIĞI İLE VERGİDEN KAÇINMAYA ENGEL OLMA ANLAŞMASI VE EKİ PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "26/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7469",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE KAMBOÇYA KRALLIĞI HÜKÜMETİ ARASINDA GELİR ÜZERİNDEN ALINAN VERGİLERDE ÇİFTE VERGİLENDİRMEYİ ÖNLEME VE VERGİ KAÇAKÇILIĞINA ENGEL OLMA ANLAŞMASININ NOTALARLA BİRLİKTE ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "26/10/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7470",
+   "title": "TÜRK YATIRIM FONU KURULUŞ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "1/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7472",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ANGOLA CUMHURİYETİ HÜKÜMETİ ARASINDA GÜMRÜK KONULARINDA KARŞILIKLI İDARİ YARDIM ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "9/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7473",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÛMETİ İLE CEZAYİR DEMOKRATİK HALK CUMHURİYETİ HÜKÛMETİ ARASINDA CEZAYİR’DE ULUSLARARASI BİR TÜRK OKULU AÇILMASINA İLİŞKİN ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "15/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7474",
+   "title": "AİLE VE GENÇLİK FONU KURULMASI HAKKINDA KANUN",
+   "accepted": "22/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7475",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE CEZAYİR DEMOKRATİK HALK CUMHURİYETİ HÜKÜMETİ ARASINDA SINIRAŞAN ORGANİZE SUÇLARLA MÜCADELE ALANINDA İŞ BİRLİĞİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7476",
+   "title": "İSLAM İŞBİRLİĞİ TEŞKİLATI ÇALIŞMA MERKEZİ TÜZÜĞÜNÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7477",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE CEZAYİR DEMOKRATİK HALK CUMHURİYETİ HÜKÜMETİ ARASINDA TÜRKİYE VE CEZAYİR’DE KÜLTÜR MERKEZLERİ AÇILMASINA VE FAALİYETİNE İLİŞKİN ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7478",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE MALDİVLER CUMHURİYETİ HÜKÜMETİ ARASINDA HAVA HİZMETLERİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7479",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE PARAGUAY CUMHURİYETİ HÜKÜMETİ ARASINDA HAVA ULAŞTIRMA ANLAŞMASI İLE ANLAŞMADA DEĞİŞİKLİK YAPILMASINA DAİR NOTALARIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7480",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE EKVATOR GİNESİ CUMHURİYETİ HÜKÜMETİ ARASINDA HAVA ULAŞTIRMA ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "28/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7481",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE GİNE CUMHURİYETİ HÜKÜMETİ ARASINDA HAVA ULAŞTIRMA ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "28/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7482",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE KONGO CUMHURİYETİ HÜKÜMETİ ARASINDA HAVA ULAŞTIRMA ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "28/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7483",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE PALAU CUMHURİYETİ HÜKÜMETİ ARASINDA HAVA HİZMETLERİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "28/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7484",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE LESOTHO KRALLIĞI HÜKÜMETİ ARASINDA HAVA ULAŞTIRMA ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "28/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7485",
+   "title": "30 EYLÜL 1957 TARİHLİ TEHLİKELİ MALLARIN KARAYOLU İLE ULUSLARARASI TAŞIMACILIĞINA İLİŞKİN AVRUPA ANLAŞMASININ (ADR) BAŞLIĞINDA DEĞİŞİKLİK YAPILMASINA DAİR PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "29/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7486",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE BURKİNA FASO HÜKÜMETİ ARASINDA HAVACILIK HİZMETLERİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "29/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7487",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE NAMİBYA CUMHURİYETİ HÜKÜMETİ ARASINDA HAVA ULAŞTIRMA ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "29/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7488",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ARNAVUTLUK CUMHURİYETİ BAKANLAR KURULU ARASINDA SÜRÜCÜ BELGELERİNİN KARŞILIKLI OLARAK TANINMASI VE DEĞİŞTİRİLMESİNE İLİŞKİN ANLAŞMA VE ANLAŞMADA DEĞİŞİKLİK YAPILMASINA DAİR NOTALARIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "29/11/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7489",
+   "title": "2024 YILI MERKEZİ YÖNETİM BÜTÇE KANUNU",
+   "accepted": "25/12/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7490",
+   "title": "2022 YILI MERKEZİ YÖNETİM KESİN HESAP KANUNU",
+   "accepted": "25/12/2023",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7492",
+   "title": "KUZEY ATLANTİK ANTLAŞMASINA İSVEÇ KRALLIĞININ KATILIMINA İLİŞKİN PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/1/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7493",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE MALEZYA HÜKÜMETİ ARASINDAKİ SERBEST TİCARET ANLAŞMASINA EK 1. PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/1/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7494",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE KORE CUMHURİYETİ HÜKÜMETİ ARASINDA GELİR ÜZERİNDEN ALINAN VERGİLERDE ÇİFTE VERGİLENDİRMEYİ ÖNLEME VE VERGİ KAÇAKÇILIĞI İLE VERGİDEN KAÇINMAYA ENGEL OLMA ANLAŞMASI VE EKİ PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/1/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7497",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE AZERBAYCAN CUMHURİYETİ HÜKÜMETİ ARASINDA “TERCİHLİ TİCARET ANLAŞMASI”NI TADİL EDEN PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "21/2/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7498",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE KATAR DEVLETİ HÜKÜMETİ ARASINDA TİCARET VE EKONOMİK ORTAKLIK ANLAŞMASININ NOTALARLA BİRLİKTE ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "21/2/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7502",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÖZBEKİSTAN CUMHURİYETİ HÜKÜMETİ ARASINDA TÜRK İŞBİRLİĞİ VE KOORDİNASYON AJANSININ ÖZBEKİSTAN CUMHURİYETİ’NDEKİ FAALİYETİ HAKKINDA ANLAŞMANIN NOTALARLA BİRLİKTE ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "7/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7503",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÖZBEKİSTAN CUMHURİYETİ HÜKÜMETİ ARASINDA SUÇLA MÜCADELEDE İŞ BİRLİĞİ KONULU ANLAŞMA VE TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÖZBEKİSTAN CUMHURİYETİ HÜKÜMETİ ARASINDA SUÇLA MÜCADELEDE İŞ BİRLİĞİ KONULU ANLAŞMA’DA YAPILAN DEĞİŞİKLİKLER VE İLAVELERE İLİŞKİN PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "7/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7504",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÖZBEKİSTAN CUMHURİYETİ HÜKÜMETİ ARASINDA KOLLUK EĞİTİMİ İŞ BİRLİĞİ PROTOKOLÜ VE TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÖZBEKİSTAN CUMHURİYETİ HÜKÜMETİ ARASINDA KOLLUK EĞİTİMİ İŞ BİRLİĞİ PROTOKOLÜ’NDE YAPILAN DEĞİŞİKLİKLER VE İLAVELER İLE İLGİLİ EK PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "7/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7505",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÛMETİ İLE ÖZBEKİSTAN CUMHURİYETİ HÜKÛMETİ ARASINDA ASKERÎ ÇERÇEVE ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "7/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7506",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE ÖZBEKİSTAN CUMHURİYETİ HÜKÜMETİ ARASINDA SAVUNMA SANAYİİ ALANINDA İŞ BİRLİĞİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "8/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7507",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÖZBEKİSTAN CUMHURİYETİ HÜKÜMETİ ARASINDA HÜKÜMLÜ NAKLİ ANDLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "8/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7508",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÖZBEKİSTAN CUMHURİYETİ HÜKÜMETİ ARASINDA GÖÇMEN İŞÇİLERİN VE AİLE FERTLERİNİN HAKLARININ KORUNMASINA DAİR ANLAŞMANIN ONAYLANMASININ UYGUN BULUNMASINA İLİŞKİN KANUN",
+   "accepted": "8/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7509",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE FİLİSTİN DEVLETİ HÜKÜMETİ ARASINDA KOLLUK EĞİTİMİ İŞ BİRLİĞİ MUTABAKAT ZAPTININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "9/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7510",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE FİLİSTİN DEVLETİ HÜKÜMETİ ARASINDA ULUSAL SÜRÜCÜ BELGELERİNİN KARŞILIKLI TANINMASI VE DEĞİŞİMİNE İLİŞKİN ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "9/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7512",
+   "title": "DIŞİŞLERİ TEŞKİLATINI GÜÇLENDİRME VAKFI KANUNU",
+   "accepted": "30/5/2024",
+   "state": "stale",
+   "stats": {
+    "ops": 1
+   },
+   "by_severity": {
+    "error": 3
+   },
+   "by_kind": {
+    "target_missing": 1,
+    "target_repealed": 1,
+    "anchor_missing": 1
+   }
+  },
+  {
+   "law": "7513",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE RUSYA FEDERASYONU HÜKÜMETİ ARASINDA ULUSLARARASI KARAYOLU TAŞIMACILIĞI ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "30/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7514",
+   "title": "TÜRKİYE CUMHURİYETİ İLE BİRLEŞMİŞ MİLLETLER ARASINDA BİRLEŞMİŞ MİLLETLER KALKINMA EŞGÜDÜM OFİSİ BÖLGESEL OFİSİNİN İSTANBUL’DA KURULMASINA İLİŞKİN ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "30/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7515",
+   "title": "ULUSLARARASI DENİZ SEYİR YARDIMCILARI TEŞKİLATI SÖZLEŞMESİNİN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "30/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7516",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE BOSNA-HERSEK BAKANLAR KONSEYİ ARASINDA ALTYAPI VE İNŞAAT PROJELERİNDE İŞ BİRLİĞİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "30/5/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7520",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE TÜRK YATIRIM FONU ARASINDA EV SAHİBİ ÜLKE ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "18/7/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7522",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE KUZEY KIBRIS TÜRK CUMHURİYETİ HÜKÜMETİ ARASINDA SAĞLIK VE TIP BİLİMLERİ ALANLARINDA İŞ BİRLİĞİNE DAİR ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "18/7/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7523",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE UKRAYNA HÜKÜMETİ ARASINDA SERBEST TİCARET ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA VE ANLAŞMANIN EKLERİNE İLİŞKİN DEĞİŞİKLİKLERİN CUMHURBAŞKANINCA DOĞRUDAN ONAYLANMASINA DAİR YETKİ VERİLMESİNE İLİŞKİN KANUN",
+   "accepted": "28/7/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7525",
+   "title": "AVRUPA KONSEYİ İMTİYAZ VE MUAFİYETLERİ UMUMÎ ANLAŞMASINA EK ÜÇÜNCÜ PROTOKOLÜN ONAYLANMASINA DAİR 29/8/1961 TARİHLİ VE 358 SAYILI KANUNA EK KANUNDA DEĞİŞİKLİK YAPILMASI HAKKINDA KANUN",
+   "accepted": "28/7/2024",
+   "state": "stale",
+   "stats": {
+    "ops": 3,
+    "ops_act_unresolved": 3
+   },
+   "by_severity": {
+    "info": 1
+   },
+   "by_kind": {
+    "act_unresolved": 1
+   }
+  },
+  {
+   "law": "7526",
+   "title": "AVRUPA İMAR VE KALKINMA BANKASININ KURULUŞ ANLAŞMASINDA DEĞİŞİKLİK YAPILMASINA İLİŞKİN 259 VE 260 SAYILI GUVERNÖRLER KURULU KARARLARININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "28/7/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7530",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE KIRGIZ CUMHURİYETİ BAKANLAR KURULU ARASINDA KÜLTÜR MERKEZLERİNİN KURULMASI VE İŞLEYİŞİ HAKKINDA ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "24/10/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7535",
+   "title": "2025 YILI MERKEZİ YÖNETİM BÜTÇE KANUNU",
+   "accepted": "21/12/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7536",
+   "title": "2023 YILI MERKEZİ YÖNETİM KESİN HESAP KANUNU",
+   "accepted": "21/12/2024",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7541",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE PAKİSTAN İSLAM CUMHURİYETİ HÜKÜMETİ ARASINDA HÜKÜMLÜLERİN NAKLİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "14/2/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7543",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE TÜRKMENİSTAN HÜKÜMETİ ARASINDA ORTAK TÜRKMEN-TÜRK GENEL EĞİTİM OKULUNA İLİŞKİN MUTABAKAT ZAPTININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "26/2/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7544",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE AZERBAYCAN CUMHURİYETİ HÜKÜMETİ ARASINDA DOĞAL GAZ ALANINA İLİŞKİN İŞ BİRLİĞİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "26/2/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7556",
+   "title": "PAN-AVRUPA-AKDENİZ TERCİHLİ MENŞE KURALLARINA DAİR BÖLGESEL KONVANSİYON ORTAK KOMİTESİNİN 1/2023 SAYILI KARARININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "21/7/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7558",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE BİRLEŞMİŞ MİLLETLER ÇOCUKLARA YARDIM FONU ARASINDA EV SAHİBİ ÜLKE ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "21/7/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7559",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE BİRLEŞMİŞ MİLLETLER ÇOCUKLARA YARDIM FONU ARASINDA İSTANBUL’DA BİRLEŞMİŞ MİLLETLER ÇOCUKLARA YARDIM FONU KÜRESEL OFİSİ KURULMASINA DAİR ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA İLİŞKİN KANUN",
+   "accepted": "21/7/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7560",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE ROMANYA HÜKÜMETİ ARASINDA UYGUN GÖRÜLEN ALANLARDA GERÇEKLEŞTİRİLECEK PROJELERİN FİNANSMANI HAKKINDA ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "9/10/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7561",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE MALDİVLER CUMHURİYETİ HÜKÜMETİ ARASINDA TERCİHLİ TİCARET ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "9/10/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7562",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE MALEZYA HÜKÜMETİ SERBEST TİCARET ANLAŞMASI ORTAK KOMİTESİ’NİN 30 EKİM 2024 TARİHLİ VE 01/2024 SAYILI KARARININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "9/10/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7563",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE MALTA CUMHURİYETİ HÜKÜMETİ ARASINDA DENİZCİLİK ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "9/10/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7564",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE BİRLEŞMİŞ MİLLETLER YAKIN DOĞU’DAKİ FİLİSTİN MÜLTECİLERİ İÇİN YARDIM VE BAYINDIRLIK AJANSI ARASINDA ANKARA’DA UNRWA OFİSİNİN KURULMASINA DAİR ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/10/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7567",
+   "title": "2026 YILI MERKEZİ YÖNETİM BÜTÇE KANUNU",
+   "accepted": "21/12/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7568",
+   "title": "2024 YILI MERKEZİ YÖNETİM KESİN HESAP KANUNU",
+   "accepted": "21/12/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7569",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÇİN HALK CUMHURİYETİ HONG KONG ÖZEL İDARE BÖLGESİ HÜKÜMETİ ARASINDA GELİR ÜZERİNDEN ALINAN VERGİLERDE ÇİFTE VERGİLENDİRMEYİ ÖNLEME VE VERGİ KAÇAKÇILIĞI İLE VERGİDEN KAÇINMAYA ENGEL OLMA ANLAŞMASI VE EKİ PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "22/12/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7570",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE ÇİN HALK CUMHURİYETİ HONG KONG ÖZEL İDARİ BÖLGESİ HÜKÜMETİ ARASINDA YATIRIMLARIN KARŞILIKLI TEŞVİKİ VE KORUNMASINA İLİŞKİN ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "22/12/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7572",
+   "title": "BİRLEŞMİŞ MİLLETLER DENİZ HUKUKU SÖZLEŞMESİ KAPSAMINDA ULUSAL YETKİ ALANI DIŞINDAKİ ALANLARIN DENİZ BİYOLOJİK ÇEŞİTLİLİĞİNİN KORUNMASI VE SÜRDÜRÜLEBİLİR KULLANIMI ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "24/12/2025",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7575",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE İKTİSADİ İŞBİRLİĞİ VE KALKINMA TEŞKİLATI ARASINDA OECD İSTANBUL MERKEZİ KURULMASINA İLİŞKİN MUTABAKAT ZAPTININ YENİLENMESİNE İLİŞKİN PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "26/2/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7580",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE SOMALİ FEDERAL CUMHURİYETİ HÜKÜMETİ ARASINDA AYNİ HİBE DESTEĞİ ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "7/5/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7581",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ VE İKTİSADİ İŞBİRLİĞİ VE KALKINMA TEŞKİLATI ARASINDA OECD İSTANBUL MERKEZİ KURULMASINA İLİŞKİN MUTABAKAT ZAPTININ YENİLENMESİNE İLİŞKİN PROTOKOLÜN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "14/5/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7583",
+   "title": "TÜRK DEVLETLERİ TEŞKİLATINA ÜYE DEVLETLERİN HÜKÜMETLERİ ARASINDA DİJİTAL EKONOMİ ORTAKLIK ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "11/6/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7585",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE SUUDİ ARABİSTAN KRALLIĞI HÜKÜMETİ ARASINDA YENİLENEBİLİR ENERJİ SANTRALİ PROJELERİNE İLİŞKİN HÜKÜMETLERARASI ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/6/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7586",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE BREZİLYA FEDERATİF CUMHURİYETİ HÜKÜMETİ ARASINDA SAVUNMA SANAYİ İŞ BİRLİĞİ ANLAŞMASININ NOTALARLA BİRLİKTE ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "23/6/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7591",
+   "title": "TÜRKİYE CUMHURİYETİ HÜKÜMETİ İLE BİRLEŞMİŞ MİLLETLER İKLİM DEĞİŞİKLİĞİ ÇERÇEVE SÖZLEŞMESİ, KYOTO PROTOKOLÜ VE PARİS ANLAŞMASI SEKRETARYASI ARASINDA BİRLEŞMİŞ MİLLETLER İKLİM DEĞİŞİKLİĞİ ÇERÇEVE SÖZLEŞMESİ TARAFLAR KONFERANSININ OTUZ BİRİNCİ OTURUMU, KYOTO PROTOKOLÜ TARAFLAR TOPLANTISI OLARAK DÜZENLENEN TARAFLAR KONFERANSININ YİRMİ BİRİNCİ OTURUMU, PARİS ANLAŞMASI TARAFLAR TOPLANTISI OLARAK DÜZENLENEN TARAFLAR KONFERANSININ SEKİZİNCİ OTURUMU, BAĞLI ORGANLARIN OTURUMLARI VE DİĞER BMİDÇS TOPLANTILARINA DAİR ANLAŞMANIN ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "30/7/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7595",
+   "title": "MİLLÎ DAYANIŞMA VE TOPLUMSAL BÜTÜNLEŞMENİN GÜÇLENDİRİLMESİNE DAİR KANUN",
+   "accepted": "10/8/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7596",
+   "title": "TASFİYESİNE KARAR VERİLEN BAZI YATIRIM FONLARI HAKKINDA KANUN",
+   "accepted": "22/10/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7597",
+   "title": "TÜRKİYE CUMHURİYETİ, PAKİSTAN İSLAM CUMHURİYETİ VE SUUDİ ARABİSTAN KRALLIĞI ARASINDA ORTAK SAVUNMA İÇİN MEKKE ANLAŞMASININ ONAYLANMASININ UYGUN BULUNDUĞUNA DAİR KANUN",
+   "accepted": "5/11/2026",
+   "state": "stale",
+   "stats": {},
+   "by_severity": {},
+   "by_kind": {}
+  },
+  {
+   "law": "7599",
+   "title": "YENİLENEBİLİR ENERJİ KAYNAKLARININ ELEKTRİK ENERJİSİ ÜRETİMİ AMAÇLI KULLANIMINA İLİŞKİN KANUN İLE BAZI KANUNLARDA DEĞİŞİKLİK YAPILMASINA DAİR KANUN",
+   "accepted": "3/12/2026",
+   "state": "pending",
+   "stats": {
+    "ops": 18,
+    "ibare_checked": 6,
+    "newtext_refs": 6
+   },
+   "by_severity": {},
+   "by_kind": {}
+  }
+ ],
+ "by_kind": {
+  "parse_blocks": 1,
+  "target_missing": 1,
+  "target_repealed": 1,
+  "anchor_missing": 1,
+  "act_unresolved": 1
+ }
+}

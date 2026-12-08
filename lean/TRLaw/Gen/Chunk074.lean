@@ -8,6 +8,25 @@ open TRLaw
 -- long codes (TTK, 1,535 articles) nest deeper than the default limit
 set_option maxRecDepth 100000
 
+/-- MİLLÎ SAVUNMA BAKANLIĞI PERSONELİ GÖREVDE YÜKSELME VE UNVAN DEĞİŞİKLİĞİ YÖNETMELİĞİ -/
+def a_KY_9686_5 : Act :=
+  { id := "KY-9686-5",
+    inForce := [100, 200, 300, 400, 500, 600, 700, 900, 1300, 1301, 1400, 1600, 1700, 1701, 1800, 1900, 2000, 2100, 2201, 2202, 2300, 2400, 1000100, 2000100, 2000200, 2000300, 2000400, 2000500, 2000600],
+    repealed := [800, 1000, 1100, 1200, 1500, 2200],
+    annulled := [] }
+
+def a_KY_9686_5_claims : List Claim := [
+  ⟨"KY-9686-5 madde 4", 500, .resolves⟩,
+  ⟨"KY-9686-5 madde 7", 500, .resolves⟩,
+  ⟨"KY-9686-5 madde 18", 1600, .resolves⟩,
+  ⟨"KY-9686-5 madde 21", 500, .resolves⟩,
+  ⟨"KY-9686-5 geçici madde 1", 700, .resolves⟩,
+  ⟨"KY-9686-5 geçici madde 3", 500, .resolves⟩,
+  ⟨"KY-9686-5 geçici madde 6", 500, .resolves⟩
+]
+
+theorem a_KY_9686_5_refs_checked : a_KY_9686_5.check a_KY_9686_5_claims = true := by decide +kernel
+
 /-- TÜRK SİLAHLI KUVVETLERİ PERSONELİNİN ÖĞRENİM, EĞİTİM VE YETİŞTİRME MASRAFLARININ TESPİTİNE DAİR YÖNETMELİK -/
 def a_KY_9702_5 : Act :=
   { id := "KY-9702-5",
@@ -661,22 +680,5 @@ def a_T_215799_3_claims : List Claim := [
 ]
 
 theorem a_T_215799_3_refs_checked : a_T_215799_3.check a_T_215799_3_claims = true := by decide +kernel
-
-/-- SOYADI NİZAMNAMESİ -/
-def a_T_21759_3 : Act :=
-  { id := "T-21759-3",
-    inForce := [100, 200, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1500, 1600, 1700, 1800, 1900, 2600, 5300],
-    repealed := [300, 400, 1300, 1400],
-    annulled := [] }
-
-def a_T_21759_3_claims : List Claim := [
-  ⟨"T-21759-3 madde 12", 700, .resolves⟩,
-  ⟨"T-21759-3 madde 12", 800, .resolves⟩,
-  ⟨"T-21759-3 madde 12", 900, .resolves⟩,
-  ⟨"T-21759-3 madde 12", 1000, .resolves⟩,
-  ⟨"T-21759-3 madde 12", 1100, .resolves⟩
-]
-
-theorem a_T_21759_3_refs_checked : a_T_21759_3.check a_T_21759_3_claims = true := by decide +kernel
 
 end TRLaw.Gen

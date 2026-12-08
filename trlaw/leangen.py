@@ -100,6 +100,8 @@ def main():
         modules.append(name)
 
     root = ["import TRLaw.Kernel"] + [f"import TRLaw.Gen.{m}" for m in modules]
+    if (ROOT / "lean" / "TRLaw" / "Bills.lean").exists():  # written by trlaw.billlean
+        root.append("import TRLaw.Bills")
     (ROOT / "lean" / "TRLaw.lean").write_text("\n".join(root) + "\n")
     summary = {"acts": len(tgts), "modules": len(modules), "claims": dict(totals), "claims_total": sum(totals.values())}
     (ROOT / "out" / "lean_summary.json").write_text(json.dumps(summary, indent=1))

@@ -676,9 +676,9 @@ theorem a_K_7068_5_refs_checked : a_K_7068_5.check a_K_7068_5_claims = true := b
 /-- OLAĞANÜSTÜ HAL İŞLEMLERİ İNCELEME KOMİSYONU KURULMASI HAKKINDA KANUN HÜKMÜNDE KARARNAMENİN DEĞİŞTİRİLEREK KABUL EDİLMESİNE DAİR KANUN -/
 def a_K_7075_5 : Act :=
   { id := "K-7075-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1001, 1100, 1200, 1300, 1400, 1500, 1000100, 2000100, 2000200, 2000300, 2000400, 2000500],
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1000100, 2000100, 2000200, 2000300, 2000400, 2000500],
     repealed := [],
-    annulled := [] }
+    annulled := [1001] }
 
 def a_K_7075_5_claims : List Claim := [
   ⟨"K-7075-5 madde 4", 100, .resolves⟩,
@@ -690,8 +690,8 @@ def a_K_7075_5_claims : List Claim := [
   ⟨"K-7075-5 geçici madde 5", 300, .resolves⟩,
   ⟨"KHK-703-5 madde 219", 1000, .resolves⟩,
   ⟨"KHK-703-5 madde 219", 1000100, .resolves⟩,
-  ⟨"KY-34659-5 madde 3", 1001, .resolves⟩,
-  ⟨"KY-34659-5 madde 8", 1001, .resolves⟩
+  ⟨"KY-34659-5 madde 3", 1001, .annulled⟩,
+  ⟨"KY-34659-5 madde 8", 1001, .annulled⟩
 ]
 
 theorem a_K_7075_5_refs_checked : a_K_7075_5.check a_K_7075_5_claims = true := by decide +kernel
@@ -712,14 +712,14 @@ theorem a_K_7080_5_refs_checked : a_K_7080_5.check a_K_7080_5_claims = true := b
 /-- OLAĞANÜSTÜ HAL KAPSAMINDA BAZI TEDBİRLER ALINMASI HAKKINDA KANUN HÜKMÜNDE KARARNAMENİN KABUL EDİLMESİNE DAİR KANUN -/
 def a_K_7082_5 : Act :=
   { id := "K-7082-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900],
+    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1400, 1500, 1600, 1700, 1800, 1900],
     repealed := [],
-    annulled := [] }
+    annulled := [1100, 1200, 1300] }
 
 def a_K_7082_5_claims : List Claim := [
   ⟨"CBY-923393-5 madde 23", 1400, .resolves⟩,
   ⟨"K-3713-5 ek madde 3", 1400, .resolves⟩,
-  ⟨"K-7082-5 madde 18", 1300, .resolves⟩,
+  ⟨"K-7082-5 madde 18", 1300, .annulled⟩,
   ⟨"K-7082-5 madde 19", 100, .resolves⟩,
   ⟨"K-7082-5 madde 19", 200, .resolves⟩,
   ⟨"KY-18420-5 madde 15", 900, .resolves⟩,
@@ -732,9 +732,9 @@ theorem a_K_7082_5_refs_checked : a_K_7082_5.check a_K_7082_5_claims = true := b
 /-- OLAĞANÜSTÜ HAL KAPSAMINDA BAZI TEDBİRLER ALINMASI HAKKINDA KANUN HÜKMÜNDE KARARNAMENİN KABUL EDİLMESİNE DAİR KANUN -/
 def a_K_7083_5 : Act :=
   { id := "K-7083-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000],
+    inForce := [100, 200, 300, 400, 500, 700, 900, 1000],
     repealed := [],
-    annulled := [] }
+    annulled := [600, 800] }
 
 def a_K_7083_5_claims : List Claim := [
   ⟨"K-7083-5 madde 10", 100, .resolves⟩
@@ -760,9 +760,9 @@ theorem a_K_7084_5_refs_checked : a_K_7084_5.check a_K_7084_5_claims = true := b
 /-- OLAĞANÜSTÜ HAL KAPSAMINDA BAZI TEDBİRLER ALINMASI HAKKINDA KANUN HÜKMÜNDE KARARNAMENİN KABUL EDİLMESİNE DAİR KANUN -/
 def a_K_7085_5 : Act :=
   { id := "K-7085-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900],
+    inForce := [100, 200, 300, 600, 700, 800, 900],
     repealed := [],
-    annulled := [] }
+    annulled := [400, 500] }
 
 def a_K_7085_5_claims : List Claim := [
   ⟨"K-7085-5 madde 9", 100, .resolves⟩

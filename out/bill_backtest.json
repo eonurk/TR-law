@@ -1,0 +1,892 @@
+{
+ "laws": [
+  "7560",
+  "7561",
+  "7562",
+  "7563",
+  "7564",
+  "7565",
+  "7566",
+  "7567",
+  "7568",
+  "7569",
+  "7570",
+  "7571",
+  "7572",
+  "7573",
+  "7574",
+  "7575",
+  "7576",
+  "7577",
+  "7578",
+  "7579",
+  "7580",
+  "7581",
+  "7582",
+  "7583",
+  "7584",
+  "7585",
+  "7586",
+  "7587",
+  "7588",
+  "7589",
+  "7590",
+  "7591",
+  "7592",
+  "7593",
+  "7594",
+  "7595",
+  "7596",
+  "7597",
+  "7598",
+  "7599"
+ ],
+ "totals": {
+  "ops": 881,
+  "traced": 817,
+  "marks": 486,
+  "marks_explained": 475,
+  "no_article": 11,
+  "out_of_model": 6,
+  "untraced": 44,
+  "untraced_applied": 41,
+  "untraced_unverified": 3,
+  "traced_other_article": 3
+ },
+ "precision": 0.9456,
+ "confirmed": 0.9931,
+ "recall": 0.9774,
+ "rows": [
+  {
+   "law": "7566",
+   "art": 7,
+   "item": "",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "mülga fıkra 5",
+   "clause": "492 sayılı Kanuna bağlı (2) sayılı Tarifenin “I-Değer veya ağırlık üzerinden alınan nispi harçlar:” başlıklı bölümünün mülga (5) numaralı fıkrası aşağıdaki şekilde yeniden düzenlenmiştir."
+  },
+  {
+   "law": "7566",
+   "art": 8,
+   "item": "",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "fıkra 20 / bent (a)",
+   "clause": "492 sayılı Kanuna bağlı (4) sayılı Tarifenin “I-Tapu işlemleri:” başlıklı bölümünün (20) numaralı fıkrasının (a) bendinde yer alan “beyan edilen devir ve iktisap bedelinden az olmamak üzere emlak verg"
+  },
+  {
+   "law": "7566",
+   "art": 9,
+   "item": "a) 1)",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "mülga fıkra 1",
+   "clause": "Mülga (1) numaralı fıkrası aşağıdaki şekilde yeniden düzenlenmiştir."
+  },
+  {
+   "law": "7566",
+   "art": 9,
+   "item": "b) 1)",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "fıkra 10 / başlık",
+   "clause": "(9) ve (10) numaralı fıkralarının başlığının sonuna “(Her yıl için)” parantez içi hükmü eklenmiş, (10) numaralı fıkrada yer alan “ve gıdai” ibaresi çıkarılmış, aynı fıkraya “verilecek ruhsatnameler” i"
+  },
+  {
+   "law": "7566",
+   "art": 9,
+   "item": "b) 1)",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "fıkra 10",
+   "clause": "(9) ve (10) numaralı fıkralarının başlığının sonuna “(Her yıl için)” parantez içi hükmü eklenmiş, (10) numaralı fıkrada yer alan “ve gıdai” ibaresi çıkarılmış, aynı fıkraya “verilecek ruhsatnameler” i"
+  },
+  {
+   "law": "7566",
+   "art": 9,
+   "item": "b) 1)",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "fıkra 10",
+   "clause": "(9) ve (10) numaralı fıkralarının başlığının sonuna “(Her yıl için)” parantez içi hükmü eklenmiş, (10) numaralı fıkrada yer alan “ve gıdai” ibaresi çıkarılmış, aynı fıkraya “verilecek ruhsatnameler” i"
+  },
+  {
+   "law": "7566",
+   "art": 9,
+   "item": "b) 2)",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "mülga fıkra 12",
+   "clause": "Mülga (12) numaralı fıkrası aşağıdaki şekilde yeniden düzenlenmiştir."
+  },
+  {
+   "law": "7566",
+   "art": 9,
+   "item": "b) 3)",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "mülga fıkra 17",
+   "clause": "Mülga (17) numaralı fıkrası aşağıdaki şekilde yeniden düzenlenmiştir."
+  },
+  {
+   "law": "7566",
+   "art": 9,
+   "item": "b) 4)",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "fıkra 19 / bent (f), (g), (h), (i), (j)",
+   "clause": "(19) numaralı fıkrasının (f), (g), (h), (i), (j) bentlerinin sonuna “(Her yıl için)” parantez içi hükmü eklenmiştir."
+  },
+  {
+   "law": "7566",
+   "art": 9,
+   "item": "c)",
+   "verdict": "no_article",
+   "act": "K-492-5",
+   "place": "mülga fıkra 2",
+   "clause": "“XI- Finansal faaliyet harçları” başlıklı bölümünün mülga (2) numaralı fıkrası aşağıdaki şekilde yeniden düzenlenmiştir."
+  },
+  {
+   "law": "7566",
+   "verdict": "mark_unexplained",
+   "act": "K-492-5",
+   "article": "geçici madde 1",
+   "bill_art": 8
+  },
+  {
+   "law": "7566",
+   "verdict": "mark_unexplained",
+   "act": "K-492-5",
+   "article": "geçici madde 1",
+   "bill_art": 9
+  },
+  {
+   "law": "7566",
+   "verdict": "mark_unexplained",
+   "act": "K-492-5",
+   "article": "geçici madde 1",
+   "bill_art": 7
+  },
+  {
+   "law": "7573",
+   "art": 5,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-3065-5",
+   "verb": "amend",
+   "place": "geçici madde 17 / fıkra 1",
+   "codes": [
+    "geçici madde 17"
+   ],
+   "clause": "25/10/1984 tarihli ve 3065 sayılı Katma Değer Vergisi Kanununun geçici 17 nci maddesinin birinci fıkrasında yer alan “31/12/2025” ibaresi “31/12/2030” şeklinde değiştirilmiştir."
+  },
+  {
+   "law": "7573",
+   "art": 10,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-6741-5",
+   "verb": "amend",
+   "place": "madde 6 / fıkra 1",
+   "codes": [
+    "madde 6"
+   ],
+   "clause": "19/8/2016 tarihli ve 6741 sayılı Türkiye Varlık Fonu Yönetimi Anonim Şirketinin Kurulması ile Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanunun 6 ncı maddesinin birinci fıkrasında yer alan “Şirket tarafından kurulacak diğer şirketler, Tür"
+  },
+  {
+   "law": "7573",
+   "art": 10,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-6741-5",
+   "verb": "amend",
+   "place": "madde 6 / fıkra 2, 3",
+   "codes": [
+    "madde 6"
+   ],
+   "clause": "19/8/2016 tarihli ve 6741 sayılı Türkiye Varlık Fonu Yönetimi Anonim Şirketinin Kurulması ile Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanunun 6 ncı maddesinin birinci fıkrasında yer alan “Şirket tarafından kurulacak diğer şirketler, Tür"
+  },
+  {
+   "law": "7574",
+   "art": 28,
+   "item": "",
+   "verdict": "untraced",
+   "applied": null,
+   "act": "K-2918-5",
+   "verb": "amend",
+   "place": "madde 103 / başlık",
+   "codes": [
+    "madde 103"
+   ],
+   "clause": "2918 sayılı Kanunun 103 üncü maddesinin başlığında yer alan “motorlu bisiklet” ibaresi “elektrikli skuter” şeklinde ve birinci fıkrasında yer alan “taşıtlar ile motorlu bisiklet” ibaresi “taşıt ve elektrikli skuter” şeklinde değiştirilmişti"
+  },
+  {
+   "law": "7574",
+   "art": 28,
+   "item": "",
+   "verdict": "untraced",
+   "applied": null,
+   "act": "K-2918-5",
+   "verb": "amend",
+   "place": "madde 103 / fıkra 1",
+   "codes": [
+    "madde 103"
+   ],
+   "clause": "2918 sayılı Kanunun 103 üncü maddesinin başlığında yer alan “motorlu bisiklet” ibaresi “elektrikli skuter” şeklinde ve birinci fıkrasında yer alan “taşıtlar ile motorlu bisiklet” ibaresi “taşıt ve elektrikli skuter” şeklinde değiştirilmişti"
+  },
+  {
+   "law": "7576",
+   "art": 19,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 1",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "4915 sayılı Kanunun 3 üncü maddesinin birinci fıkrasında yer alan “Spor Hizmetleri” ibaresi “Emniyet” şeklinde, “Bakanlığa” ibareleri “Genel Müdürlüğe” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “"
+  },
+  {
+   "law": "7576",
+   "art": 19,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 1",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "4915 sayılı Kanunun 3 üncü maddesinin birinci fıkrasında yer alan “Spor Hizmetleri” ibaresi “Emniyet” şeklinde, “Bakanlığa” ibareleri “Genel Müdürlüğe” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “"
+  },
+  {
+   "law": "7576",
+   "art": 19,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 1",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "4915 sayılı Kanunun 3 üncü maddesinin birinci fıkrasında yer alan “Spor Hizmetleri” ibaresi “Emniyet” şeklinde, “Bakanlığa” ibareleri “Genel Müdürlüğe” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “"
+  },
+  {
+   "law": "7576",
+   "art": 19,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 2",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "4915 sayılı Kanunun 3 üncü maddesinin birinci fıkrasında yer alan “Spor Hizmetleri” ibaresi “Emniyet” şeklinde, “Bakanlığa” ibareleri “Genel Müdürlüğe” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “"
+  },
+  {
+   "law": "7576",
+   "art": 19,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 4",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "4915 sayılı Kanunun 3 üncü maddesinin birinci fıkrasında yer alan “Spor Hizmetleri” ibaresi “Emniyet” şeklinde, “Bakanlığa” ibareleri “Genel Müdürlüğe” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “"
+  },
+  {
+   "law": "7576",
+   "art": 19,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 5, 6",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "4915 sayılı Kanunun 3 üncü maddesinin birinci fıkrasında yer alan “Spor Hizmetleri” ibaresi “Emniyet” şeklinde, “Bakanlığa” ibareleri “Genel Müdürlüğe” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 1",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 2",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 4",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 5",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 5",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 5",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 6",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 7",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 7",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 8",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 21,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 8",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "4915 sayılı Kanunun 20 nci maddesinin birinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, ikinci fıkrasında yer alan “av koruma memurları” ibaresi “orman muhafaza memurları, av ve doğa koruma memurları” şeklinde, dördü"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(2) a)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-2873-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 1",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "3 üncü maddesinin birinci fıkrasında yer alan “Orman ve Su İşleri Bakanlığınca” ibaresi “Bakanlıkça” şeklinde, ikinci fıkrasında yer alan “Orman ve Su İşleri Bakanının” ibaresi “Tarım ve Orman Bakanının” şeklinde, üçüncü fıkrasında yer alan"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(2) a)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-2873-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 2",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "3 üncü maddesinin birinci fıkrasında yer alan “Orman ve Su İşleri Bakanlığınca” ibaresi “Bakanlıkça” şeklinde, ikinci fıkrasında yer alan “Orman ve Su İşleri Bakanının” ibaresi “Tarım ve Orman Bakanının” şeklinde, üçüncü fıkrasında yer alan"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(2) a)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-2873-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 3",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "3 üncü maddesinin birinci fıkrasında yer alan “Orman ve Su İşleri Bakanlığınca” ibaresi “Bakanlıkça” şeklinde, ikinci fıkrasında yer alan “Orman ve Su İşleri Bakanının” ibaresi “Tarım ve Orman Bakanının” şeklinde, üçüncü fıkrasında yer alan"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(2) a)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-2873-5",
+   "verb": "amend",
+   "place": "madde 3 / fıkra 3",
+   "codes": [
+    "madde 3"
+   ],
+   "clause": "3 üncü maddesinin birinci fıkrasında yer alan “Orman ve Su İşleri Bakanlığınca” ibaresi “Bakanlıkça” şeklinde, ikinci fıkrasında yer alan “Orman ve Su İşleri Bakanının” ibaresi “Tarım ve Orman Bakanının” şeklinde, üçüncü fıkrasında yer alan"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) a)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 4 / fıkra 1 / cümle son",
+   "codes": [
+    "madde 4"
+   ],
+   "clause": "4 üncü maddesinin birinci fıkrasının son cümlesinde yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “tarım ve köyişleri ile orman” ibaresi “Bakanlık ile Genel Müdürlük” şeklinde, üçüncü, beşinci, altınc"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) a)",
+   "verdict": "untraced",
+   "applied": null,
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 4 / fıkra 2",
+   "codes": [
+    "madde 4"
+   ],
+   "clause": "4 üncü maddesinin birinci fıkrasının son cümlesinde yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “tarım ve köyişleri ile orman” ibaresi “Bakanlık ile Genel Müdürlük” şeklinde, üçüncü, beşinci, altınc"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) a)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 4 / fıkra 3, 5, 6, 7",
+   "codes": [
+    "madde 4"
+   ],
+   "clause": "4 üncü maddesinin birinci fıkrasının son cümlesinde yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “tarım ve köyişleri ile orman” ibaresi “Bakanlık ile Genel Müdürlük” şeklinde, üçüncü, beşinci, altınc"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) a)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 4 / fıkra 8 / cümle son",
+   "codes": [
+    "madde 4"
+   ],
+   "clause": "4 üncü maddesinin birinci fıkrasının son cümlesinde yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “tarım ve köyişleri ile orman” ibaresi “Bakanlık ile Genel Müdürlük” şeklinde, üçüncü, beşinci, altınc"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) e)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 12 / fıkra 1",
+   "codes": [
+    "madde 12"
+   ],
+   "clause": "12 nci maddesinin birinci fıkrasında yer alan “Bakanlığın” ibaresi “Genel Müdürlüğün” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasının son cümlesi ile üçüncü fıkrasında yer alan “Bakanlıkça” ibareleri “Genel Müd"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) e)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 12 / fıkra 1",
+   "codes": [
+    "madde 12"
+   ],
+   "clause": "12 nci maddesinin birinci fıkrasında yer alan “Bakanlığın” ibaresi “Genel Müdürlüğün” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasının son cümlesi ile üçüncü fıkrasında yer alan “Bakanlıkça” ibareleri “Genel Müd"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) e)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 12 / fıkra 2 / cümle son",
+   "codes": [
+    "madde 12"
+   ],
+   "clause": "12 nci maddesinin birinci fıkrasında yer alan “Bakanlığın” ibaresi “Genel Müdürlüğün” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasının son cümlesi ile üçüncü fıkrasında yer alan “Bakanlıkça” ibareleri “Genel Müd"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) e)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 12 / fıkra 3",
+   "codes": [
+    "madde 12"
+   ],
+   "clause": "12 nci maddesinin birinci fıkrasında yer alan “Bakanlığın” ibaresi “Genel Müdürlüğün” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasının son cümlesi ile üçüncü fıkrasında yer alan “Bakanlıkça” ibareleri “Genel Müd"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) ğ)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 15 / fıkra 1",
+   "codes": [
+    "madde 15"
+   ],
+   "clause": "15 inci maddesinin birinci fıkrasında yer alan “Bakanlıktan” ibaresi “Genel Müdürlükten” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde değiştirilmişti"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) ğ)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 15 / fıkra 1",
+   "codes": [
+    "madde 15"
+   ],
+   "clause": "15 inci maddesinin birinci fıkrasında yer alan “Bakanlıktan” ibaresi “Genel Müdürlükten” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde değiştirilmişti"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) ğ)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 15 / fıkra 2",
+   "codes": [
+    "madde 15"
+   ],
+   "clause": "15 inci maddesinin birinci fıkrasında yer alan “Bakanlıktan” ibaresi “Genel Müdürlükten” şeklinde, “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde, ikinci fıkrasında yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde değiştirilmişti"
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) h)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 18 / fıkra 2",
+   "codes": [
+    "madde 18"
+   ],
+   "clause": "18 inci maddesinin ikinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, üçüncü fıkrasının son cümlesinde yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde değiştirilmiştir."
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) h)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-4915-5",
+   "verb": "amend",
+   "place": "madde 18 / fıkra 3 / cümle son",
+   "codes": [
+    "madde 18"
+   ],
+   "clause": "18 inci maddesinin ikinci fıkrasında yer alan “Bakanlık” ibaresi “Genel Müdürlük” şeklinde, üçüncü fıkrasının son cümlesinde yer alan “Bakanlıkça” ibaresi “Genel Müdürlükçe” şeklinde değiştirilmiştir."
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) j)",
+   "verdict": "traced_other_article",
+   "act": "K-4915-5",
+   "place": "madde 28 / fıkra 3",
+   "marks": {
+    "madde 28": [
+     24
+    ]
+   }
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) j)",
+   "verdict": "traced_other_article",
+   "act": "K-4915-5",
+   "place": "madde 28 / fıkra 4",
+   "marks": {
+    "madde 28": [
+     24
+    ]
+   }
+  },
+  {
+   "law": "7576",
+   "art": 28,
+   "item": "(3) j)",
+   "verdict": "traced_other_article",
+   "act": "K-4915-5",
+   "place": "madde 28 / fıkra 5",
+   "marks": {
+    "madde 28": [
+     24
+    ]
+   }
+  },
+  {
+   "law": "7576",
+   "verdict": "mark_unexplained",
+   "act": "K-4915-5",
+   "article": "madde 10",
+   "bill_art": 28
+  },
+  {
+   "law": "7576",
+   "verdict": "mark_unexplained",
+   "act": "K-4915-5",
+   "article": "madde 17",
+   "bill_art": 28
+  },
+  {
+   "law": "7576",
+   "verdict": "mark_unexplained",
+   "act": "K-4915-5",
+   "article": "madde 19",
+   "bill_art": 21
+  },
+  {
+   "law": "7576",
+   "verdict": "mark_unexplained",
+   "act": "K-4915-5",
+   "article": "madde 28",
+   "bill_art": 24
+  },
+  {
+   "law": "7587",
+   "art": 16,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-2918-5",
+   "verb": "amend",
+   "place": "madde 20 / fıkra 1 / bent (a)",
+   "codes": [
+    "madde 20"
+   ],
+   "clause": "13/10/1983 tarihli ve 2918 sayılı Karayolları Trafik Kanununun 20 nci maddesinin birinci fıkrasının (a) bendinde yer alan “üç iş günü” ibaresi “on beş iş günü” şeklinde değiştirilmiştir."
+  },
+  {
+   "law": "7587",
+   "art": 17,
+   "item": "",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-3065-5",
+   "verb": "amend",
+   "place": "madde 17 / fıkra 4 / bent (a)",
+   "codes": [
+    "madde 17"
+   ],
+   "clause": "25/10/1984 tarihli ve 3065 sayılı Katma Değer Vergisi Kanununun 17 nci maddesinin (4) numaralı fıkrasının (a) bendinde yer alan “mükerrer 20/B maddesi” ibaresi “mükerrer 20/B ve geçici 94 üncü maddeleri” şeklinde değiştirilmiştir."
+  },
+  {
+   "law": "7590",
+   "art": 27,
+   "item": "(2) e)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-5651-5",
+   "verb": "amend",
+   "place": "madde 8 / fıkra 3, 7, 8, 13, 14",
+   "codes": [
+    "madde 8"
+   ],
+   "clause": "8 inci maddesinin üçüncü, yedinci, sekizinci, onüçüncü ve ondördüncü fıkralarında yer alan “Kuruma” ibareleri “Başkanlığa” şeklinde, onikinci ve onüçüncü fıkralarında yer alan “Kurum” ibareleri “Başkanlık” şeklinde değiştirilmiş ve onbirinc"
+  },
+  {
+   "law": "7590",
+   "art": 27,
+   "item": "(2) e)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-5651-5",
+   "verb": "amend",
+   "place": "madde 8 / fıkra 12, 13",
+   "codes": [
+    "madde 8"
+   ],
+   "clause": "8 inci maddesinin üçüncü, yedinci, sekizinci, onüçüncü ve ondördüncü fıkralarında yer alan “Kuruma” ibareleri “Başkanlığa” şeklinde, onikinci ve onüçüncü fıkralarında yer alan “Kurum” ibareleri “Başkanlık” şeklinde değiştirilmiş ve onbirinc"
+  },
+  {
+   "law": "7590",
+   "art": 27,
+   "item": "(2) e)",
+   "verdict": "untraced",
+   "applied": "new wording present",
+   "act": "K-5651-5",
+   "verb": "add",
+   "place": "madde 8 / fıkra 11",
+   "codes": [
+    "madde 8"
+   ],
+   "clause": "8 inci maddesinin üçüncü, yedinci, sekizinci, onüçüncü ve ondördüncü fıkralarında yer alan “Kuruma” ibareleri “Başkanlığa” şeklinde, onikinci ve onüçüncü fıkralarında yer alan “Kurum” ibareleri “Başkanlık” şeklinde değiştirilmiş ve onbirinc"
+  },
+  {
+   "law": "7590",
+   "verdict": "mark_unexplained",
+   "act": "K-2863-5",
+   "article": "madde 78",
+   "bill_art": 4
+  },
+  {
+   "law": "7590",
+   "verdict": "mark_unexplained",
+   "act": "K-488-5",
+   "article": "madde 33",
+   "bill_art": 1
+  },
+  {
+   "law": "7590",
+   "verdict": "mark_unexplained",
+   "act": "K-5651-5",
+   "article": "ek madde 5",
+   "bill_art": 27
+  },
+  {
+   "law": "7590",
+   "verdict": "mark_unexplained",
+   "act": "K-7545-5",
+   "article": "madde 21",
+   "bill_art": 26
+  },
+  {
+   "law": "7592",
+   "art": 20,
+   "item": "",
+   "verdict": "no_article",
+   "act": "K-2809-5",
+   "place": "(whole act)",
+   "clause": "2809 sayılı Kanuna aşağıdaki ek madde ve bu maddeye bağlı ekli (2) sayılı liste eklenmiştir."
+  }
+ ]
+}

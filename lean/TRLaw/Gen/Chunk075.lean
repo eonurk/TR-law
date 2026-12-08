@@ -8,6 +8,23 @@ open TRLaw
 -- long codes (TTK, 1,535 articles) nest deeper than the default limit
 set_option maxRecDepth 100000
 
+/-- SOYADI NİZAMNAMESİ -/
+def a_T_21759_3 : Act :=
+  { id := "T-21759-3",
+    inForce := [100, 200, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1500, 1600, 1700, 1800, 1900, 2600, 5300],
+    repealed := [300, 400, 1300, 1400],
+    annulled := [] }
+
+def a_T_21759_3_claims : List Claim := [
+  ⟨"T-21759-3 madde 12", 700, .resolves⟩,
+  ⟨"T-21759-3 madde 12", 800, .resolves⟩,
+  ⟨"T-21759-3 madde 12", 900, .resolves⟩,
+  ⟨"T-21759-3 madde 12", 1000, .resolves⟩,
+  ⟨"T-21759-3 madde 12", 1100, .resolves⟩
+]
+
+theorem a_T_21759_3_refs_checked : a_T_21759_3.check a_T_21759_3_claims = true := by decide +kernel
+
 /-- İSKAN MUAFİYETLERİ NİZAMNAMESİ -/
 def a_T_21777_3 : Act :=
   { id := "T-21777-3",
@@ -989,69 +1006,5 @@ def a_T_74496_5_claims : List Claim := [
 ]
 
 theorem a_T_74496_5_refs_checked : a_T_74496_5.check a_T_74496_5_claims = true := by decide +kernel
-
-/-- ULUSLARARASI SAĞLIK TÜZÜĞÜ -/
-def a_T_75578_5 : Act :=
-  { id := "T-75578-5",
-    inForce := [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 4700, 4800, 4900, 5000, 5100, 5200, 5300, 5400, 5500, 5600, 5700, 5800, 5900, 6000, 6100, 6200, 6300, 6400, 6500, 6600, 6700, 6800, 6900, 7200, 7300, 7400, 7500, 7600, 7700, 7800, 7900, 8000, 8100, 8200, 8300, 8400, 8500, 8600, 8700, 8800, 8900, 9000, 9100, 9200, 9300, 9400, 9500, 9600, 9700, 9800, 9900, 10000, 10100, 10200, 10300, 10400, 10500, 10600, 10700],
-    repealed := [],
-    annulled := [] }
-
-def a_T_75578_5_claims : List Claim := [
-  ⟨"T-75578-5 madde 1", 9800, .resolves⟩,
-  ⟨"T-75578-5 madde 6", 300, .resolves⟩,
-  ⟨"T-75578-5 madde 6", 500, .resolves⟩,
-  ⟨"T-75578-5 madde 9", 700, .resolves⟩,
-  ⟨"T-75578-5 madde 11", 900, .resolves⟩,
-  ⟨"T-75578-5 madde 12", 1100, .resolves⟩,
-  ⟨"T-75578-5 madde 17", 5400, .resolves⟩,
-  ⟨"T-75578-5 madde 18", 100, .resolves⟩,
-  ⟨"T-75578-5 madde 19", 1400, .resolves⟩,
-  ⟨"T-75578-5 madde 21", 1700, .resolves⟩,
-  ⟨"T-75578-5 madde 22", 2100, .resolves⟩,
-  ⟨"T-75578-5 madde 31", 2800, .resolves⟩,
-  ⟨"T-75578-5 madde 34", 3000, .resolves⟩,
-  ⟨"T-75578-5 madde 35", 7500, .resolves⟩,
-  ⟨"T-75578-5 madde 38", 3100, .resolves⟩,
-  ⟨"T-75578-5 madde 42", 8000, .resolves⟩,
-  ⟨"T-75578-5 madde 44", 3500, .resolves⟩,
-  ⟨"T-75578-5 madde 45", 3400, .resolves⟩,
-  ⟨"T-75578-5 madde 54", 1700, .resolves⟩,
-  ⟨"T-75578-5 madde 58", 5400, .resolves⟩,
-  ⟨"T-75578-5 madde 59", 3900, .resolves⟩,
-  ⟨"T-75578-5 madde 59", 5800, .resolves⟩,
-  ⟨"T-75578-5 madde 61", 3900, .resolves⟩,
-  ⟨"T-75578-5 madde 61", 5800, .resolves⟩,
-  ⟨"T-75578-5 madde 73", 7500, .resolves⟩,
-  ⟨"T-75578-5 madde 74", 2600, .resolves⟩,
-  ⟨"T-75578-5 madde 76", 3500, .resolves⟩,
-  ⟨"T-75578-5 madde 76", 7500, .resolves⟩,
-  ⟨"T-75578-5 madde 77", 7400, .resolves⟩,
-  ⟨"T-75578-5 madde 78", 7500, .resolves⟩,
-  ⟨"T-75578-5 madde 78", 3900, .resolves⟩,
-  ⟨"T-75578-5 madde 79", 7800, .resolves⟩,
-  ⟨"T-75578-5 madde 80", 7400, .resolves⟩,
-  ⟨"T-75578-5 madde 81", 7500, .resolves⟩,
-  ⟨"T-75578-5 madde 82", 3900, .resolves⟩,
-  ⟨"T-75578-5 madde 85", 8600, .resolves⟩,
-  ⟨"T-75578-5 madde 88", 8600, .resolves⟩,
-  ⟨"T-75578-5 madde 96", 2600, .resolves⟩,
-  ⟨"T-75578-5 madde 99", 10100, .resolves⟩,
-  ⟨"T-75578-5 madde 99", 6100, .resolves⟩,
-  ⟨"T-75578-5 madde 99", 6200, .resolves⟩,
-  ⟨"T-75578-5 madde 101", 9900, .resolves⟩,
-  ⟨"T-75578-5 madde 103", 10100, .resolves⟩,
-  ⟨"T-75578-5 madde 104", 9900, .resolves⟩,
-  ⟨"T-75578-5 madde 104", 10100, .resolves⟩,
-  ⟨"T-75578-5 madde 105", 9900, .resolves⟩,
-  ⟨"T-75578-5 madde 105", 10000, .resolves⟩,
-  ⟨"T-75578-5 madde 105", 10200, .resolves⟩,
-  ⟨"T-75578-5 madde 105", 10300, .resolves⟩,
-  ⟨"T-75578-5 madde 105", 10400, .resolves⟩,
-  ⟨"T-75578-5 madde 105", 10100, .resolves⟩,
-  ⟨"T-75578-5 madde 107", 9900, .resolves⟩
-]
-
-theorem a_T_75578_5_refs_checked : a_T_75578_5.check a_T_75578_5_claims = true := by decide +kernel
 
 end TRLaw.Gen

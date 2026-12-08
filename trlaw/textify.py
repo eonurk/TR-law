@@ -44,8 +44,10 @@ def textify(html: str) -> tuple[list[Para], dict[int, str]]:
     notes: dict[int, str] = {}
     for div in soup.find_all("div", id=re.compile(r"^ftn\d+$")):
         n = int(div["id"][3:])
-        for a in div.find_all("a"):
-            a.decompose()  # the "[N]" back-link
+        for a in div.find_all("a", href=re.compile(r"_ftnref\d+")):
+            a.decompose()  # the "[N]" back-link; Word bookmarks (<a name=_Hlk…>) hold text
+        for a in div.find_all("a", attrs={"name": re.compile(r"^_ftn\d+$")}):
+            a.decompose()
         notes[n] = _clean(div.get_text(" "))
         div.decompose()
 

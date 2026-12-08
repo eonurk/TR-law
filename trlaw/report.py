@@ -68,6 +68,17 @@ def repealer(r: dict | None) -> str:
     return "not recorded" if (not v or "None" in v) else v
 
 
+def annulled(f: dict) -> bool:
+    """Annulled by the Constitutional Court (İptal), not repealed (Mülga)."""
+    if f["kind"] == "ref_to_annulled":
+        return True
+    return f["kind"] == "ref_to_repealed_fikra" and ((f.get("removal") or {}).get("how") or "").startswith("İptal")
+
+
+def kind_shown(f: dict) -> str:
+    return "annulled" if annulled(f) else f["kind"]
+
+
 def bucket(f: dict) -> str:
     if f.get("in_dayanak"):
         return "legal basis (dayanak)"
@@ -104,8 +115,8 @@ def main():
 
     core = [f for f in F if f["act"].split("-")[0] in CORE]
     agency = [f for f in F if f["act"].split("-")[0] == "KY"]
-    by_kind = Counter(f["kind"] for f in core)
-    by_kind_ky = Counter(f["kind"] for f in agency)
+    by_kind = Counter(kind_shown(f) for f in core)
+    by_kind_ky = Counter(kind_shown(f) for f in agency)
 
     L: list[str] = []
     w = L.append
@@ -137,6 +148,7 @@ def main():
         ("ambiguous_same", "“aynı Kanun” points at the wrong act"),
         ("ref_to_repealed", "Cites a repealed article"),
         ("ref_to_repealed_fikra", "Cites a repealed paragraph"),
+        ("annulled", "Cites an article or paragraph annulled by the Constitutional Court"),
         ("ref_to_repealed_act", "Cites a repealed law"),
         ("old_act_name", "Cites an act under a superseded name"),
         ("name_number_conflict", "Cited number and title belong to different acts"),
@@ -149,7 +161,7 @@ def main():
     # ---------------------------------------------------------------- 1
     w("## 1. References to provisions that do not exist")
     w("")
-    w("After the scope rules below (Section 7), the consolidated corpus has very few references to provisions "
+    w("After the scope rules below (Section 8), the consolidated corpus has very few references to provisions "
       "that never existed. Every candidate in the core legislation was checked by hand against the source text. "
       "The ones listed here hold.")
     w("")
@@ -201,7 +213,7 @@ def main():
         w("")
 
     # ---------------------------------------------------------------- 2
-    rep = [f for f in core if f["kind"] in ("ref_to_repealed", "ref_to_repealed_fikra")]
+    rep = [f for f in core if f["kind"] in ("ref_to_repealed", "ref_to_repealed_fikra") and not annulled(f)]
     w("## 2. References to repealed provisions")
     w("")
     w(f"{len(rep):,} references in the core legislation point at an article or paragraph marked *Mülga* (repealed). "
@@ -272,8 +284,38 @@ def main():
     w("")
 
     # ---------------------------------------------------------------- 3
+    an = [f for f in core if annulled(f)]
+    an_ky = [f for f in agency if annulled(f)]
+    w("## 3. References to provisions the Constitutional Court annulled")
+    w("")
+    w(f"{len(an):,} references in the core legislation (and {len(an_ky):,} in agency regulations) point at an article or paragraph "
+      "the Anayasa Mahkemesi annulled (*İptal*). An annulled provision is void; unless the legislature writes a replacement, "
+      "a reference to it points at nothing. The date given is the one in the annotation, normally the Court's decision; "
+      "many annulments take effect months after the decision is published, so some of these were still live when the text was checked.")
+    w("")
+    bc = Counter(bucket(f) for f in an)
+    tl = Counter(f.get("timeline") or "unknown" for f in an)
+    w("| Where the reference sits | Count |")
+    w("|---|---:|")
+    for b in ("operative", "legal basis (dayanak)", "transitional (geçici)", "entry into force (yürürlük)"):
+        w(f"| {b} | {bc[b]:,} |")
+    w("")
+    if tl["born_broken"] or tl["broke_later"]:
+        w(f"Timeline: **{tl['broke_later']:,}** were written before the annulment; **{tl['born_broken']:,}** after it; "
+          f"{tl['unknown']:,} lack a date on one side.")
+        w("")
+    w("| Act | Article | Cites | Annulled | Written by | Context |")
+    w("|---|---|---|---|---|---|")
+    for f in sorted(an, key=lambda f: (bucket(f) != "operative", f["act"], f["article"])):
+        r = f.get("removal") or {}
+        tgt = f["target"] + (f" ({f['fikra_cited']})" if f.get("fikra_cited") else "")
+        w(f"| {link(f['act'], short(f['act_title'], 45))} | {where(f)} | {tgt} of {link(f['target_act'])} | "
+          f"{md(r.get('date') or '')} | {prov(f)} | {quote(f['context'], f['cited'], 150)} |")
+    w("")
+
+    # ---------------------------------------------------------------- 4
     ra = [f for f in core if f["kind"] == "ref_to_repealed_act"]
-    w("## 3. References to repealed laws")
+    w("## 4. References to repealed laws")
     w("")
     w(f"{len(ra):,} references cite a law by number where that number is on mevzuat.gov.tr's list of repealed laws "
       "and no law in force has the same number.")
@@ -290,10 +332,10 @@ def main():
         w(f"| {link(f['act'], short(f['act_title'], 50))} | {where(f)} | {quote(f['context'], f['cited'], 170)} |")
     w("")
 
-    # ---------------------------------------------------------------- 4
+    # ---------------------------------------------------------------- 5
     nm = [f for f in core if f["kind"] in ("old_act_name", "name_number_conflict")]
     if nm:
-        w("## 4. Acts cited under another name")
+        w("## 5. Acts cited under another name")
         w("")
         w("`old_act_name`: the act was renamed and the citing text kept the old title (the rename is recorded in a footnote on the act). "
           "`name_number_conflict`: the cited number belongs to a different act and no rename is on record. Usually the number was reused "
@@ -306,9 +348,9 @@ def main():
               f"{link(f['target_act'], short(f.get('target_title'), 60))} |")
         w("")
 
-    # ---------------------------------------------------------------- 5
+    # ---------------------------------------------------------------- 6
     ot = [f for f in core if f["kind"] == "outdated_term"]
-    w("## 5. Institutions that no longer exist")
+    w("## 6. Institutions that no longer exist")
     w("")
     w(f"{len(ot):,} mentions of abolished or renamed institutions remain in force in the core legislation: the Council of Ministers "
       "and the Prime Ministry (abolished 2018), the State Planning Organisation, the State Security Courts, renamed ministries and so on. "
@@ -336,8 +378,8 @@ def main():
     w("Acts with the most mentions: " + ", ".join(f"{link(a)} ({n})" for a, n in oa.most_common(10)) + ".")
     w("")
 
-    # ---------------------------------------------------------------- 6
-    w("## 6. What the Lean layer proves")
+    # ---------------------------------------------------------------- 7
+    w("## 7. What the Lean layer proves")
     w("")
     if lean:
         w(f"For each of the {lean['acts']:,} acts that is cited, `lean/TRLaw/Gen/` holds the act's table of articles (in force, repealed, annulled) "
@@ -356,8 +398,8 @@ def main():
       "That part is tested by hand (Section 1) and by the counters below.")
     w("")
 
-    # ---------------------------------------------------------------- 7
-    w("## 7. How references were resolved, and what was skipped")
+    # ---------------------------------------------------------------- 8
+    w("## 8. How references were resolved, and what was skipped")
     w("")
     w("Turkish legislation names the owner of an article through the genitive case: “5510 sayılı Kanunun **4 üncü maddesi**”. "
       "A bare “12 nci madde” is this act's own article, but “5510 sayılı Kanuna göre 12 nci madde” is not. Rules applied:")
