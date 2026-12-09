@@ -3,7 +3,7 @@
 Step 2 checks a law's amending operations against the corpus before they take effect. It reads the law text as
 adopted by the Grand National Assembly, turns each amending sentence into operations, and checks them against the
 consolidated corpus. Then it applies them to a model of the amended articles and checks the references in the new text
-against that post-bill state. For laws with structural changes, the Lean kernel proves those verdicts again.
+against that post-bill state. For laws with structural changes, the Lean kernel re-checks those verdicts against the same model.
 
 ## Parser coverage
 

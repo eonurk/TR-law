@@ -1,6 +1,6 @@
 # Cross-reference check of Turkish legislation
 
-Generated 2026-12-08 from the consolidated texts on mevzuat.gov.tr. Every reference below links to the act on mevzuat.gov.tr, so each finding can be checked against the source.
+Generated 2026-12-09 from the consolidated texts on mevzuat.gov.tr. Every reference below links to the act on mevzuat.gov.tr, so each finding can be checked against the source.
 
 ## Headline
 
@@ -10,7 +10,7 @@ Generated 2026-12-08 from the consolidated texts on mevzuat.gov.tr. Every refere
 | Articles | 148,492 |
 | Article references extracted | 76,199 |
 | …resolved to a specific act and checked | 61,258 |
-| …proved in Lean (kernel-checked verdicts) | 51,976 claims over 3,057 cited acts |
+| …article-level verdicts re-checked in Lean against the article tables | 51,976 claims over 3,057 cited acts |
 
 Findings, core legislation (laws, decree-laws, presidential decrees, bylaws, presidential and Council of Ministers regulations) and agency regulations shown separately because their texts are less carefully consolidated:
 
@@ -340,13 +340,19 @@ Timeline: **34** were written before the annulment; **2** after it; 8 lack a dat
 
 Acts with the most mentions: [T-16660-5](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16660&MevzuatTur=2&MevzuatTertip=5) (162), [K-213-4](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&MevzuatTur=1&MevzuatTertip=4) (119), [K-5510-5](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (77), [K-193-4](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4) (68), [K-2802-5](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2802&MevzuatTur=1&MevzuatTertip=5) (59), [K-6102-5](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5) (59), [KHK-703-5](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=703&MevzuatTur=4&MevzuatTertip=5) (58), [K-657-5](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5) (54), [K-3065-5](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5) (48), [T-41283-3](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=41283&MevzuatTur=2&MevzuatTertip=3) (47).
 
-## 7. What the Lean layer proves
+## 7. What the Lean layer checks, and what it does not
 
-For each of the 3,057 acts that is cited, `lean/TRLaw/Gen/` holds the act's table of articles (in force, repealed, annulled) and the list of every resolved reference into it with its verdict (51,076 resolves, 837 repealed, 63 annulled). A theorem per act, `a_<id>_refs_checked : a_<id>.check a_<id>_claims = true`, is closed by `decide +kernel`. The kernel itself re-checks every verdict against the table, so a wrong verdict in the Python output fails the build. `Act.check_sound` (TRLaw/Kernel.lean) proves that a passing check means each claim's verdict is the one the table gives. `#print axioms` on these theorems lists only `propext`: no `sorry`, and no `Lean.ofReduceBool`, so the compiled evaluator is not trusted.
+For each of the 3,057 acts that is cited, `lean/TRLaw/Gen/` holds the act's table of articles (in force, repealed, annulled) and the list of every resolved reference into it with its verdict (51,076 resolves, 837 repealed, 63 annulled). A theorem per act, `a_<id>_refs_checked : a_<id>.check a_<id>_claims = true`, is closed by `decide +kernel`. The kernel itself re-checks every verdict against the table, so a verdict that disagrees with the table fails the build. `Act.check_sound` (TRLaw/Kernel.lean) proves that a passing check means each claim's verdict is the one the table gives. `#print axioms` on these theorems lists only `propext`: no `sorry`, and no `Lean.ofReduceBool`, so the compiled evaluator is not trusted.
 
 The check has caught real inconsistencies. When the agency regulations were added, the build failed on one table: an agency regulation (KY-8182) embeds a second document numbered from “MADDE 1” again. The extractor had resolved references against the first copy of each article number, while the table marked a number in force if any copy was. The parser now treats a restart of the numbering as an embedded document, and both sides read the same table.
 
-What this does *not* prove: that the Python parser read the article tables and references correctly from the HTML. That part is tested by hand (Section 1) and by the counters below.
+What this does *not* prove. The tables and the claims both come from the same Python parse of the same texts, so the check is a consistency check between two parts of the pipeline, not a proof that a finding is right. In particular:
+
+- that the parser read the article tables correctly from the HTML (a misread table is accepted as it is);
+- that a reference was read correctly and tied to the right act and article;
+- the findings that are not article-level verdicts, which have no Lean counterpart: `ref_to_repealed_act` (246), `ref_to_repealed_fikra` (26), `missing_fikra` (7), `missing_bent` (5), `old_act_name` (19), `ambiguous_same` (2), `name_number_conflict` (1), `outdated_term` (8,429).
+
+How many findings are right is a separate question, answered by reading a random sample against the source: `python -m trlaw.precision sample` draws it, `python -m trlaw.precision score` scores it (see the README, Measured precision).
 
 ## 8. How references were resolved, and what was skipped
 

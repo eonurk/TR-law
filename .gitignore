@@ -13,3 +13,10 @@ lean/.lake/
 __pycache__/
 *.pyc
 .DS_Store
+
+# built by python -m trlaw.graph (graph.json and layout.json are kept; the page embeds graph.json)
+out/graph/index.html
+out/graph/indir/
+
+# local tool settings
+.claude/

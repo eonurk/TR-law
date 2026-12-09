@@ -3,13 +3,15 @@
 This tool reads the in-force Turkish legislation and resolves every reference one provision makes to another, at the level of
 article (*madde*), paragraph (*fıkra*), clause (*bent*) and sub-clause. It reports references that point at nothing, at repealed
 or annulled text or at repealed laws, and names of institutions that no longer exist. Each finding is traced to the amendment that wrote the citing
-text and to the act that removed its target. Each reference verdict is then re-checked by the Lean 4 kernel.
+text and to the act that removed its target. The Lean 4 kernel re-checks that each article-level verdict agrees with the
+article table it was read from. That is a consistency check, not a proof that a finding is right: how many findings are right
+is measured by reading a random sample against the source (see [Measured precision](#measured-precision)).
 
 The findings are in [`out/REPORT.md`](out/REPORT.md). The machine-readable list is in `out/findings.jsonl`.
 
 The plan has three steps:
 
-1. **A proved reference layer:** done; see below.
+1. **A reference layer, its article-level verdicts re-checked in Lean:** done; see below.
 2. **Bill linting:** run the same checks on a law's amendments against the corpus before they take effect. Done for
    laws adopted by the Assembly; see [`out/BILLS.md`](out/BILLS.md) and [Bill linting](#bill-linting).
 3. **A rules layer:** read the obligations and conditions in each provision and look for logical conflicts.
@@ -48,6 +50,9 @@ python -m trlaw.check               # out/findings.jsonl, out/stats.json
 python -m trlaw.leangen             # lean/TRLaw/Gen/*.lean
 (cd lean && lake build)             # kernel-checks every verdict (a few minutes)
 python -m trlaw.report              # out/REPORT.md
+python -m trlaw.graph               # out/graph/: the browsing page for lawyers (index.html) and its downloads
+python -m trlaw.precision sample    # out/precision/isabet-ornegi.xlsx: random findings for a lawyer to mark
+python -m trlaw.precision score out/precision/isabet-ornegi.xlsx   # out/precision/sonuc.md
 ```
 
 Bill linting (step 2):
@@ -126,8 +131,27 @@ theorem a_K_5510_5_refs_checked : a_K_5510_5.check a_K_5510_5_claims = true := b
 ```
 
 `lake build` evaluates all of them in the kernel. `#print axioms` on a generated theorem lists only `propext`: no `sorry` and no
-`Lean.ofReduceBool`, so the compiler is not trusted. The Lean side proves the verdicts follow from the article tables; it does not
-prove the parser read the tables correctly from the HTML. That part rests on the hand checks in the report.
+`Lean.ofReduceBool`, so the compiler is not trusted.
+
+What this buys is narrow, and it should be quoted that way. The tables and the verdicts both come from the same parse, so the
+kernel checks that two parts of the pipeline agree; it caught one real disagreement (an agency regulation that embeds a second
+document numbered from "MADDE 1", see the report, section 7). It does not check that the parser read the tables or the references
+correctly: a misread table is accepted as it is. And only article-level verdicts (in force, repealed, annulled) are encoded:
+references to repealed laws, paragraph- and clause-level findings, old act names and outdated institution names have no Lean
+counterpart. Say "re-checked in Lean", not "proved correct".
+
+## Measured precision
+
+Whether a finding is right is measured, not proved. `python -m trlaw.precision sample` draws a stratified random sample of
+the published broken-citation findings (150 by default, at least 6 of each kind, fixed seed) into a workbook: each row has
+the citing text, the quoted passage, the target, what removed it, links to both texts on mevzuat.gov.tr, and columns for a
+verdict (Doğru / Yanlış / Emin değilim) and the reason for a wrong one. A lawyer marks it against the source;
+`python -m trlaw.precision score <file>` then reports precision per kind with 95% Wilson intervals and an overall figure
+weighted by each kind's share of all findings, plus the reasons and rows judged wrong. Each row carries a stable key, so a
+marked sample still scores after the data is regenerated.
+
+No sample has been marked yet, so no precision figure is published. Until one is, the findings are candidates for review,
+not verdicts.
 
 ## Bill linting
 
@@ -199,6 +223,10 @@ trlaw/refs.py      reference extraction and scope rules
 trlaw/check.py     resolution and findings
 trlaw/leangen.py   Lean module generator
 trlaw/report.py    out/REPORT.md
+trlaw/graph.py     act-to-act citation graph, topic groups, out/graph/index.html
+trlaw/graph_page.html the page template (Turkish UI: Keşfet, Kanun kontrolü, Veriyi indir)
+trlaw/export.py    out/graph/indir/: Excel workbook and SQLite database of the same data
+trlaw/precision.py random sample of findings for hand review, and its scoring
 trlaw/billfetch.py law texts and committee reports from tbmm.gov.tr
 trlaw/bill.py      law text -> amending operations
 trlaw/billcheck.py backtest, lint, post-bill model

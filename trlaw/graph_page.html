@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mevzuat atıf ağı</title>
+<script type="application/json" id="graph-data"></script>
+<script>
+if (location.protocol === "file:" && !document.getElementById("graph-data").textContent) {
+  location.replace("../out/graph/index.html" + (location.hash || "#ag"));
+}
+</script>
+<meta name="claude:search" content="Türk mevzuatının tamamını tek bir etkileşimli ağ olarak gösteren sayfa: her kanun, kararname ve yönetmelik bir nokta, aralarındaki atıflar çizgi. Kırmızı çizgiler sorunlu atıfları işaretler. Arayıp bir kanuna tıklayınca atıfları ve sorunları yan panelde listelenir. Bir ağ haritası, atıf grafiği, mevzuat atlası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE work: a technical plate for lawyers, dense and exact
+   IDEA a plate from an atlas of legislation, every act a dot, citations as threads
+   PICTURE the whole network, full width, broken citations drawn in carmine over grey threads
+   COLOUR white ground, ink #10131a, prussian for laws, carmine only for problems; night #0f1217
+   TYPE Literata 600 for titles and figures, Literata 400 for text
+   LAYOUT title and four figures across the top; network left, ruled side panel right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ec);--mute:light-dark(#5b6270,#9aa3ae);--rule:light-dark(#e2e5e9,#262c34);--panel:light-dark(#f6f7f9,#151a20);--red:light-dark(#c1121f,#ff5a64);--blue:light-dark(#0b4f8a,#6aa8e8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding-block:clamp(20px,3vw,36px) 16px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;border-bottom:1px solid var(--rule)}
+.brand{font-weight:700;white-space:nowrap}
+.mast{font-family:"Public Sans",system-ui,sans-serif}
+.nav{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+.nav a,.action{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border:1px solid transparent;border-radius:6px;color:var(--blue);text-decoration:none}
+.nav a[aria-current]{background:var(--panel);border-color:var(--rule);color:var(--ink);font-weight:600}
+.case,.queue{border:1px solid var(--rule);border-radius:10px}
+.case{position:relative;padding:clamp(16px,3vw,32px);border-top:3px solid var(--red)}
+.case h2{margin:0 0 8px;font-size:clamp(22px,3vw,34px);line-height:1.16;font-weight:600;text-wrap:balance}
+.case .reason{margin:0 0 14px;color:var(--mute)}
+.citation{margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--red);background:var(--panel);overflow-wrap:anywhere}
+.case-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.case-acts>div{border-top:1px solid var(--rule);padding-top:10px}
+.case-acts dt,.queue label{font-size:13px;font-weight:600;color:var(--mute)}
+.case-acts dd{margin:3px 0 0;overflow-wrap:anywhere}
+.case-acts .act-title{font-size:15px;line-height:1.35}
+.case-acts .loc,.case-acts a{display:block;font-size:13px}
+.case-acts .loc{color:var(--mute)}
+.case-acts a,.evidence summary{color:var(--blue)}
+.evidence{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
+.evidence summary{cursor:pointer;width:fit-content}
+.evidence p,.evidence blockquote{margin:8px 0 0;overflow-wrap:anywhere}
+.evidence blockquote{border-left:2px solid var(--rule);padding-left:12px}
+.connection{border-block:1px solid var(--rule);padding-block:14px}
+.direction{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;max-width:980px}
+.direction > div{padding:12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
+.direction [data-i]{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+#map-mode:has(#connection:not([hidden])) .stage{height:0;overflow:hidden;visibility:hidden}
+.connection .arrow.flagged{color:var(--red)}
+.direction small{display:block;color:var(--mute)}
+.direction strong{font-size:clamp(14px,2vw,20px);line-height:1.25;display:block;overflow-wrap:anywhere}
+.direction .arrow{font:600 26px system-ui;color:var(--blue)}
+.connection details{margin-top:8px;font-size:14px}
+.connection summary{cursor:pointer;color:var(--blue)}
+.connection ul{margin:6px 0;padding-left:1.4em}
+.connection ul.f li{border-color:var(--mute)}
+#map-mode:has(#connection:not([hidden])) #example-edge{display:none}
+#close-edge{margin-bottom:12px}
+.connection a{color:var(--blue)}
+.case-actions{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:12px}
+.case-actions .action{background:var(--panel);border-color:var(--rule);cursor:pointer;font-size:13px;min-height:34px}
+#copy-state{font-size:13px;color:var(--mute)}
+.queue{background:var(--panel);padding:16px}
+.queue h2{margin:0 0 8px;font-size:18px}
+.filters{display:grid;gap:8px;margin-bottom:12px}
+.filters label{display:grid;gap:3px}
+.filters select{width:100%;padding:7px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.results{list-style:none;padding:0;margin:6px 0}
+.results a{display:grid;gap:1px;padding:7px 9px;border:1px solid transparent;border-top-color:var(--rule);color:var(--ink);text-decoration:none}
+.results a[aria-current]{border-color:var(--rule);border-left:3px solid var(--red);border-radius:5px;background:var(--bg);padding-left:7px}
+.results a:hover,.results a:focus-visible{background:var(--bg)}
+.result-title{font-size:14px;font-weight:600}
+.result-source{color:var(--mute);font-size:13px;line-height:1.3}
+.result-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;color:var(--mute)}
+.result-controls button{border:1px solid var(--rule);border-radius:6px;padding:3px 8px;background:var(--bg);cursor:pointer}
+.result-controls button:disabled{opacity:.55;cursor:default}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 10px;text-wrap:balance;max-width:24ch}
+.lede{margin:0;max-width:68ch;color:var(--mute)}
+.lede b{color:var(--red);font-weight:600}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:end;border-bottom:1px solid var(--rule)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:14px 22px}
+.fig b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute);line-height:1.3;display:block}
+.fig.red b{color:var(--red)}
+.note{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;border-bottom:1px solid var(--rule)}
+.net{position:relative;height:min(78svh,860px);min-height:480px;border-right:1px solid var(--rule)}
+#g{position:absolute;inset:0}
+#overlay{position:absolute;inset:0;overflow:clip;pointer-events:none}
+#overlay div{position:absolute;font-size:13px;color:var(--mute);max-width:220px;line-height:1.3;transform:translateX(-50%);text-align:center}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+button{font:inherit;color:inherit}
+.zoom button{width:40px;height:40px;border:1px solid var(--rule);background:var(--bg);border-radius:8px;font-size:20px;line-height:1;cursor:pointer}
+.zoom button:hover,.zoom button:focus-visible{border-color:var(--ink)}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 85%,transparent);padding:2px 6px;border-radius:4px}
+aside{background:var(--panel);overflow:auto;height:min(78svh,860px);min-height:480px}
+.sec{padding:16px 18px;border-bottom:1px solid var(--rule)}
+.sec h2{font-size:17px;margin:0 0 8px;font-weight:600}
+.sec h3{font-size:14px;margin:14px 0 6px;font-weight:600}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=search]:focus{outline:2px solid var(--blue);outline-offset:1px}
+#res{list-style:none;margin:6px 0 0;padding:0}
+#res button,.lnk{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--blue);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 40%,transparent);text-underline-offset:2px}
+#res button{display:block;width:100%;padding:7px 2px;font-size:15px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)}
+#res button:hover,#res button:focus-visible{color:var(--blue)}
+#res small{color:var(--mute)}
+.types{display:grid;gap:2px}
+.types label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:30px;cursor:pointer}
+.types input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.sw{width:11px;height:11px;border-radius:50%;flex:none}
+.types .n{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:22px;height:0;border-top:2px solid var(--mute);vertical-align:middle;margin-right:6px;opacity:.5}
+.key i.r{border-color:var(--red);opacity:1}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;cursor:pointer;min-height:30px}
+.tog input{width:18px;height:18px;margin:0;accent-color:var(--red)}
+.bars{display:grid;gap:5px;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center}
+.bar .t{position:relative;padding:2px 0}
+.bar .t::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:color-mix(in srgb,var(--red) 16%,transparent);border-left:2px solid var(--red)}
+.bar .t span{position:relative;padding-left:7px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+ol.top{margin:0;padding-left:1.4em;font-size:14px;display:grid;gap:4px}
+ol.top .v{color:var(--mute);white-space:nowrap}
+.det h2{font-size:21px;line-height:1.2;margin:0 0 4px}
+.meta{font-size:14px;color:var(--mute);margin:0 0 10px}
+.meta a{color:var(--blue)}
+.close{float:right;width:36px;height:36px;margin:-6px -8px 0 8px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);cursor:pointer;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.stats div{font-size:13px;color:var(--mute);line-height:1.3}
+.stats b{display:block;font-size:20px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.stats .r b{color:var(--red)}
+ul.f{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+ul.f li{border-left:2px solid var(--red);padding-left:9px}
+.k{display:block;font-size:12.5px;color:var(--red);font-weight:600}
+.f q{display:block;color:var(--mute);font-style:italic}
+.f small{display:block;color:var(--mute);font-size:13px}
+.f .sources{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px}
+.more{margin-top:8px}
+.more summary{color:var(--blue);cursor:pointer;font-size:14px}
+.more[open] summary{margin-bottom:8px}
+footer{font-size:13px;color:var(--mute)}
+footer p{margin:0 0 4px;max-width:90ch}
+.ego-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);gap:12px 32px;align-items:end;border-bottom:1px solid var(--rule)}
+.ego-head h1{margin-bottom:6px}
+.ego-find{position:relative}
+.ego-find label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+#eres,#kres{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgb(0 0 0/.12)}
+#eres:empty,#kres:empty{display:none}
+#eres button,#kres button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:9px 12px;cursor:pointer;font-size:15px}
+#eres button:hover,#eres button:focus-visible,#kres button:hover,#kres button:focus-visible{background:var(--panel)}
+#eres small,#kres small{display:block;color:var(--mute);font-size:13px}
+.picks{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px;font-size:14px;color:var(--mute);align-items:center}
+.picks button{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:14px;min-height:32px}
+.picks button:hover,.picks button:focus-visible{border-color:var(--blue);color:var(--blue)}
+.ego-wrap{padding-top:22px}
+.ego{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px) minmax(0,1fr);column-gap:clamp(48px,7vw,110px);align-items:start}
+.ego .col h2{font-size:15px;font-weight:600;margin:0 0 10px;color:var(--mute)}
+.ego .col h2 b{color:var(--ink)}
+.rows{display:grid;gap:8px}
+.row{position:relative;z-index:1;display:block;width:100%;text-align:left;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:8px 11px;cursor:pointer;line-height:1.3}
+.row:hover,.row:focus-visible{border-color:var(--blue)}
+.row .nm{display:block;font-size:14.5px;font-weight:600}
+.row .ct{display:block;font-size:13px;color:var(--mute)}
+.row.bad{border-color:color-mix(in srgb,var(--red) 55%,var(--rule));border-left:3px solid var(--red)}
+.row.bad .ct b{color:var(--red)}
+.row.hit{outline:2px solid var(--blue);outline-offset:2px}
+.more-rows{margin-top:8px;background:none;border:0;color:var(--blue);cursor:pointer;font-size:14px;padding:4px 0;text-decoration:underline;text-underline-offset:2px}
+.hub{position:relative;z-index:1;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--bg);margin-top:30px}
+.hub .ty{font-size:13px;color:var(--mute);margin:0 0 2px}
+.hub h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+.hub .sub{font-size:14px;color:var(--mute);margin:0 0 10px}
+.hub a{color:var(--blue);font-size:14px}
+.hub dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:14px 0 0}
+.hub dt{font-size:13px;color:var(--mute);line-height:1.3;order:2}
+.hub dd{margin:0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;order:1}
+.hub dl div{display:flex;flex-direction:column}
+.hub .r dd{color:var(--red)}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--mute);stroke-width:1.2;opacity:.55}
+.wires path.bad{stroke:var(--red);stroke-width:2.4;opacity:1}
+.wires marker path{stroke:none;fill:var(--mute)}
+.wires marker.bad path{fill:var(--red)}
+.how{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute);margin:18px 0 0}
+.how i{display:inline-block;width:26px;border-top:2px solid var(--mute);opacity:.6;vertical-align:middle;margin-right:6px}
+.how i.r{border-top:3px solid var(--red);opacity:1}
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;border-top:1px solid var(--rule)}
+.probs h2{font-size:20px;margin:0 0 4px}
+.probs>div>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.plist li{border-left:3px solid var(--red);padding:2px 0 2px 12px;font-size:15px;line-height:1.45}
+.plist .why{display:block;font-weight:600;color:var(--red);font-size:14.5px}
+.plist q{display:block;color:var(--mute);font-style:italic;font-size:14px}
+.plist small{display:block;color:var(--mute);font-size:13px}
+.plist .lnk{font-size:14px}
+.empty{color:var(--mute);font-size:15px}
+/* Kanun kontrolü — an annotated statute: the citing passage in book type, the broken
+   reference underlined in red pen, and a red margin note saying what happened to the target.
+   Paper white, slate ink, red pen only for problems. Newsreader = statute text, Public Sans = interface. */
+.kc{font-family:"Public Sans",system-ui,sans-serif;--pen:light-dark(#b3261e,#ff7a6e);--pen-wash:light-dark(#fbeae8,rgb(255 122 110/.14));--paper-ink:light-dark(#1d2430,#e4e7eb);--soft:light-dark(#5e6672,#9aa3ae);--hair:light-dark(#dfe3e8,#2a3038);--well:light-dark(#f5f6f8,#171b21);
+  max-width:880px;margin:0 auto;padding-top:clamp(28px,5vw,56px);padding-bottom:64px;color:var(--paper-ink)}
+.kc h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(34px,4.6vw,52px);letter-spacing:-.015em;line-height:1.05;max-width:18ch;margin:0 0 12px}
+.kc .lede{font-size:17px;line-height:1.55;color:var(--soft);max-width:60ch}
+.kc-find{position:relative;margin-top:28px}
+.kc-find label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.kc-field{position:relative}
+.kc-field svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:22px;height:22px;color:var(--soft);pointer-events:none}
+.kc #kq{font-size:19px;height:60px;padding:0 18px 0 52px;border:1.5px solid var(--hair);border-radius:10px;background:var(--bg);color:var(--paper-ink)}
+.kc #kq:focus{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:0;border-color:var(--blue)}
+.kc #kres{border-radius:0 0 10px 10px}
+.kc-picks{margin:14px 0 0;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 18px}
+.kc-picks button{font:inherit;background:none;border:0;padding:4px 0;color:var(--paper-ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--hair);text-decoration-thickness:2px;text-underline-offset:4px;min-height:32px}
+.kc-picks button:hover,.kc-picks button:focus-visible{text-decoration-color:var(--blue)}
+.kc-act{margin-top:clamp(40px,6vw,64px);padding-top:28px;border-top:2px solid var(--paper-ink)}
+.kc-law{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.kc-src{margin:8px 0 0;font-size:15px}
+.kc-sum{margin:22px 0 0;font-size:19px;line-height:1.5;max-width:52ch}
+.kc-sum strong{color:var(--pen)}
+.kc-ok{margin:22px 0 0;font-size:18px}
+.kc-sec{margin-top:48px}
+.kc-sec h2{font-size:20px;font-weight:700;margin:0;display:flex;align-items:baseline;gap:10px}
+.kc-sec h2 span{font-weight:400;color:var(--soft);font-size:17px}
+.kc-sec>p{margin:4px 0 0;color:var(--soft);font-size:15.5px;max-width:62ch}
+.klist{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--hair)}
+.kf{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:10px 36px;padding:24px 0 26px;border-bottom:1px solid var(--hair)}
+.kf.hit{background:var(--pen-wash);box-shadow:-12px 0 0 var(--pen-wash),12px 0 0 var(--pen-wash)}
+.kf-where{margin:0;font-size:15.5px;font-weight:700}
+.kf-where .lnk,.kn .lnk{font-weight:inherit}
+.kf-text{margin:10px 0 0;font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.6;max-width:62ch}
+.kf-text mark{background:none;color:inherit;text-decoration:underline wavy var(--pen);text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-skip-ink:none}
+.kf-why{margin:12px 0 0;font-size:16px;line-height:1.5}
+.kf-more{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
+.kf-more a{margin-left:4px}
+.kn{grid-column:2;grid-row:1/span 4;align-self:start;margin:2px 0 0;padding:2px 0 2px 16px;border-left:2px solid var(--pen);font-size:15px;line-height:1.45;color:var(--pen)}
+.kn b{display:block;font-size:17px;font-weight:700}
+.kn span{display:block;color:var(--soft)}
+.kn .kn-t{color:var(--paper-ink)}
+.kmore{margin-top:18px;font:inherit;font-size:15.5px;font-weight:600;border:1.5px solid var(--hair);background:none;color:var(--paper-ink);border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+.kmore:hover,.kmore:focus-visible{border-color:var(--paper-ink)}
+.kc-foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--hair);color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.kc-foot p{margin:0;flex-basis:100%;font-size:14px}
+.kc .lnk{color:var(--blue)}
+.kc :focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent);outline-offset:2px;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){.kf-text mark{animation:pen .9s ease-out both}@keyframes pen{from{text-decoration-color:transparent}}}
+@media(max-width:700px){.kf{grid-template-columns:minmax(0,1fr)}.kn{grid-column:1;grid-row:auto;margin-top:12px}.kf-text{font-size:18px}.kc #kq{font-size:17px}}
+/* Keşfet — topics as an index map. Same paper, ink and red pen as Kanun kontrolü. */
+.kx{max-width:1180px}
+.kx h1{max-width:22ch}
+.kx-intro{max-width:860px;padding-bottom:clamp(40px,6vw,64px)}
+.kx-intro h1{margin-bottom:16px}
+.kx-what{margin:0 0 14px;font-size:18px;line-height:1.6;max-width:62ch}
+.kx-what strong{color:var(--pen)}
+.kx-what b{font-weight:700}
+.kx-ex{margin:22px 0 0;font-size:15px;font-weight:600;color:var(--soft)}
+.kx-exlist{margin:8px 0 22px;border-top:2px solid var(--paper-ink)}
+.kx-exlist .kf{border-bottom:2px solid var(--paper-ink)}
+.kx-note{margin:0;font-size:15px;color:var(--soft);max-width:62ch}
+.kx-ways{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.kx-h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em;line-height:1.1;margin:0 0 10px;padding-top:32px;border-top:1px solid var(--hair)}
+.kx-crumb{margin:0 0 10px;font-size:15px}
+.kx-map{position:relative;margin-top:28px;border-top:2px solid var(--paper-ink);border-bottom:1px solid var(--hair)}
+.kx-map{overflow:hidden}
+.kx-map svg{display:block;width:100%;height:auto;touch-action:manipulation;overflow:hidden}
+.kx-load{padding:80px 0;text-align:center;color:var(--soft)}
+.kx-key{display:flex;flex-wrap:wrap;gap:8px 26px;margin:12px 0 0;font-size:14px;color:var(--soft)}
+.kx-key i{display:inline-block;vertical-align:middle;margin-right:7px}
+.kx-key .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--paper-ink)}
+.kx-key .ring{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--pen)}
+.kx-key .ln{width:26px;border-top:3px solid var(--hair)}
+.kx-key .ln.r{border-top-color:var(--pen)}
+svg .tl{stroke:light-dark(#c9cfd6,#3a424c);stroke-linecap:round;fill:none;transition:opacity .15s,stroke .15s}
+svg .tb circle{fill:var(--bg);stroke:var(--paper-ink);stroke-width:1.5;transition:fill .15s}
+svg .tb text,svg .an text{font:600 13px "Public Sans",system-ui,sans-serif;fill:var(--paper-ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+svg .tb text.n{font-weight:400;font-size:12px;fill:var(--soft)}
+svg .tb text.b{font-weight:600;font-size:12px;fill:var(--pen)}
+svg .tb{cursor:pointer;outline:none}
+svg .tb:hover circle,svg .tb:focus-visible circle{fill:var(--well);stroke-width:2.5}
+svg.hl .tl{opacity:.12}svg.hl .tl.on{opacity:1;stroke:var(--paper-ink)}
+svg.hl .tb{opacity:.35}svg.hl .tb.on{opacity:1}
+svg .al{stroke:light-dark(#cfd4da,#353d47);fill:none}
+svg .al.r{stroke:var(--pen);stroke-opacity:.85}
+svg .an circle{fill:light-dark(#8a93a0,#6b7682);stroke:var(--bg);stroke-width:1.5}
+svg .an.k circle{fill:var(--paper-ink)}
+svg .an.f circle{stroke:var(--pen);stroke-width:3}
+svg .an{cursor:pointer;outline:none}
+svg .an text{font-weight:500;font-size:14px;opacity:0;transition:opacity .12s}
+svg .an:hover,svg .an:focus-visible{isolation:isolate}
+svg .an.lb text,svg .an:hover text,svg .an:focus-visible text,svg .an.sel text{opacity:1}
+svg .an:focus-visible circle,svg .an.sel circle{stroke:var(--blue);stroke-width:3}
+svg.hl .al{opacity:.1}svg.hl .al.on{opacity:1}
+svg.hl .an{opacity:.25}svg.hl .an.on{opacity:1}
+.kx-topic{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 36px;align-items:start}
+.kx-side{position:sticky;top:16px;margin-top:28px;padding:20px 0 0;border-top:2px solid var(--paper-ink)}
+.kx-side h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.15;margin:0}
+.kx-side p{margin:8px 0 0;font-size:15.5px;line-height:1.5}
+.kx-side .soft{color:var(--soft)}
+.kx-side strong{color:var(--pen)}
+.kx-acts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.kx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;font-weight:600;font-size:15.5px;text-decoration:none;border:1.5px solid var(--paper-ink);color:var(--paper-ink)}
+.kx-btn.p{background:var(--paper-ink);color:var(--bg)}
+.kx-btn:hover{border-color:var(--blue)}
+.kx-list{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--hair)}
+.kx-list li{border-bottom:1px solid var(--hair)}
+.kx-list a,.kx-list button{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline;width:100%;padding:10px 0;font:inherit;font-size:15.5px;color:var(--paper-ink);text-decoration:none;background:none;border:0;text-align:left;cursor:pointer}
+.kx-list a:hover b,.kx-list button:hover b{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+.kx-list b{font-weight:600}
+.kx-list span{white-space:nowrap;color:var(--soft);font-size:14.5px;flex-shrink:0}
+.kx-list b{min-width:0;overflow-wrap:anywhere}
+.kx-list span em{font-style:normal;color:var(--pen);font-weight:600}
+.kx-index{margin-top:44px;columns:2 340px;column-gap:44px}
+.kx-index h2,.kx-sec h2{font-size:20px;font-weight:700;margin:0}
+.kx-index .kx-list{break-inside:auto}
+.kx-index li{break-inside:avoid}
+.kx-below{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-top:44px}
+.kx-sec>p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.kx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kx-chips a{border:1.5px solid var(--hair);border-radius:999px;padding:6px 13px;font-size:14.5px;color:var(--paper-ink);text-decoration:none;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.kx-chips a span{color:var(--soft)}
+.kx-chips a:hover{border-color:var(--paper-ink)}
+@media(max-width:900px){.kx-topic{grid-template-columns:minmax(0,1fr)}.kx-side{position:static}.kx-below{grid-template-columns:minmax(0,1fr);gap:32px}}
+.kd{max-width:900px}
+.kd-list{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--paper-ink)}
+.kd-file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:start;padding:24px 0;border-bottom:1px solid var(--hair)}
+.kd-file h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:26px;margin:0}
+.kd-file p{margin:6px 0 0;font-size:16px;line-height:1.55;max-width:60ch}
+.kd-file .soft{color:var(--soft);font-size:15px}
+.kd-file code{font-size:14px;background:var(--well);padding:1px 5px;border-radius:4px}
+.kd-get{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:220px;text-align:center}
+.kd-get span{color:var(--soft);font-size:14px}
+.kd-sec{margin-top:44px}
+.kd-sec h2{font-size:20px;font-weight:700;margin:0}
+.kd-cols li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:12px 0;font-size:15.5px}
+.kd-cols li span{white-space:normal;font-size:15.5px;color:var(--paper-ink)}
+@media(max-width:640px){.kd-file{grid-template-columns:minmax(0,1fr)}.kd-get{min-width:0}.kd-cols li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ego-head{grid-template-columns:minmax(0,1fr)}.ego{grid-template-columns:minmax(0,1fr);row-gap:14px}.ego .col.out{order:3}.hub{order:2;margin-top:0}.ego .col.in{order:1}.wires{display:none}.ego .col.in .rows::after,.ego .col.out h2::before{content:"↓";display:block;text-align:center;color:var(--mute);font-size:20px}.probs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}.net{border-right:0;height:68svh;min-height:420px}aside{height:auto;min-height:0;border-top:1px solid var(--rule)}}
+@media(max-width:370px){.case-acts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band mast">
+  <span class="brand">TR-law</span>
+  <nav class="nav" aria-label="Görünüm">
+    <a id="kesfet-nav" href="#" aria-current="page">Keşfet</a>
+    <a id="kanun-nav" href="#kanun">Kanun kontrolü</a>
+    <a id="indir-nav" href="#indir">Veriyi indir</a>
+  </nav>
+</header>
+
+<main class="band kc" id="kanun-mode" hidden>
+  <h1>Kanundaki bozuk atıfları bulun</h1>
+  <p class="lede">Bir kanun seçin. Metninde mülga, iptal edilmiş ya da hiç var olmayan bir hükme yapılan atıfları, ilgili metinle birlikte gösteriyoruz.</p>
+  <div class="kc-find">
+    <label for="kq">Kanun adı ya da numarası</label>
+    <div class="kc-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input type="search" id="kq" placeholder="Örneğin 4857 ya da İş Kanunu" autocomplete="off">
+    </div>
+    <ul id="kres"></ul>
+    <div class="kc-picks" id="kpicks">Sık bakılanlar:</div>
+  </div>
+  <div id="kbody"><p class="kc-ok">Yükleniyor…</p></div>
+</main>
+
+<main class="band kc kd" id="indir-mode" hidden>
+  <div id="kd-body"><p class="kx-load">Yükleniyor…</p></div>
+</main>
+
+<main class="band kc kx" id="kesfet-mode">
+  <div id="kx-body"><p class="kx-load">Yükleniyor…</p></div>
+</main>
+
+<section id="ego-mode" hidden>
+<header class="band ego-head">
+  <div>
+    <h1>Bir kanunun atıf haritası</h1>
+    <p class="lede">Ortada seçtiğiniz mevzuat var. Solda ona atıf yapanlar, sağda onun atıf yaptıkları. <b>Kırmızı</b> bağlantılarda bozuk atıf var: yürürlükten kaldırılmış, iptal edilmiş ya da hiç var olmayan bir hükme gidiyor.</p>
+  </div>
+  <div class="ego-find">
+    <label for="eq">Mevzuat seçin</label>
+    <input type="search" id="eq" placeholder="Adı ya da numarası, örn. 4857" autocomplete="off">
+    <ul id="eres"></ul>
+    <div class="picks" id="picks">Örnek:</div>
+  </div>
+</header>
+<div class="band ego-wrap">
+  <div class="ego" id="ego"></div>
+  <div class="how"><span><i></i>atıf (ok, atıf yapandan atıf yapılana)</span><span><i class="r"></i>bozuk atıf içeren bağlantı</span><span>Bir kutuya tıklayın: o mevzuat ortaya gelir</span><a class="lnk" href="#tum">Tüm mevzuat ağını göster (5.000+ nokta)</a></div>
+</div>
+<section class="band probs" id="probs"></section>
+</section>
+
+<section id="map-mode" hidden>
+<header class="band">
+  <p class="lede" style="margin-bottom:8px"><a class="lnk" href="#ag">← Atıf haritasına dön</a></p>
+  <h1>Tüm mevzuat ağı</h1>
+  <p class="lede">Ok, atıf yapan metinden hedefe gider. <b>Kırmızı ok</b> bu bağlantıda bulgu olduğunu gösterir. <a class="lnk" id="example-edge" hidden>Örnek bağlantıyı aç</a></p>
+</header>
+<section class="band connection" id="connection" aria-label="Seçilen bağlantı" hidden></section>
+<div class="stage">
+  <div class="net">
+    <div id="g" aria-label="Mevzuat atıf ağı"></div>
+    <div id="overlay"></div>
+    <div id="load">Veri yükleniyor…</div>
+    <div class="zoom"><button id="zi" aria-label="Yakınlaştır">+</button><button id="zo" aria-label="Uzaklaştır">−</button><button id="zr" aria-label="Tümünü göster">⤢</button></div>
+    <div class="hint">Bir bağlantıyı incelemek için oka tıklayın</div>
+  </div>
+  <aside>
+    <div class="sec">
+      <input type="search" id="q" placeholder="Kanun adı ya da numarası, örn. 4857" autocomplete="off" aria-label="Mevzuat ara">
+      <ul id="res"></ul>
+    </div>
+    <div class="sec" id="view"></div>
+    <div class="sec">
+      <h2>Göster</h2>
+      <div class="types" id="types"></div>
+      <div class="key"><span><i></i>atıf</span><span><i class="r"></i>sorunlu atıf</span><span>Nokta büyüklüğü: atıf alan mevzuat sayısı</span></div>
+      <label class="tog"><input type="checkbox" id="only"> Yalnız sorunlu atıfları göster</label>
+    </div>
+  </aside>
+</div>
+
+<footer class="band">
+  <p>Kaynak: mevzuat.gov.tr'deki derlenmiş metinler (<span data-m="as_of">8 Aralık 2026</span> itibarıyla), TR-law ile tarandı. Atıflar madde düzeyinde çözülür ve mevzuat çiftleri arasında toplanır; aynı mevzuatın kendi içindeki atıflar çizilmez.</p>
+</footer>
+</section>
+
+<script>
+{
+const TYPE = [["K","Kanun"],["KHK","Kanun hükmünde kararname"],["CBK","Cumhurbaşkanlığı kararnamesi"],["T","Tüzük"],["CBY","Cumhurbaşkanlığı / Bakanlar Kurulu yönetmeliği"],["KY","Kurum ve kuruluş yönetmeliği"],["X","Yürürlükten kalkmış kanun"]];
+const KIND = {ref_to_repealed:"Mülga maddeye atıf",ref_to_repealed_fikra:"Mülga fıkraya atıf",annulled:"AYM'nin iptal ettiği hükme atıf",ref_to_repealed_act:"Yürürlükten kalkmış kanuna atıf",dangling_ref:"Var olmayan maddeye atıf",missing_fikra:"Var olmayan fıkraya atıf",missing_bent:"Var olmayan bende atıf",ambiguous_same:"Belirsiz “aynı Kanun” atfı",old_act_name:"Eski kanun adıyla atıf",name_number_conflict:"Ad ile numara çelişiyor"};
+const CASE_TITLE = {
+  ref_to_repealed:"Atıf yapılan madde kaldırılmış",
+  ref_to_repealed_fikra:"Atıf yapılan fıkra kaldırılmış",
+  annulled:"Atıf yapılan hüküm iptal edilmiş",
+  ref_to_repealed_act:"Atıf yapılan kanun yürürlükten kalkmış",
+  dangling_ref:"Atıf yapılan madde bulunamadı",
+  missing_fikra:"Atıf yapılan fıkra bulunamadı",
+  missing_bent:"Atıf yapılan bent bulunamadı",
+  ambiguous_same:"“Aynı Kanun” atfının hedefi belirsiz",
+  old_act_name:"Atıfta kanunun eski adı kullanılmış",
+  name_number_conflict:"Kanunun adı ve numarası uyuşmuyor",
+};
+const PAL = {
+  light:{t:["#0b4f8a","#6d4c9f","#1f8a7a","#9a6b1f","#4a90c8","#a7b0ba","#3d3d3d"],edge:"#d5dade",red:"#c1121f",dim:"#e8ebee",label:"#10131a",mute:"#8a93a0"},
+  dark:{t:["#6aa8e8","#b09ae0","#4cc3b0","#d6a65a","#8cc3f0","#5c6773","#cfcfcf"],edge:"#2a323c",red:"#ff5a64",dim:"#1f252c",label:"#e7e9ec",mute:"#6b7682"}};
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n).toLocaleString("tr-TR");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SMALL = new Set(["ve","ile","veya","için","ilə"]);
+const tcase = s => String(s).toLocaleLowerCase("tr").split(/\s+/).map((w, i) => (i && SMALL.has(w)) ? w : w.charAt(0).toLocaleUpperCase("tr") + w.slice(1)).join(" ");
+const theme = () => { const t = document.documentElement.dataset.theme; return t === "dark" || t === "light" ? t : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); };
+let P = PAL[theme()];
+
+let activeEdge = null;
+let D, N = [], R, G, cam, sel = null, hover = null, focus = null, only = false;
+const show = TYPE.map(() => true);
+const prob = new Set(), outF = new Map(), inF = new Map();
+const issues = [];
+let mapLibraries;
+
+function name(i){ const n = D.nodes[i], t = tcase(n[3]); return n[1] === 0 ? `${n[2]} sayılı ${t}` : n[1] === 1 ? `${n[2]} sayılı KHK` : n[1] === 2 ? `${n[2]} sayılı CBK` : n[1] === 6 ? `${n[2]} sayılı Kanun (mülga)` : t; }
+function short(i){ const n = D.nodes[i]; const t = tcase(n[3]); const c = t.length > 38 ? t.slice(0, 36) + "…" : t;
+  return n[1] === 0 ? `${n[2]} ${c}` : n[1] === 1 ? `KHK ${n[2]}` : n[1] === 2 ? `CBK ${n[2]}` : n[1] === 6 ? `${n[2]} (mülga)` : c; }
+function link(i){ const n = D.nodes[i]; return n[13] ? `https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=${encodeURIComponent(n[2])}&MevzuatTur=${n[13]}&MevzuatTertip=${encodeURIComponent(n[14])}` : ""; }
+
+// Legal-reader wording for the raw labels the checker stores.
+const ACT_WORD = {K: "Kanun", KHK: "KHK", CBK: "CBK"};
+const DOC_FIRST = {KY: "yönetmeliğin ilk metni", CBY: "Cumhurbaşkanlığı yönetmeliğinin ilk metni", T: "tüzüğün ilk metni"};
+const DOC_WORD = {KY: "yönetmelik", CBY: "Cumhurbaşkanlığı yönetmeliği", T: "tüzük"};
+function actLabel(v){
+  v = String(v ?? "").trim();
+  if (!v || /\bNone\b/.test(v)) return "";
+  if (v === "AYM") return "Anayasa Mahkemesi kararı";
+  let m = v.match(/^amending regulation \(RG (\d+)\)$/);
+  if (m) return `değişiklik yönetmeliği (${m[1]} sayılı Resmî Gazete)`;
+  m = v.match(/^(K|KHK|CBK|KY|CBY|T) (\d+)( \(original text\))?$/);
+  if (!m) return v;
+  const [, t, no, first] = m;
+  if (ACT_WORD[t]) return `${no} sayılı ${ACT_WORD[t]}${first ? " (ilk metin)" : ""}`;
+  return first ? DOC_FIRST[t] : DOC_WORD[t];
+}
+function trDate(v){
+  const m = String(v ?? "").match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
+  return m ? `${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.${m[3]}` : String(v ?? "");
+}
+// Fıkra numbers are counted paragraph by paragraph. In long articles split into
+// lettered sections that count runs past any real fıkra, so say "paragraf".
+function placeText(v){
+  const s = String(v ?? ""), m = s.match(/^(.*?madde [^/]+(?:\/[A-ZÇĞİÖŞÜ](?=\/|$))?)\/(\d+)(?:\/(.+))?$/);
+  if (!m || +m[2] <= 12) return s;
+  return `${m[1]}, ${m[2]}. paragraf${m[3] ? `, (${m[3]}) bendi` : ""}`;
+}
+function byLine(label, who, when){
+  who = actLabel(who);
+  return who ? `${label}: ${esc(who)}${when ? ", " + esc(trDate(when)) : ""}` : "";
+}
+
+function actTitle(i){
+  const n = N[i], title = tcase(n[3]);
+  return n[1] === 6 && title ? `${n[2]} sayılı ${title}` : [1, 2].includes(n[1]) && title
+    ? `${name(i)} · ${title}` : name(i);
+}
+
+function searchKey(value){
+  return value.toLocaleLowerCase("tr").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i");
+}
+
+function indexFindings(){
+  const actKeys = N.map((n, i) => searchKey([n[0], n[2], n[3], name(i)].join(" ")));
+  for (const [index, rows] of Object.entries(D.findings)) {
+    const from = Number(index);
+    outF.set(from, rows);
+    prob.add(from);
+    rows.forEach((f, row) => {
+      const target = f[3], kind = D.kinds[f[0]];
+      issues.push({
+        key: `${N[from][0]}/${row + 1}`, from, target, kind, f,
+        search: actKeys[from] + (target >= 0 ? " " + actKeys[target] : ""),
+      });
+      if (target < 0 || target === from) return;
+      if (!inF.has(target)) inF.set(target, []);
+      inF.get(target).push([from, f]);
+    });
+  }
+}
+
+async function load(){
+  const embedded = $("#graph-data").textContent;
+  if (embedded) return JSON.parse(embedded);
+  const r = await fetch("graph.json");
+  if (!r.ok || !r.body) throw new Error("graph.json " + r.status);
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $("#load").textContent = `Veri yükleniyor… ${(got / 1048576).toLocaleString("tr-TR", {maximumFractionDigits: 1})} MB alındı`; }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
+function fill(){
+  const m = D.meta;
+  const example = D.edges.find(([s,t,,b]) => b && N[s][0] === "CBY-84821-5" && N[t][2] === "2499")
+    || D.edges.find(edge => edge[3]) || D.edges[0];
+  if (example) {
+    $("#example-edge").href = fullPath(example[0], example[1]);
+    $("#example-edge").hidden = false;
+  }
+  for (const el of document.querySelectorAll("[data-m]")) {
+    const v = m[el.dataset.m]; if (v == null) continue;
+    el.textContent = el.dataset.m === "as_of" ? new Date(v + "T12:00:00").toLocaleDateString("tr-TR", {day: "numeric", month: "long", year: "numeric"}) : fmt(v);
+  }
+  $("#types").innerHTML = TYPE.map(([k, l], i) => `<label><input type="checkbox" data-t="${i}" checked><span class="sw" data-sw="${i}"></span>${esc(l)}<span class="n">${fmt(m.by_type[k] || 0)}</span></label>`).join("");
+  paintSw();
+}
+function paintSw(){ for (const s of document.querySelectorAll("[data-sw]")) s.style.background = P.t[+s.dataset.sw]; }
+
+function build(){
+  const Graph = graphology.Graph || graphology;
+  G = new Graph({type: "directed", multi: false});
+  D.nodes.forEach((n, i) => {
+    G.addNode(i, {x: n[4], y: n[5], size: Math.min(15, 1.6 + 0.75 * Math.sqrt(n[8])), label: short(i), t: n[1]});
+  });
+  D.edges.forEach(([s, t, c, b, citations = []], k) => {
+    if (s === t || G.hasEdge(s, t)) return;
+    G.addEdgeWithKey("e" + k, s, t, {c, b, citations, size: b ? 0.9 + 0.35 * Math.log2(1 + b) : 0.35, zIndex: b ? 1 : 0});
+    if (b) { prob.add(s); prob.add(t); }
+  });
+}
+
+function nodeRed(node, d){
+  const t = d.t, r = {...d, color: P.t[t]};
+  if (!show[t] || (only && !prob.has(+node))) return {...r, hidden: true};
+  if (focus) {
+    if (focus.has(+node)) { r.forceLabel = true; r.zIndex = 2; if (+node === sel || +node === hover) r.highlighted = true; }
+    else { r.color = P.dim; r.label = ""; r.zIndex = 0; }
+  }
+  return r;
+}
+function edgeRed(edge, d){
+  const [s, t] = G.extremities(edge);
+  if (!show[G.getNodeAttribute(s, "t")] || !show[G.getNodeAttribute(t, "t")]) return {...d, hidden: true};
+  if (only && !d.b) return {...d, hidden: true};
+  const r = {...d, color: d.b ? P.red : P.edge};
+  if (focus) {
+    const c = sel ?? hover;
+    if (+s !== c && +t !== c) return {...r, hidden:true};
+    r.zIndex = 3; r.size = d.b ? d.size + 1 : 1.4; if (!d.b) r.color = P.mute;
+  }
+  return r;
+}
+
+function setFocus(){
+  const c = sel ?? hover;
+  focus = c == null ? null : new Set([c, ...G.neighbors(c).map(Number)]);
+  R.refresh();
+}
+
+function select(i, move = true){
+  activeEdge = null;
+  $("#connection").hidden = true;
+  sel = i; setFocus(); detail(i);
+  history.replaceState(null, "", "#tum/" + encodeURIComponent(N[i][0]));
+  if (move) { const d = R.getNodeDisplayData(i); if (d) cam.animate({x: d.x, y: d.y, ratio: 0.3}, {duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500}); }
+}
+function clear(){
+  activeEdge = null; sel = null; hover = null;
+  $("#connection").hidden = true;
+  setFocus(); overview(); cam.animatedReset({duration:200}); history.replaceState(null, "", "#tum");
+}
+
+function fullPath(from, target){
+  const path = "#tum/" + encodeURIComponent(N[from][0]);
+  return target >= 0 && target !== from ? path + "/" + encodeURIComponent(N[target][0]) : path;
+}
+function mapPath(from, target){
+  const path = "#ag/" + encodeURIComponent(N[from][0]);
+  return target >= 0 && target !== from ? path + "/" + encodeURIComponent(N[target][0]) : path;
+}
+
+function inspectEdge(edge){
+  const [from, to] = G.extremities(edge).map(Number);
+  const {citations, c, b} = G.getEdgeAttributes(edge);
+  const findings = issues.filter(issue => issue.from === from && issue.target === to);
+  activeEdge = edge; sel = from; hover = null;
+  const panel = $("#connection");
+  panel.hidden = false;
+  panel.innerHTML = `<button class="lnk" id="close-edge">← Tüm ağı göster</button>
+    <div class="direction"><div><small>Atıf yapan</small><button class="lnk" data-i="${from}">${esc(name(from))}</button></div>
+    <span class="arrow ${b ? "flagged" : ""}" aria-hidden="true">→</span>
+    <div><small>Atıf yapılan</small><button class="lnk" data-i="${to}">${esc(actTitle(to))}</button></div></div>
+    ${G.hasEdge(to,from) ? `<a href="${fullPath(to,from)}">Ters yöndeki atıflar ↗</a>` : ""}
+    ${b ? `<details open><summary>${fmt(b)} bulgu</summary><ul>${findings.map(issue =>
+      `<li><a href="#kanun/${esc(issue.key)}">${esc(issue.f[1])} · ${esc(CASE_TITLE[issue.kind])}</a></li>`).join("")}</ul></details>` : ""}
+    ${c ? `<details ${b ? "" : "open"}><summary>${fmt(c)} çözümlenen atıf</summary>
+    ${findingList(citations, ([source, target]) => `<li>${esc(placeText(source))} → ${esc(placeText(target))}</li>`)}</details>` : ""}`;
+  $("#close-edge").onclick = clear;
+  history.replaceState(null, "", fullPath(from, to));
+  panel.scrollIntoView({block:"nearest"});
+}
+
+function frow(from, f, incoming = false){
+  const [kind, sourcePlace, cited, target, targetPlace, author, authored, remover, removed, , context] = f;
+  const source = incoming
+    ? `<button class="lnk" data-i="${from}">${esc(short(from))}</button> ${esc(placeText(sourcePlace))}`
+    : `<b>${esc(placeText(sourcePlace))}</b>`;
+  let destination = esc(placeText(targetPlace));
+  if (target === from) destination = ["aynı mevzuat", destination].filter(Boolean).join(", ");
+  else if (!incoming && target >= 0)
+    destination = `<button class="lnk" data-i="${target}">${esc(short(target))}</button> ${destination}`;
+  const by = [
+    byLine("Metni yazan", author, authored),
+    byLine("Hedefi kaldıran", remover, removed),
+  ].filter(Boolean).join("<br>");
+  const sourceUrl = link(from);
+  const targetUrl = target >= 0 && target !== from ? link(target) : "";
+  const links = [
+    sourceUrl && `<a class="lnk" href="${esc(sourceUrl)}" target="_blank" rel="noopener">Atfın geçtiği metin ↗</a>`,
+    targetUrl && `<a class="lnk" href="${esc(targetUrl)}" target="_blank" rel="noopener">Atıf yapılan metin ↗</a>`,
+  ].filter(Boolean).join("");
+  const quote = context || cited;
+  return `<li><span class="k">${esc(KIND[D.kinds[kind]])}</span>${source}${destination ? " → " + destination : ""}
+    ${quote ? `<q>${esc(quote)}</q>` : ""}${by ? `<small>${by}</small>` : ""}
+    ${links ? `<small class="sources">${links}</small>` : ""}</li>`;
+}
+
+function findingList(rows, render){
+  const initial = 10;
+  const first = `<ul class="f">${rows.slice(0, initial).map(render).join("")}</ul>`;
+  if (rows.length <= initial) return first;
+  return first + `<details class="more"><summary>${fmt(rows.length - initial)} atıf daha göster</summary>
+    <ul class="f">${rows.slice(initial).map(render).join("")}</ul></details>`;
+}
+
+function detail(i){
+  const n = N[i], href = link(i), out = outF.get(i) || [], inc = inF.get(i) || [], old = D.outdated[i] || [];
+  function connections(outgoing){
+    const edges = outgoing ? G.outEdges(i) : G.inEdges(i);
+    edges.sort((a,b) => G.getEdgeAttribute(b,"b") - G.getEdgeAttribute(a,"b") || G.getEdgeAttribute(b,"c") - G.getEdgeAttribute(a,"c"));
+    if (!edges.length) return "";
+    return `<details><summary>${outgoing ? "Atıf yaptığı" : "Atıf aldığı"} mevzuat (${fmt(edges.length)})</summary>
+      <ul class="results">${edges.map(edge => {
+        const [from, to] = G.extremities(edge).map(Number);
+        const {b, c} = G.getEdgeAttributes(edge);
+        return `<li><a href="${fullPath(from,to)}">${esc(short(outgoing ? to : from))}
+          <small>${[b && fmt(b)+" bulgu", c && fmt(c)+" çözümlenen atıf"].filter(Boolean).join(" · ")}</small></a></li>`;
+      }).join("")}</ul></details>`;
+  }
+  $("#view").innerHTML = `<div class="det"><button class="close" id="x" aria-label="Seçimi kapat">×</button>
+    <h2>${esc(name(i))}</h2>
+    <p class="meta">${esc(TYPE[n[1]][1])}${href ? ` · <a href="${href}" target="_blank" rel="noopener">mevzuat.gov.tr'de aç ↗</a>` : " · derlenmiş mevzuatta yok"}</p>
+    ${n[1] === 6 ? "" : `<p class="meta" style="margin-top:-6px">${esc(tcase(n[3]))}</p>`}
+    ${out.length || inc.length ? `<p class="meta"><a href="#${encodeURIComponent(n[0])}">Bulguları incele</a></p>` : ""}
+    ${connections(true)}${connections(false)}
+    <div class="stats"><div><b>${fmt(n[9])}</b>mevzuata atıf yapıyor (${fmt(n[7])} çözümlenen atıf)</div><div><b>${fmt(n[8])}</b>mevzuattan atıf alıyor (${fmt(n[6])} çözümlenen atıf)</div>
+    <div class="r"><b>${fmt(out.length)}</b>sorunlu atıf yapıyor</div><div class="r"><b>${fmt(inc.length)}</b>sorunlu atıf alıyor</div></div>
+    ${out.length ? `<h3>Bu mevzuatın sorunlu atıfları</h3>${findingList(out, f => frow(i, f))}` : ""}
+    ${inc.length ? `<h3>Bu mevzuata yapılan sorunlu atıflar</h3>${findingList(inc, ([j, f]) => frow(j, f, true))}` : ""}
+    ${old.length ? `<h3>Kaldırılmış kurum adları</h3><ul class="f">${old.slice(0, 8).map(([t, r, c]) => `<li style="border-color:var(--mute)">${esc(t)} <span class="meta">×${fmt(c)}</span>${r ? `<small>Bugünkü karşılığı: ${esc(r)}</small>` : ""}</li>`).join("")}</ul>` : ""}
+    </div>`;
+  $("#x").onclick = clear;
+}
+
+function overview(){
+  const m = D.meta, ks = Object.entries(m.kinds).filter(([, v]) => v).sort((a, b) => b[1] - a[1]), mx = ks[0]?.[1] || 1;
+  const worst = [...outF.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 8);
+  const hit = [...inF.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 8);
+  const ol = arr => `<ol class="top">${arr.map(([i, r]) => `<li><button class="lnk" data-i="${i}">${esc(short(i))}</button> <span class="v">${fmt(r.length)}</span></li>`).join("")}</ol>`;
+  $("#view").innerHTML = `<h2>Sorun türleri</h2><div class="bars">${ks.map(([k, v]) => `<div class="bar"><div class="t" style="--w:${(v / mx * 100).toFixed(1)}%"><span>${esc(KIND[k])}</span></div><div class="v">${fmt(v)}</div></div>`).join("")}</div>
+    <h3>En çok sorunlu atıf yapan mevzuat</h3>${ol(worst)}<h3>En çok sorunlu atıf alan mevzuat</h3>${ol(hit)}`;
+}
+
+function regions(){
+  const o = $("#overlay"), g = D.meta.regions; if (!g) return;
+  const place = (x, y) => R.graphToViewport({x, y});
+  const d = g.disc, a = place(d.x, d.y + d.r), b = place(d.x, d.y - d.r), s = g.small;
+  const sa = place((s.x0 + s.x1) / 2, s.y), lowest = Math.max(a.y, b.y);
+  o.innerHTML = `<div style="left:${a.x}px;top:${lowest + 8}px">${fmt(d.n)} mevzuat: başka mevzuatla atıf bağı yok</div>` +
+    (s.n ? `<div style="left:${sa.x}px;top:${sa.y + 28}px">${fmt(s.n)} mevzuat: küçük, ayrı kümeler</div>` : "");
+}
+
+function search(v){
+  const q = v.trim().toLocaleLowerCase("tr"); const ul = $("#res");
+  if (q.length < 2) { ul.innerHTML = ""; return; }
+  const hits = [];
+  for (let i = 0; i < N.length; i++) {
+    const n = N[i], no = String(n[2]), t = n[3].toLocaleLowerCase("tr");
+    const s = no === q ? 3 + (n[1] === 0) : t.startsWith(q) ? 2 : t.includes(q) ? 1 : 0;
+    if (s) hits.push([s, n[8], i]);
+  }
+  hits.sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+  ul.innerHTML = hits.length ? hits.slice(0, 8).map(([, , i]) => `<li><button data-i="${i}">${esc(name(i))}<br><small>${esc(TYPE[N[i][1]][1])} · ${fmt(N[i][8])} mevzuattan atıf</small></button></li>`).join("") : `<li class="meta" style="padding:6px 0">Sonuç yok</li>`;
+}
+
+function script(src){
+  return new Promise((resolve, reject) => {
+    const tag = document.createElement("script");
+    tag.src = src;
+    tag.onload = resolve;
+    tag.onerror = () => reject(new Error("ağ kitaplığı yüklenemedi"));
+    document.head.append(tag);
+  });
+}
+
+function initializeMap(){
+  build();
+  const S = Sigma.Sigma || Sigma.default || Sigma;
+  R = new S(G, $("#g"), {allowInvalidContainer: true, nodeReducer: nodeRed, edgeReducer: edgeRed, defaultEdgeType:"arrow", enableEdgeClickEvents:true, zIndex: true, labelFont: "Literata, Georgia, serif", labelSize: 12, labelWeight: "600",
+    labelColor: {color: P.label}, labelRenderedSizeThreshold: 7, minCameraRatio: 0.02, maxCameraRatio: 3, stagePadding: 24, defaultEdgeColor: P.edge});
+  cam = R.getCamera();
+  $("#load").hidden = true;
+  R.on("enterNode", e => { hover = +e.node; if (sel == null) setFocus(); $("#g").style.cursor = "pointer"; });
+  R.on("leaveNode", () => { hover = null; if (sel == null) setFocus(); $("#g").style.cursor = ""; });
+  R.on("clickNode", e => select(+e.node, false));
+  R.on("clickEdge", e => inspectEdge(e.edge));
+  R.on("clickStage", () => { if (sel != null) clear(); });
+  R.on("afterRender", regions);
+  const dur = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300;
+  $("#zi").onclick = () => cam.animatedZoom({duration: dur()});
+  $("#zo").onclick = () => cam.animatedUnzoom({duration: dur()});
+  $("#zr").onclick = () => cam.animatedReset({duration: dur()});
+  overview();
+}
+
+async function showMap(hash){
+  try {
+    if (!R) {
+      mapLibraries ||= script("https://cdn.jsdelivr.net/npm/graphology@0.25.4/dist/graphology.umd.min.js")
+        .then(() => script("https://cdn.jsdelivr.net/npm/sigma@2.4.0/build/sigma.min.js"));
+      await mapLibraries;
+      if (location.hash.slice(1) !== hash) return;
+      initializeMap();
+    }
+    const [,source,target] = hash.split("/").map(decodeURIComponent);
+    const i = N.findIndex(n => n[0] === source);
+    const j = N.findIndex(n => n[0] === target);
+    if (i >= 0 && j >= 0 && G.hasEdge(i,j)) inspectEdge(G.edge(i,j));
+    else if (i >= 0) select(i);
+    else if (sel != null) clear();
+    R.refresh();
+  } catch (error) {
+    console.error(error);
+    $("#load").hidden = false;
+    $("#load").textContent = "Atıf ağı yüklenemedi.";
+  }
+}
+
+/* ---- atıf haritası: one act in the middle, who cites it on the left, what it cites on the right ---- */
+const WHY = {
+  ref_to_repealed: "Atıf yapılan madde yürürlükten kaldırılmış.",
+  ref_to_repealed_fikra: "Atıf yapılan fıkra yürürlükten kaldırılmış.",
+  annulled: "Atıf yapılan hüküm Anayasa Mahkemesince iptal edilmiş.",
+  ref_to_repealed_act: "Atıf yapılan kanun bütünüyle yürürlükten kalkmış.",
+  dangling_ref: "Atıf yapılan madde o mevzuatta hiç yok.",
+  missing_fikra: "Atıf yapılan fıkra o maddede hiç yok.",
+  missing_bent: "Atıf yapılan bent o fıkrada hiç yok.",
+  ambiguous_same: "“Aynı Kanun” ifadesi kastedilmeyen bir kanunu gösteriyor.",
+  old_act_name: "Kanun, artık kullanılmayan eski adıyla anılıyor.",
+  name_number_conflict: "Atıfta verilen ad ile numara farklı mevzuatı gösteriyor.",
+};
+const PICK_LABEL = {"K-657-5": "657 Devlet Memurları Kanunu", "K-4857-5": "4857 İş Kanunu", "K-5510-5": "5510 Sosyal Sigortalar Kanunu", "K-4734-5": "4734 Kamu İhale Kanunu", "KHK-375-5": "375 sayılı KHK", "K-213-4": "213 Vergi Usul Kanunu"};
+const PICKS = ["K-657-5", "K-4857-5", "K-5510-5", "K-4734-5", "KHK-375-5", "K-213-4"];
+let OUT = null, IN = null, egoAct = null, egoHit = null, egoShow = {in: 8, out: 8};
+
+function adjacency(){
+  if (OUT) return;
+  OUT = N.map(() => []); IN = N.map(() => []);
+  for (const [s, t, c, b] of D.edges) { if (s === t) continue; OUT[s].push({j: t, c, b}); IN[t].push({j: s, c, b}); }
+  const order = (a, b) => b.b - a.b || b.c - a.c;
+  OUT.forEach(l => l.sort(order)); IN.forEach(l => l.sort(order));
+  $("#picks").insertAdjacentHTML("beforeend", PICKS.map(id => N.findIndex(n => n[0] === id)).filter(i => i >= 0)
+    .map(i => `<button type="button" data-ego="${i}">${esc(short(i))}</button>`).join(""));
+}
+
+function rowName(i){
+  const n = N[i], t = tcase(n[3]), c = t.length > 72 ? t.slice(0, 70) + "…" : t;
+  return n[1] === 0 ? `${n[2]} sayılı ${c}` : n[1] === 6 ? name(i) : [1, 2].includes(n[1]) ? `${name(i)}` : c;
+}
+function egoRow(r, side){
+  const bad = r.b > 0;
+  return `<button type="button" class="row${bad ? " bad" : ""}${r.j === egoHit ? " hit" : ""}" data-ego="${r.j}" data-side="${side}" data-b="${r.b}">
+    <span class="nm">${esc(rowName(r.j))}</span>
+    <span class="ct">${fmt(r.c || r.b)} atıf${bad ? ` · <b>${fmt(r.b)} bozuk</b>` : ""}</span></button>`;
+}
+
+function egoCol(side){
+  const list = side === "in" ? IN[egoAct] : OUT[egoAct], n = egoShow[side];
+  const title = side === "in" ? `Bu mevzuata atıf yapanlar <b>${fmt(list.length)}</b>` : `Bu mevzuatın atıf yaptıkları <b>${fmt(list.length)}</b>`;
+  let rows = list.slice(0, n);
+  if (egoHit != null && !rows.some(r => r.j === egoHit)) { const h = list.find(r => r.j === egoHit); if (h) rows = [h, ...rows.slice(0, n - 1)]; }
+  return `<div class="col ${side}"><h2>${title}</h2><div class="rows">${rows.map(r => egoRow(r, side)).join("") ||
+    `<p class="empty">${side === "in" ? "Hiçbir mevzuat buna madde düzeyinde atıf yapmıyor." : "Başka mevzuata madde düzeyinde atıf yapmıyor."}</p>`}</div>
+    ${list.length > rows.length ? `<button type="button" class="more-rows" data-more="${side}">${fmt(Math.min(12, list.length - rows.length))} tane daha göster (kalan ${fmt(list.length - rows.length)})</button>` : ""}</div>`;
+}
+
+function problemText(from, f){
+  const [kind, place, cited, target, targetPlace, author, authored, remover, removed] = f, k = D.kinds[kind];
+  const src = `${esc(name(from))}, ${esc(placeText(place))}`, tp = placeText(targetPlace);
+  const dst = target === from ? `aynı mevzuatın ${esc(tp)}` : target >= 0
+    ? (target === egoAct ? `<b>${esc(name(target))}</b>` : `<button type="button" class="lnk" data-ego="${target}">${esc(rowName(target))}</button>`) + (tp ? ", " + esc(tp) : "") : esc(tp);
+  const when = [byLine("Hükmü kaldıran", remover, removed), byLine("Atfı yazan", author, authored)].filter(Boolean).join(" · ");
+  return `<span class="why">${esc(WHY[k] || KIND[k])}</span>${src} → ${dst}${cited ? `<q>${esc(cited)}</q>` : ""}${when ? `<small>${when}</small>` : ""}`;
+}
+
+function egoProblems(){
+  const i = egoAct, out = outF.get(i) || [], inc = inF.get(i) || [];
+  const keyOf = (from, f) => { const row = (outF.get(from) || []).indexOf(f); return `${N[from][0]}/${row + 1}`; };
+  const block = (title, sub, rows, render) => `<div><h2>${title}</h2><p>${sub}</p>${rows.length ? `<ul class="plist">${rows.slice(0, 6).map(render).join("")}</ul>
+    ${rows.length > 6 ? `<p><a class="lnk" href="#kanun/${encodeURIComponent(N[i][0])}">Tümünü gör (${fmt(rows.length)})</a></p>` : ""}` : `<p class="empty">Bozuk atıf bulunmadı.</p>`}</div>`;
+  $("#probs").innerHTML =
+    block(`Bu mevzuatın bozuk atıfları: ${fmt(out.length)}`, "Bu metnin içinde geçen ve bir yere varmayan atıflar.", out,
+      f => `<li>${problemText(i, f)} <a class="lnk" href="#kanun/${esc(keyOf(i, f))}">Ayrıntı</a></li>`) +
+    block(`Bu mevzuata yapılan bozuk atıflar: ${fmt(inc.length)}`, "Başka metinlerin, bu mevzuatta artık yürürlükte olmayan ya da hiç olmayan hükümlere yaptığı atıflar.", inc,
+      ([j, f]) => `<li>${problemText(j, f)} <a class="lnk" href="#kanun/${esc(keyOf(j, f))}">Ayrıntı</a></li>`);
+}
+
+function egoHub(){
+  const i = egoAct, n = N[i], href = link(i), out = outF.get(i) || [], inc = inF.get(i) || [];
+  return `<div class="hub" id="hub"><p class="ty">${esc(TYPE[n[1]][1])}</p><h2>${esc(name(i))}</h2>
+    ${n[1] === 0 || n[1] === 6 ? "" : `<p class="sub">${esc(tcase(n[3]))}</p>`}
+    ${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">Metni mevzuat.gov.tr'de aç ↗</a>` : `<p class="sub">Yürürlükte değil; derlenmiş mevzuatta yok.</p>`}
+    <dl><div><dt>mevzuattan atıf alıyor</dt><dd>${fmt(IN[i].length)}</dd></div><div><dt>mevzuata atıf yapıyor</dt><dd>${fmt(OUT[i].length)}</dd></div>
+    <div class="r"><dt>bozuk atıf yapıyor</dt><dd>${fmt(out.length)}</dd></div><div class="r"><dt>bozuk atıf alıyor</dt><dd>${fmt(inc.length)}</dd></div></dl></div>`;
+}
+
+function wires(){
+  const box = $("#ego"); if (!box || !box.offsetParent || getComputedStyle($(".wires") || box).display === "none") return;
+  const W = box.getBoundingClientRect(), hub = $("#hub").getBoundingClientRect();
+  const rel = r => ({l: r.left - W.left, r: r.right - W.left, t: r.top - W.top, b: r.bottom - W.top, m: (r.top + r.bottom) / 2 - W.top});
+  const h = rel(hub), paths = [];
+  for (const side of ["in", "out"]) {
+    const rows = [...box.querySelectorAll(`.row[data-side="${side}"]`)];
+    rows.forEach((el, k) => {
+      const r = rel(el.getBoundingClientRect()), y = h.t + 20 + (h.b - h.t - 40) * (k + 1) / (rows.length + 1);
+      const bad = +el.dataset.b > 0 ? " bad" : "";
+      const [x1, y1, x2, y2] = side === "in" ? [r.r, r.m, h.l - 2, y] : [h.r, y, r.l - 2, r.m];
+      const mx = (x1 + x2) / 2;
+      paths.push(`<path class="${bad.trim()}" marker-end="url(#ah${bad ? "r" : ""})" d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`);
+    });
+  }
+  let svg = $(".wires");
+  svg.setAttribute("viewBox", `0 0 ${W.width} ${W.height}`);
+  svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
+    <marker id="ahr" class="bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>` +
+    paths.filter(p => !p.includes('class="bad"')).join("") + paths.filter(p => p.includes('class="bad"')).join("");
+}
+
+function showEgo(hash){
+  adjacency();
+  const [, a, b] = hash.split("/").map(decodeURIComponent);
+  let i = a ? N.findIndex(n => n[0] === a) : -1;
+  if (i < 0) i = egoAct ?? N.findIndex(n => n[0] === "K-657-5");
+  if (i < 0) i = [...outF.keys()][0];
+  const j = b ? N.findIndex(n => n[0] === b) : -1;
+  if (i !== egoAct) egoShow = {in: 8, out: 8};
+  egoAct = i; egoHit = j >= 0 ? j : null;
+  $("#ego").innerHTML = egoCol("in") + egoHub() + egoCol("out") + `<svg class="wires" aria-hidden="true"></svg>`;
+  egoProblems();
+  requestAnimationFrame(wires);
+}
+new ResizeObserver(() => { if (egoAct != null && !$("#ego-mode").hidden) wires(); }).observe(document.body);
+
+function egoGo(i){ location.hash = "ag/" + encodeURIComponent(N[i][0]); scrollTo({top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ego]");
+  if (b && D) { e.preventDefault(); e.stopPropagation(); $("#eres").innerHTML = ""; $("#eq").value = ""; egoGo(+b.dataset.ego); return; }
+  const m = e.target.closest("[data-more]");
+  if (m) { egoShow[m.dataset.more] += 12; showEgo(location.hash.slice(1)); }
+}, true);
+$("#eq").addEventListener("input", e => {
+  if (D) searchActs(e.target.value, $("#eres"), "data-ego");
+});
+$("#eq").addEventListener("keydown", e => { if (e.key === "Enter") $("#eres button")?.click(); if (e.key === "Escape") $("#eres").innerHTML = ""; });
+
+// ---- Kanun kontrolü --------------------------------------------------------
+const cap = v => v ? v.charAt(0).toLocaleUpperCase("tr") + v.slice(1) : v;
+function placeLong(v){
+  const t = String(v ?? "").trim(), m = t.match(/^(.*?madde [^/]+?(?:\/[A-ZÇĞİÖŞÜ](?=\/|$))?)(?:\/(\d+))?(?:\/(.+))?$/);
+  if (!m) return cap(t);
+  return cap(m[1]) + (m[2] ? (+m[2] > 12 ? `, ${m[2]}. paragraf` : `, fıkra ${m[2]}`) : "") + (m[3] ? `, bent (${m[3]})` : "");
+}
+// Margin note heading, in the words an annotated code uses.
+const NOTE = {
+  ref_to_repealed: "Mülga madde", ref_to_repealed_fikra: "Mülga fıkra", annulled: "İptal edilmiş hüküm",
+  ref_to_repealed_act: "Mülga kanun", dangling_ref: "Böyle bir madde yok", missing_fikra: "Böyle bir fıkra yok",
+  missing_bent: "Böyle bir bent yok", ambiguous_same: "Belirsiz atıf", old_act_name: "Eski kanun adı",
+  name_number_conflict: "Ad ve numara uyuşmuyor",
+};
+function consequence(kind, f){
+  const ev = f[11] || {};
+  switch (kind) {
+    case "ref_to_repealed": return "Atıf metinde duruyor, ama gösterdiği madde artık yürürlükte değil.";
+    case "ref_to_repealed_fikra": return "Atıf metinde duruyor, ama gösterdiği fıkra artık yürürlükte değil.";
+    case "annulled": return "Atıf metinde duruyor, ama gösterdiği hüküm Anayasa Mahkemesince iptal edildi.";
+    case "ref_to_repealed_act": return "Atıf metinde duruyor, ama gösterdiği kanun artık yürürlükte değil.";
+    case "dangling_ref": return "Atıf, o mevzuatta hiç bulunmayan bir maddeyi gösteriyor.";
+    case "missing_fikra": return "Atıf, maddede bulunmayan bir fıkrayı gösteriyor." + (ev.fikra_max ? ` Madde ${ev.fikra_max} fıkradan oluşuyor.` : "");
+    case "missing_bent": return "Atıf, fıkrada bulunmayan bir bendi gösteriyor." + (ev.bents_present?.length ? ` Fıkradaki bentler: ${[...ev.bents_present].map(b => `(${b})`).join(", ")}.` : "");
+    case "old_act_name": return WHY[kind] + (ev.rename_note ? " " + ev.rename_note : "");
+    case "name_number_conflict": return WHY[kind] + (ev.likely_meant_title ? ` Kastedilen büyük olasılıkla ${tcase(ev.likely_meant_title)}.` : "");
+    default: return WHY[kind] || KIND[kind] || "";
+  }
+}
+function origin(f){
+  const [, , , , , author, authored, , , timeline] = f;
+  if (timeline === "born_broken") return "Atıf, metne yazıldığı gün de geçersiz bir hükmü gösteriyordu.";
+  if (/original text/.test(author || "")) return "Atıf, metnin ilk halinden beri var.";
+  const a = actLabel(author);
+  return a ? `Atıf metne ${authored ? trDate(authored) + " tarihinde " : ""}${a} ile girdi.` : "";
+}
+// Underline the citation; when it lists several articles, underline only the broken one.
+function passage(cited, context, targetPlace){
+  const text = String(context || cited || "").trim();
+  if (!text) return "";
+  const c = String(cited || ""), at = c ? text.indexOf(c) : -1, cut = !!context && text.length > c.length;
+  let mk = esc(c);
+  const no = (String(targetPlace || "").match(/madde (\d+)/) || [])[1];
+  if (no && (c.match(/\d+/g) || []).length > 1) {
+    const m = c.match(new RegExp(`(^|\\D)(${no})(?!\\d)`));
+    if (m) { const k = m.index + m[1].length; mk = esc(c.slice(0, k)) + `<mark>${no}</mark>` + esc(c.slice(k + no.length)); }
+    else mk = `<mark>${esc(c)}</mark>`;
+  } else mk = `<mark>${esc(c)}</mark>`;
+  const body = at < 0 ? esc(text) : esc(text.slice(0, at)) + mk + esc(text.slice(at + c.length));
+  return `<p class="kf-text">${cut ? "… " : ""}${body}${cut ? " …" : ""}</p>`;
+}
+const actLink = i => `<button type="button" class="lnk" data-kanun="${i}">${esc(rowName(i))}</button>`;
+function kFinding(from, f, here){
+  const [ki, place, cited, target, targetPlace, , , remover, removed, , context, ev = {}] = f, kind = D.kinds[ki];
+  const where = from === here ? esc(placeLong(place)) : `${actLink(from)}, ${esc(placeLong(place))}`;
+  const tp = placeLong(targetPlace);
+  const tAct = target === from ? (from === here ? "" : "Aynı mevzuat") : target === here ? "Bu kanun" : "";
+  const tLine = target >= 0 && target !== from && target !== here
+    ? `${actLink(target)}${tp ? `, ${esc(tp)}` : ""}`
+    : target < 0 ? esc([ev.cited_name || "", tp].filter(Boolean).join(", ") || cited || "")
+    : esc([tAct, tp].filter(Boolean).join(", "));
+  const r = actLabel(remover);
+  const when = removed && /ref_to_repealed|annulled/.test(kind)
+    ? (kind === "annulled" ? `Anayasa Mahkemesi, ${trDate(removed)}` : `${trDate(removed)}${r ? `, ${r}` : ""}`) : "";
+  const o = origin(f), url = link(from);
+  return `<li class="kf">
+    <p class="kf-where">${where}</p>
+    ${passage(cited, context, targetPlace)}
+    <div class="kn" role="note" aria-label="Kenar notu"><b>${esc(NOTE[kind] || KIND[kind])}</b>${tLine ? `<span class="kn-t">${tLine}</span>` : ""}${when ? `<span>${esc(when)}</span>` : ""}</div>
+    <p class="kf-why">${esc(consequence(kind, f))}</p>
+    <p class="kf-more">${esc(o)}${url ? `<a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">Metni mevzuat.gov.tr'de açın</a>` : ""}</p>
+  </li>`;
+}
+let kAct = null, kOpen = {own: 5, inc: 5};
+function kSection(key, title, sub, rows, render){
+  if (!rows.length) return "";
+  const n = kOpen[key];
+  return `<section class="kc-sec"><h2>${title}<span>${fmt(rows.length)}</span></h2><p>${sub}</p><ul class="klist">${rows.slice(0, n).map(render).join("")}</ul>
+    ${rows.length > n ? `<button type="button" class="kmore" data-kmore="${key}">Kalan ${fmt(rows.length - n)} atıfı göster</button>` : ""}</section>`;
+}
+function showKanun(hash){
+  const [, rawId, rawRow] = hash.split("/"), id = rawId ? decodeURIComponent(rawId) : "", row = +rawRow || 0;
+  let i = id ? N.findIndex(n => n[0] === id) : -1;
+  if (i < 0) i = kAct ?? N.findIndex(n => n[0] === "K-657-5");
+  if (i !== kAct) kOpen = {own: 5, inc: 5};
+  kAct = i;
+  if (row) kOpen.own = Math.max(kOpen.own, row);
+  const own = outF.get(i) || [], inc = inF.get(i) || [], url = link(i);
+  const sum = !own.length && !inc.length ? `<p class="kc-ok">Bu kanunda bozuk atıf bulunmadı. Başka bir kanun arayabilirsiniz.</p>`
+    : `<p class="kc-sum">${[own.length && `Bu kanunun metninde <strong>${fmt(own.length)} bozuk atıf</strong> var.`,
+       inc.length && `Başka mevzuattaki <strong>${fmt(inc.length)} atıf</strong> da bu kanunun artık var olmayan bir hükmünü gösteriyor.`].filter(Boolean).join(" ")}</p>`;
+  $("#kbody").innerHTML = `<section class="kc-act" aria-labelledby="kc-law">
+    <h2 class="kc-law" id="kc-law">${esc(name(i))}</h2>
+    ${url ? `<p class="kc-src"><a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">Kanunun güncel metnini mevzuat.gov.tr'de açın</a></p>` : ""}
+    ${sum}
+    ${kSection("own", "Bu kanunun metninde", "Kanunun kendi maddelerinde geçen, artık işlemeyen atıflar. Altı kırmızı çizili ifade atfın kendisi; kenardaki not, atıf yapılan hükme ne olduğunu söylüyor.", own, f => kFinding(i, f, i))}
+    ${kSection("inc", "Başka mevzuatta, bu kanuna yapılan", "Başka metinlerde geçen ve bu kanunun mülga ya da hiç var olmayan bir hükmünü gösteren atıflar.", inc, ([j, f]) => kFinding(j, f, i))}
+    <div class="kc-foot">${N[i][15] >= 0 ? `<a class="lnk" href="#kesfet/${tslug(N[i][15])}/${encodeURIComponent(N[i][0])}">Konusunda keşfedin: ${esc(D.meta.topics[N[i][15]].name)}</a>` : ""}<a class="lnk" href="#ag/${encodeURIComponent(N[i][0])}">Bu kanunun atıf haritası</a><a class="lnk" href="#">Bütün konular</a>
+      <p>Kaynak: mevzuat.gov.tr'deki güncel metinler, ${esc(new Date(D.meta.as_of + "T12:00:00").toLocaleDateString("tr-TR", {day: "numeric", month: "long", year: "numeric"}))} itibarıyla.</p></div>
+  </section>`;
+  if (row) {
+    const li = $("#kbody .kc-sec .klist")?.children[row - 1];
+    if (li) { li.classList.add("hit"); requestAnimationFrame(() => li.scrollIntoView({block: "center"})); }
+  }
+}
+function searchActs(value, ul, attr){
+  const q = searchKey(value.trim());
+  if (q.length < 2) { ul.innerHTML = ""; return; }
+  const hits = [];
+  N.forEach((n, i) => { const no = String(n[2]), t = searchKey(n[3]); const sc = no === q ? 3 + (n[1] === 0) : t.startsWith(q) ? 2 : t.includes(q) ? 1 : 0; if (sc) hits.push([sc, n[8], i]); });
+  hits.sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+  ul.innerHTML = hits.length ? hits.slice(0, 8).map(([, , i]) => `<li><button type="button" ${attr}="${i}">${esc(name(i))}<small>${esc(TYPE[N[i][1]][1])}</small></button></li>`).join("") : `<li class="empty" style="padding:8px 12px">Sonuç yok</li>`;
+}
+$("#kq").addEventListener("input", e => D && searchActs(e.target.value, $("#kres"), "data-kanun"));
+$("#kq").addEventListener("keydown", e => { if (e.key === "Enter") $("#kres button")?.click(); if (e.key === "Escape") $("#kres").innerHTML = ""; });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-kanun]");
+  if (b && D) { e.preventDefault(); $("#kres").innerHTML = ""; $("#kq").value = ""; location.hash = "kanun/" + encodeURIComponent(N[+b.dataset.kanun][0]); scrollTo({top: 0}); return; }
+  const m = e.target.closest("[data-kmore]");
+  if (m) { kOpen[m.dataset.kmore] = 1e9; showKanun(location.hash.slice(1)); }
+});
+
+// ---- Keşfet: topics map → one topic's network → an act ------------------------
+let d3lib, TOPIC = null, kxSel = null, kxW = 0;
+const svgNS = "http://www.w3.org/2000/svg";
+// Topic URLs use the name, so a link survives a rebuild that renumbers topics.
+const tslug = k => searchKey(D.meta.topics[k].name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function topicData(){
+  if (TOPIC) return TOPIC;
+  const T = D.meta.topics, broken = T.map(() => 0), links = new Map(), members = T.map(() => []);
+  N.forEach((n, i) => { const k = n[15]; if (k >= 0) { broken[k] += n[10]; members[k].push(i); } });
+  for (const [s, t, c, b] of D.edges) {
+    const a = N[s][15], z = N[t][15];
+    if (a < 0 || z < 0 || a === z) continue;
+    const key = a < z ? `${a}|${z}` : `${z}|${a}`, l = links.get(key) || {a: Math.min(a, z), z: Math.max(a, z), w: 0, b: 0};
+    l.w += c; l.b += b; links.set(key, l);
+  }
+  const partners = T.map(() => []);
+  for (const l of links.values()) { partners[l.a].push([l.z, l.w]); partners[l.z].push([l.a, l.w]); }
+  partners.forEach(p => p.sort((x, y) => y[1] - x[1]));
+  return TOPIC = {T, broken, members, links: [...links.values()], partners};
+}
+function wrapWords(text, max){
+  const lines = []; let cur = "";
+  for (const w of text.split(" ")) { if (cur && (cur + " " + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; }
+  if (cur) lines.push(cur);
+  return lines.length > 3 ? [...lines.slice(0, 2), lines.slice(2).join(" ")] : lines;
+}
+function actShort(i){
+  const n = N[i], t = tcase(n[3]);
+  const s = n[1] === 0 ? `${n[2]} ${t}` : n[1] === 1 ? `KHK ${n[2]}` : n[1] === 2 ? `CBK ${n[2]}` : n[1] === 6 ? `${n[2]} (mülga)` : t;
+  return s.length > 30 ? s.slice(0, 28).trimEnd() + "…" : s;
+}
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent?.append(e); return e; };
+async function needD3(){ d3lib ||= script("https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"); await d3lib; return window.d3; }
+const fmtN = (n, word) => `${fmt(n)} ${word}`;
+
+async function showKesfet(hash){
+  const [, k, a] = hash.split("/").map(decodeURIComponent);
+  const body = $("#kx-body");
+  const d3 = await needD3().catch(() => null);
+  if (!d3) { body.innerHTML = `<p class="kx-load">Harita kitaplığı yüklenemedi. Sayfayı yenileyin.</p>`; return; }
+  const T = topicData().T, t = k ? T.findIndex((x, j) => tslug(j) === k || String(j) === k) : -1;
+  if (t >= 0) topicView(d3, t, a); else kxOverview(d3);
+}
+
+function kxOverview(d3){
+  const {T, broken, links, partners} = topicData();
+  const body = $("#kx-body");
+  // A real finding as the worked example: 657 m. 210/2 still cites art. 209, repealed in 2006.
+  const ex = N.findIndex(n => n[0] === "K-657-5"), exF = (outF.get(ex) || []).find(f => f[1] === "madde 210/2");
+  const m = D.meta;
+  body.innerHTML = `<section class="kx-intro">
+      <h1>Kanunlardaki bozuk atıflar</h1>
+      <p class="kx-what">Kanunlar birbirine atıf yapar: “… 209 uncu madde ile …”, “… 5510 sayılı Kanunun 4 üncü maddesi …” gibi. Atıf yapılan hüküm sonradan kaldırılır ya da Anayasa Mahkemesince iptal edilirse, atıf metinde olduğu gibi kalır ve artık var olmayan bir hükmü gösterir. Biz buna <strong>bozuk atıf</strong> diyoruz.</p>
+      ${exF ? `<p class="kx-ex">Örnek, Devlet Memurları Kanunundan:</p><ul class="klist kx-exlist">${kFinding(ex, exF, ex)}</ul>` : ""}
+      <p class="kx-what">Bu sayfa, mevzuat.gov.tr'deki <b>${fmt(m.acts)}</b> kanun, KHK, Cumhurbaşkanlığı kararnamesi, tüzük ve yönetmeliği okudu. Aralarındaki <b>${fmt(m.cross_refs)}</b> atfı tek tek kontrol etti ve <strong>${fmt(m.broken)} bozuk atıf</strong> buldu. Her bulgu, atfın geçtiği metin ve atıf yapılan hükme ne olduğuyla birlikte gösteriliyor.</p>
+      <p class="kx-note">Bulgular otomatik taramadan çıkar ve hukuki görüş değildir. Kullanmadan önce mevzuat.gov.tr'deki metinle doğrulayın.</p>
+      <p class="kx-ways"><a class="kx-btn p" href="#kanun">Bir kanunu kontrol edin</a><a class="kx-btn" href="#kx-start">Konulara göre gezinin</a><a class="kx-btn" href="#indir">Veriyi indirin</a></p>
+    </section>
+    <h2 class="kx-h2" id="kx-start" tabindex="-1">Konulara göre gezinin</h2>
+    <p class="lede">Birbirine sık atıf yapan mevzuat aynı konuda toplandı. Daire büyüdükçe konudaki mevzuat artar. İki konu arasındaki çizgi kalınlaştıkça birbirlerine daha çok atıf yaparlar. İncelemek istediğiniz konuya tıklayın.</p>
+    <div class="kx-map" id="kx-map"></div>
+    <p class="kx-key"><span><i class="dot"></i>Konu</span><span><i class="ln"></i>Konular arası atıf</span><span>Daire büyüdükçe konuda daha çok mevzuat var</span><span>Kırmızı sayı: konudaki bozuk atıf</span></p>
+    <section class="kx-index"><h2>Bütün konular</h2><ul class="kx-list">${T.map((x, k) => [x, k]).sort((p, q) => q[0].size - p[0].size).map(([x, k]) =>
+      `<li><a href="#kesfet/${tslug(k)}"><b>${esc(x.name)}</b><span>${fmtN(x.size, "mevzuat")}${broken[k] ? ` · <em>${fmt(broken[k])} bozuk</em>` : ""}</span></a></li>`).join("")}</ul></section>`;
+  const box = $("#kx-map"), W = box.clientWidth, narrow = W < 700, H = narrow ? Math.round(W * 1.5) : Math.round(W * 0.78);
+  kxW = W;
+  const maxSize = Math.max(...T.map(x => x.size));
+  const nodes = T.map((x, k) => {
+    const r = (narrow ? 7 : 12) + Math.sqrt(x.size / maxSize) * (narrow ? 30 : 52);
+    const lines = narrow && x.size < 45 ? [] : wrapWords(x.name, narrow ? 14 : 16);
+    const inside = r >= (narrow ? 26 : 40) && lines.length <= 3;
+    const lw = Math.max(0, ...lines.map(l => l.length)) * (narrow ? 6.6 : 7.3);
+    const th = lines.length ? lines.length * 15 + (broken[k] ? 14 : 0) : 0;
+    return {k, r, lines, inside, th, cr: inside ? Math.max(r, lw / 2) + 8 : Math.max(r + th * 0.75, lw / 2) + 8};
+  });
+  const keep = new Set();
+  partners.forEach((p, k) => p.slice(0, 2).forEach(([z]) => keep.add(k < z ? `${k}|${z}` : `${z}|${k}`)));
+  const L = links.filter(l => keep.has(`${l.a}|${l.z}`)).map(l => ({source: l.a, target: l.z, w: l.w}));
+  const maxW = Math.max(...L.map(l => l.w));
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(L).id(d => d.k).distance(l => l.source.cr + l.target.cr + 10).strength(l => 0.08 + 0.35 * l.w / maxW))
+    .force("charge", d3.forceManyBody().strength(-60))
+    .force("x", d3.forceX(W / 2).strength(narrow ? 0.12 : 0.045)).force("y", d3.forceY(H / 2).strength(narrow ? 0.05 : 0.07))
+    .force("collide", d3.forceCollide(d => d.cr).iterations(4)).stop();
+  for (let i = 0; i < 500; i++) sim.tick();
+  const x0 = Math.min(...nodes.map(d => d.x - d.cr)), x1 = Math.max(...nodes.map(d => d.x + d.cr));
+  const y0 = Math.min(...nodes.map(d => d.y - d.r - 6)), y1 = Math.max(...nodes.map(d => d.y + (d.inside ? d.r : d.r + d.th + 18)));
+  const svg = el("svg", {viewBox: `${(x0 - 6).toFixed(0)} ${(y0 - 6).toFixed(0)} ${(x1 - x0 + 12).toFixed(0)} ${(y1 - y0 + 12).toFixed(0)}`, role: "group", "aria-label": "Konular haritası"});
+  const gl = el("g", {}, svg), gn = el("g", {}, svg);
+  for (const l of L) l.el = el("line", {class: "tl", x1: l.source.x, y1: l.source.y, x2: l.target.x, y2: l.target.y, "stroke-width": (1 + 6 * Math.sqrt(l.w / maxW)).toFixed(1)}, gl);
+  for (const d of nodes) {
+    const x = T[d.k];
+    const g = el("a", {class: "tb", href: `#kesfet/${tslug(d.k)}`, "aria-label": `${x.name}: ${fmt(x.size)} mevzuat, ${fmt(broken[d.k])} bozuk atıf`}, gn);
+    el("circle", {cx: d.x, cy: d.y, r: d.r.toFixed(1)}, g);
+    const top = d.inside ? d.y - d.th / 2 + 11 : d.y + d.r + 15;
+    d.lines.forEach((line, j) => { const tx = el("text", {x: d.x, y: top + j * 15, "text-anchor": "middle"}, g); tx.textContent = line; });
+    if (d.lines.length && broken[d.k]) { const n2 = el("text", {class: "b", x: d.x, y: top + d.lines.length * 15, "text-anchor": "middle"}, g); n2.textContent = fmtN(broken[d.k], "bozuk atıf"); }
+    const tip = el("title", {}, g); tip.textContent = `${x.name}: ${fmt(x.size)} mevzuat, ${fmt(broken[d.k])} bozuk atıf`;
+    const on = () => { svg.classList.add("hl"); g.classList.add("on"); for (const l of L) if (l.source.k === d.k || l.target.k === d.k) { l.el.classList.add("on"); gn.children[(l.source.k === d.k ? l.target : l.source).k].classList.add("on"); } };
+    const off = () => { svg.classList.remove("hl"); svg.querySelectorAll(".on").forEach(e => e.classList.remove("on")); };
+    g.addEventListener("pointerenter", on); g.addEventListener("pointerleave", off); g.addEventListener("focus", on); g.addEventListener("blur", off);
+  }
+  box.append(svg);
+}
+
+function topicView(d3, k, actId){
+  const {T, broken, members, partners} = topicData(), x = T[k];
+  const inTopic = new Set(members[k]);
+  const deg = new Map(members[k].map(i => [i, 0])), E = [];
+  for (const [s, t, c, b] of D.edges) if (s !== t && inTopic.has(s) && inTopic.has(t)) { deg.set(s, deg.get(s) + c); deg.set(t, deg.get(t) + c); E.push([s, t, c, b]); }
+  const pick = [...members[k]].sort((p, q) => deg.get(q) - deg.get(p) || N[q][8] - N[p][8]).slice(0, 50);
+  const sel = actId ? N.findIndex(n => n[0] === actId) : -1;
+  if (sel >= 0 && inTopic.has(sel) && !pick.includes(sel)) pick[pick.length - 1] = sel;
+  const P = new Set(pick);
+  const worst = members[k].filter(i => N[i][10]).sort((p, q) => N[q][10] - N[p][10]).slice(0, 8);
+  const lead = x.top.slice(0, 3).map(i => esc(name(i))).join(", ");
+  const body = $("#kx-body");
+  body.innerHTML = `<p class="kx-crumb"><a class="lnk" href="#kesfet">Bütün konular</a></p>
+    <h1>${esc(x.name)}</h1>
+    <p class="lede">${fmtN(x.size, "mevzuat")}. En çok atıf alanlar: ${lead}.${broken[k] ? ` Bu konuda <b>${fmt(broken[k])} bozuk atıf</b> var.` : ""}</p>
+    <div class="kx-topic">
+      <div><div class="kx-map" id="kx-map"></div>
+        <p class="kx-key"><span><i class="dot" style="background:var(--paper-ink)"></i>Kanun, KHK, CBK</span><span><i class="dot" style="background:var(--soft);border-color:var(--soft)"></i>Yönetmelik, tüzük</span><span><i class="ring"></i>Bozuk atıfı var</span><span><i class="ln r"></i>Bozuk atıf içeren bağlantı</span></p>
+        ${members[k].length > pick.length ? `<p class="kx-key">Haritada bu konunun en çok bağlantılı ${fmt(pick.length)} mevzuatı gösteriliyor.</p>` : ""}</div>
+      <div class="kx-side" id="kx-side" aria-live="polite"></div>
+    </div>
+    <div class="kx-below">
+      ${worst.length ? `<section class="kx-sec"><h2>Bozuk atıfı en çok olanlar</h2><p>Bir mevzuata tıklayın, bozuk atıflarını tek tek görün.</p><ul class="kx-list">${worst.map(i =>
+        `<li><a href="#kanun/${encodeURIComponent(N[i][0])}"><b>${esc(name(i))}</b><span><em>${fmt(N[i][10])} bozuk</em></span></a></li>`).join("")}</ul></section>` : ""}
+      <section class="kx-sec"><h2>En çok bağlantılı konular</h2><p>Bu konudaki mevzuatın en sık atıf yaptığı ya da atıf aldığı öteki konular.</p>
+        <div class="kx-chips">${partners[k].slice(0, 8).map(([z, w]) => `<a href="#kesfet/${tslug(z)}">${esc(T[z].name)} <span>${fmt(w)} atıf</span></a>`).join("")}</div></section>
+    </div>`;
+  const box = $("#kx-map"), W = box.clientWidth, narrow = W < 640, H = narrow ? Math.round(W * 1.25) : Math.round(W * 0.8);
+  kxW = W;
+  const maxD = Math.max(1, ...pick.map(i => deg.get(i)));
+  const nodes = pick.map(i => ({i, r: 4 + Math.sqrt(deg.get(i) / maxD) * (narrow ? 14 : 20)}));
+  const labelled = new Set([...nodes].sort((p, q) => q.r - p.r).slice(0, narrow ? 6 : 10).map(d => d.i));
+  nodes.forEach(d => { d.lw = actShort(d.i).length * 7.6; d.cr = labelled.has(d.i) ? Math.max(d.r + 10, d.lw / 2 + 6) : d.r + 6; });
+  const byI = new Map(nodes.map(d => [d.i, d]));
+  const L = E.filter(([s, t]) => P.has(s) && P.has(t)).map(([s, t, c, b]) => ({source: byI.get(s), target: byI.get(t), c, b}));
+  const maxC = Math.max(1, ...L.map(l => l.c));
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(L).distance(l => l.source.cr + l.target.cr + (narrow ? 20 : 40)).strength(0.12))
+    .force("charge", d3.forceManyBody().strength(narrow ? -150 : -340))
+    .force("x", d3.forceX(W / 2).strength(0.05)).force("y", d3.forceY(H / 2).strength(0.07))
+    .force("collide", d3.forceCollide(d => d.cr).iterations(4)).stop();
+  for (let n = 0; n < 500; n++) sim.tick();
+  const x0 = Math.min(...nodes.map(d => d.x - d.cr)), x1 = Math.max(...nodes.map(d => d.x + d.cr));
+  const y0 = Math.min(...nodes.map(d => d.y - d.r)), y1 = Math.max(...nodes.map(d => d.y + d.r + 20));
+  const svg = el("svg", {viewBox: `${(x0 - 8).toFixed(0)} ${(y0 - 8).toFixed(0)} ${(x1 - x0 + 16).toFixed(0)} ${(y1 - y0 + 16).toFixed(0)}`, role: "group", "aria-label": `${x.name} konusundaki mevzuat`});
+  const gl = el("g", {}, svg), gn = el("g", {}, svg);
+  for (const l of [...L].sort((p, q) => p.b - q.b)) l.el = el("line", {class: "al" + (l.b ? " r" : ""), x1: l.source.x, y1: l.source.y, x2: l.target.x, y2: l.target.y, "stroke-width": (0.8 + 3.5 * Math.sqrt(l.c / maxC)).toFixed(1)}, gl);
+  const nb = new Map(nodes.map(d => [d.i, new Set()]));
+  for (const l of L) { nb.get(l.source.i).add(l.target.i); nb.get(l.target.i).add(l.source.i); }
+  for (const d of nodes) {
+    const n = N[d.i];
+    const g = el("g", {class: "an" + ([0, 1, 2, 6].includes(n[1]) ? " k" : "") + (n[10] ? " f" : "") + (labelled.has(d.i) ? " lb" : ""), tabindex: 0, role: "button", "aria-label": `${name(d.i)}${n[10] ? `, ${fmt(n[10])} bozuk atıf` : ""}`}, gn);
+    el("circle", {cx: d.x, cy: d.y, r: d.r.toFixed(1)}, g);
+    const tx = el("text", {x: d.x, y: d.y + d.r + 14, "text-anchor": "middle"}, g); tx.textContent = actShort(d.i);
+    d.g = g;
+    g.addEventListener("click", () => pickAct(d.i));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickAct(d.i); } });
+  }
+  box.append(svg);
+  function mark(i){
+    svg.classList.toggle("hl", i != null);
+    svg.querySelectorAll(".on,.sel,.nb").forEach(e => e.classList.remove("on", "sel", "nb"));
+    if (i == null) return;
+    const near = nb.get(i) || new Set();
+    for (const d of nodes) if (d.i === i || near.has(d.i)) d.g.classList.add("on", d.i === i ? "sel" : "nb");
+    for (const l of L) if (l.source.i === i || l.target.i === i) l.el.classList.add("on");
+  }
+  function side(i){
+    const s = $("#kx-side");
+    if (i == null) {
+      s.innerHTML = `<h2>Bir mevzuata tıklayın</h2><p class="soft">Daire büyüdükçe mevzuat bu konuda daha çok atıf alıyor ya da yapıyor. Kırmızı halkalı mevzuatta bozuk atıf var.</p>
+        <p>En çok bağlantılı olanlar:</p><ul class="kx-list">${pick.slice(0, 6).map(j => `<li><button type="button" data-kx="${j}"><b>${esc(actShort(j))}</b></button></li>`).join("")}</ul>`;
+      return;
+    }
+    const n = N[i], near = nb.get(i)?.size || 0, other = n[15] >= 0 && n[15] !== k ? T[n[15]].name : "";
+    s.innerHTML = `<h2>${esc(name(i))}</h2><p class="soft">${esc(TYPE[n[1]][1])}</p>
+      <p>${n[10] ? `Metninde <strong>${fmt(n[10])} bozuk atıf</strong> var.` : "Metninde bozuk atıf bulunmadı."}${n[12] ? ` Başka mevzuattaki ${fmt(n[12])} atıf da bu metnin artık var olmayan bir hükmünü gösteriyor.` : ""}</p>
+      <p class="soft">Bu konuda haritadaki ${fmt(near)} mevzuatla doğrudan atıf bağı var. Toplamda ${fmt(n[8])} mevzuat ona atıf yapıyor.</p>
+      <div class="kx-acts">${n[10] || n[12] ? `<a class="kx-btn p" href="#kanun/${encodeURIComponent(n[0])}">Bozuk atıfları incele</a>` : ""}<a class="kx-btn" href="#ag/${encodeURIComponent(n[0])}">Bütün bağlantılarını gör</a></div>`;
+  }
+  function pickAct(i){
+    kxSel = i; mark(i); side(i);
+    history.replaceState(null, "", `#kesfet/${tslug(k)}/${encodeURIComponent(N[i][0])}`);
+    if (narrow) $("#kx-side").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest"});
+  }
+  $("#kx-side").addEventListener("click", e => { const b = e.target.closest("[data-kx]"); if (b) pickAct(+b.dataset.kx); });
+  if (sel >= 0 && P.has(sel)) { kxSel = sel; mark(sel); side(sel); } else { kxSel = null; side(null); }
+}
+// "Konulara göre gezinin" scrolls within the page; a #kx-start hash would go through the router.
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href="#kx-start"]');
+  if (!a) return;
+  e.preventDefault();
+  const h = $("#kx-start");
+  h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  h.focus({preventScroll: true});
+});
+let kxTimer;
+addEventListener("resize", () => { clearTimeout(kxTimer); kxTimer = setTimeout(() => { if (D && !$("#kesfet-mode").hidden && Math.abs($("#kx-map")?.clientWidth - kxW) > 40) showKesfet(location.hash.slice(1)); }, 200); });
+
+// ---- Veriyi indir ---------------------------------------------------------------
+// The published page serves the Excel and zip files as artifact assets (/_blob/<id>);
+// a local build serves them from out/graph/indir/. Re-uploading assets changes these ids.
+const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/a971c7f43c8cac377359c80744596a81",
+  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/39f08544c71686bad76da041258fd6e8"};
+const dlUrl = f => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !DL_ASSET[f] ? "indir/" + f : DL_ASSET[f];
+// Inside Claude the viewer grants no plain downloads: the file is fetched and handed to the
+// platform's save dialog. A local build keeps the ordinary link.
+const isLocal = () => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let dlNs;
+const downloadsNs = () => dlNs ||= (typeof window.claude?.use === "function" ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null));
+document.addEventListener("click", async e => {
+  const a = e.target.closest("[data-save]");
+  if (!a || isLocal()) return;
+  e.preventDefault();
+  const note = a.nextElementSibling, was = note.textContent, say = t => { note.textContent = t; };
+  const ns = await downloadsNs();
+  if (!ns) { say("Bu görünümde indirme yapılamıyor. Sayfayı claude.ai'de açın."); return; }
+  say("Dosya hazırlanıyor…");
+  try {
+    const r = await fetch(a.getAttribute("href"));
+    if (!r.ok) throw {code: "fetch"};
+    await ns.save({filename: a.dataset.save, data: await r.blob()});
+    say(`İndirildi. ${was}`);
+  } catch (err) {
+    const code = err?.code;
+    say(code === "declined" ? was : code === "rate_limited" ? "Açık bir indirme penceresi var; onu kapatıp yeniden deneyin."
+      : code === "host_unavailable" ? "Bu uygulama dosya kaydedemiyor. Sayfayı bir tarayıcıda açın."
+      : code === "fetch" ? "Dosya alınamadı. Sayfayı yenileyip yeniden deneyin." : "İndirme şu an yapılamıyor.");
+  }
+});
+function showIndir(){
+  const m = D.meta, dl = m.downloads || {sizes: {}, rows: {}}, mb = b => b ? `${(b / 1048576).toLocaleString("tr-TR", {maximumFractionDigits: 1})} MB` : "";
+  const day = new Date(m.as_of + "T12:00:00").toLocaleDateString("tr-TR", {day: "numeric", month: "long", year: "numeric"});
+  const r = dl.rows || {};
+  const file = (title, text, fname, label, size, extra = "") => `<li class="kd-file"><div><h2>${title}</h2><p>${text}</p>${extra}</div>
+    <div class="kd-get"><a class="kx-btn p" href="${fname === "graph.json" ? fname : dlUrl(fname)}" download="${fname}" data-save="${fname}">${label}</a><span aria-live="polite">${mb(size)}</span></div></li>`;
+  $("#kd-body").innerHTML = `<h1>Veriyi indirin</h1>
+    <p class="lede">Haritadaki ve listelerdeki verinin tamamı indirilebilir. Kaynak, mevzuat.gov.tr'deki güncel metinler (${esc(day)} itibarıyla). Bu veri hukuki görüş değildir; bir bulguyu kullanmadan önce mevzuat.gov.tr'deki metinle doğrulayın.</p>
+    <ul class="kd-list">
+      ${file("Excel dosyası", "Hukukçular için. Her sayfa ayrı bir tablo: bozuk atıflar, mevzuat listesi, konular, mevzuat çiftleri arasındaki atıflar ve bütün tek tek atıflar. Excel, Numbers ya da Google E-Tablolar ile açılır; her sütun filtrelenebilir.",
+        "trlaw-mevzuat-atiflari.xlsx", "Excel dosyasını indir", dl.sizes["trlaw-mevzuat-atiflari.xlsx"],
+        `<p class="soft">${fmt(r.bozuk_atiflar || m.broken)} bozuk atıf, ${fmt(r.mevzuat || m.acts)} mevzuat, ${fmt(r.atiflar || m.cross_refs)} atıf, ${fmt(r.konular || m.topics.length)} konu.</p>`)}
+      ${file("SQLite veritabanı", "Sorgu yazmak isteyenler için aynı tablolar tek bir veritabanında: <code>bozuk_atiflar</code>, <code>mevzuat</code>, <code>konular</code>, <code>atif_baglari</code>, <code>atiflar</code>. Zip içinde gelir; DB Browser for SQLite gibi bir programla açılır.",
+        "trlaw-mevzuat-atiflari.sqlite.zip", "Veritabanını indir", dl.sizes["trlaw-mevzuat-atiflari.sqlite.zip"])}
+      ${file("Ham veri (JSON)", "Geliştiriciler için. Bu sayfanın kullandığı dosyanın kendisi: mevzuat, atıf bağları, bulgular ve konular.",
+        "graph.json", "JSON dosyasını indir", dl.sizes["graph.json"])}
+    </ul>
+    <section class="kd-sec"><h2>Excel'deki sayfalar</h2><ul class="kx-list kd-cols">
+      <li><b>Bozuk atıflar</b><span>Sorun, atfın geçtiği mevzuat ve yeri, atıf ifadesi, atıf yapılan hüküm, hükmü kaldıran ve tarihi, atfı metne getiren ve tarihi, metinden alıntı, mevzuat.gov.tr bağlantısı.</span></li>
+      <li><b>Mevzuat</b><span>Her kanun, KHK, CBK, tüzük ve yönetmelik: türü, numarası, adı, konusu, atıf sayıları ve bozuk atıf sayıları.</span></li>
+      <li><b>Konular</b><span>Konu adı, içindeki mevzuat sayısı, bozuk atıf sayısı ve öne çıkan mevzuat.</span></li>
+      <li><b>Atıf bağları</b><span>İki mevzuat arasındaki atıfların toplamı ve bunların kaçının bozuk olduğu.</span></li>
+      <li><b>Tüm atıflar</b><span>Mevzuat arasındaki her tek atıf, atfın yeri ve atıf yapılan hükümle birlikte.</span></li>
+    </ul></section>`;
+}
+
+function route(){
+  const hash = location.hash.slice(1);
+  const isEgo = hash === "ag" || hash.startsWith("ag/");
+  const isMap = hash === "tum" || hash.startsWith("tum/");
+  const isK = hash === "kanun" || hash.startsWith("kanun/");
+  const isX = hash === "" || hash === "kesfet" || hash.startsWith("kesfet/");
+  const isD = hash === "indir";
+  $("#kanun-mode").hidden = !isK;
+  $("#kesfet-mode").hidden = !isX;
+  $("#indir-mode").hidden = !isD;
+  $("#ego-mode").hidden = !isEgo;
+  $("#map-mode").hidden = !isMap;
+  for (const [sel, on] of [["#kanun-nav", isK], ["#kesfet-nav", isX], ["#indir-nav", isD]])
+    on ? $(sel).setAttribute("aria-current", "page") : $(sel).removeAttribute("aria-current");
+  if (isK) { showKanun(hash); return; }
+  if (isX) { showKesfet(hash); return; }
+  if (isD) { showIndir(); return; }
+  if (isEgo) { showEgo(hash); return; }
+  if (isMap) {
+    showMap(hash);
+    return;
+  }
+  // Old links: #bulgu/<act>/<row> and #<act> open the act's check page; anything else goes home.
+  const act = hash.startsWith("bulgu/") ? hash.slice(6) : N.some(n => encodeURIComponent(n[0]) === hash) ? hash : "";
+  location.replace(act ? "#kanun/" + act : "#");
+}
+
+load().then(d => {
+  D = d;
+  N = d.nodes;
+  fill();
+  indexFindings();
+  $("#kpicks").insertAdjacentHTML("beforeend", PICKS.map(id => N.findIndex(n => n[0] === id)).filter(i => i >= 0)
+    .map(i => `<button type="button" data-kanun="${i}">${esc(PICK_LABEL[N[i][0]] || short(i))}</button>`).join(""));
+  route();
+  addEventListener("hashchange", route);
+}).catch(() => { $("#kx-body").textContent = $("#kbody").textContent = "Veri yüklenemedi. Sayfayı yenileyin."; });
+
+document.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b && D) { select(+b.dataset.i); if (b.closest("#res")) { $("#res").innerHTML = ""; $("#q").value = ""; } } });
+$("#q").addEventListener("input", e => D && search(e.target.value));
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter") { const b = $("#res button"); if (b) b.click(); } });
+document.addEventListener("change", e => {
+  if (e.target.matches("[data-t]")) show[+e.target.dataset.t] = e.target.checked;
+  else if (e.target.id === "only") only = e.target.checked;
+  else return;
+  if (activeEdge !== null && (G.extremities(activeEdge).some(n => !show[N[n][1]]) || (only && !G.getEdgeAttribute(activeEdge,"b")))) clear();
+  else if (R) R.refresh();
+});
+const retheme = () => { P = PAL[theme()]; paintSw(); if (R) { R.setSetting("labelColor", {color: P.label}); R.refresh(); } };
+new MutationObserver(retheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
+}
+</script>
+</body>
+</html>

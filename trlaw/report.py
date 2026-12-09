@@ -134,7 +134,7 @@ def main():
     w(f"| Article references extracted | {st['refs_total']:,} |")
     w(f"| …resolved to a specific act and checked | {st['refs_resolved_act']:,} |")
     if lean:
-        w(f"| …proved in Lean (kernel-checked verdicts) | {lean['claims_total']:,} claims over {lean['acts']:,} cited acts |")
+        w(f"| …article-level verdicts re-checked in Lean against the article tables | {lean['claims_total']:,} claims over {lean['acts']:,} cited acts |")
     w("")
     w("Findings, core legislation (laws, decree-laws, presidential decrees, bylaws, presidential and Council of Ministers regulations) "
       "and agency regulations shown separately because their texts are less carefully consolidated:")
@@ -379,13 +379,13 @@ def main():
     w("")
 
     # ---------------------------------------------------------------- 7
-    w("## 7. What the Lean layer proves")
+    w("## 7. What the Lean layer checks, and what it does not")
     w("")
     if lean:
         w(f"For each of the {lean['acts']:,} acts that is cited, `lean/TRLaw/Gen/` holds the act's table of articles (in force, repealed, annulled) "
           f"and the list of every resolved reference into it with its verdict ({', '.join(f'{v:,} {k}' for k, v in lean['claims'].items())}). "
           "A theorem per act, `a_<id>_refs_checked : a_<id>.check a_<id>_claims = true`, is closed by `decide +kernel`. "
-          "The kernel itself re-checks every verdict against the table, so a wrong verdict in the Python output fails the build. "
+          "The kernel itself re-checks every verdict against the table, so a verdict that disagrees with the table fails the build. "
           "`Act.check_sound` (TRLaw/Kernel.lean) proves that a passing check means each claim's verdict is the one the table gives. "
           "`#print axioms` on these theorems lists only `propext`: no `sorry`, and no `Lean.ofReduceBool`, so the compiled evaluator is not trusted.")
     w("")
@@ -394,8 +394,19 @@ def main():
       "had resolved references against the first copy of each article number, while the table marked a number in force "
       "if any copy was. The parser now treats a restart of the numbering as an embedded document, and both sides read the same table.")
     w("")
-    w("What this does *not* prove: that the Python parser read the article tables and references correctly from the HTML. "
-      "That part is tested by hand (Section 1) and by the counters below.")
+    w("What this does *not* prove. The tables and the claims both come from the same Python parse of the same texts, so the "
+      "check is a consistency check between two parts of the pipeline, not a proof that a finding is right. In particular:")
+    w("")
+    w("- that the parser read the article tables correctly from the HTML (a misread table is accepted as it is);")
+    w("- that a reference was read correctly and tied to the right act and article;")
+    shown = Counter(f["kind"] for f in F)
+    outside = [(k, shown[k]) for k in ("ref_to_repealed_act", "ref_to_repealed_fikra", "missing_fikra", "missing_bent",
+                                       "old_act_name", "ambiguous_same", "name_number_conflict", "outdated_term") if shown[k]]
+    w("- the findings that are not article-level verdicts, which have no Lean counterpart: "
+      + ", ".join(f"`{k}` ({n:,})" for k, n in outside) + ".")
+    w("")
+    w("How many findings are right is a separate question, answered by reading a random sample against the source: "
+      "`python -m trlaw.precision sample` draws it, `python -m trlaw.precision score` scores it (see the README, Measured precision).")
     w("")
 
     # ---------------------------------------------------------------- 8
