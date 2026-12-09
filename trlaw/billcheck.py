@@ -879,7 +879,7 @@ def lint(no: str, R: Resolver | None = None, write: bool = True) -> dict:
                               f"added after {code_label(an)} but headed {code_label(c)}", new=code_label(c))
                 elif c % 100 == 0 and nums and (c % 1_000_000) // 100 > nums[-1] + 1:
                     F("added_number_gap", "warning", o,
-                      f"{code_label(c)} leaves a gap: the last {code_label(k * 1_000_000)[:-2]}is {nums[-1]}",
+                      f"{code_label(c)} leaves a gap: the last {code_label(k * 1_000_000)[:-2]} is {nums[-1]}",
                       new=code_label(c), last=nums[-1])
                 have[c] = None
         # -- letters of added bents
