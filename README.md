@@ -7,6 +7,10 @@ text and to the act that removed its target. The Lean 4 kernel re-checks that ea
 article table it was read from. That is a consistency check, not a proof that a finding is right: how many findings are right
 is measured by reading a random sample against the source (see [Measured precision](#measured-precision)).
 
+**Browse the findings:** [Mevzuat atıf ağı](https://claude.ai/artifact/Qe6jtPZNaDfkU13EAhkkq3), a page in Turkish for lawyers.
+Check one law's broken citations, explore the legislation by topic, or download the data as Excel or SQLite. It is built from
+this repository with `python -m trlaw.graph`.
+
 The findings are in [`out/REPORT.md`](out/REPORT.md). The machine-readable list is in `out/findings.jsonl`.
 
 The plan has three steps:
