@@ -1325,8 +1325,8 @@ addEventListener("resize", () => { clearTimeout(kxTimer); kxTimer = setTimeout((
 // ---- Veriyi indir ---------------------------------------------------------------
 // The published page serves the Excel and zip files as artifact assets (/_blob/<id>);
 // a local build serves them from out/graph/indir/. Re-uploading assets changes these ids.
-const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/77cb15a10e9f51c108ca739556d703f6",
-  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/5cf9241d1c000d395b9ab8380af63918"};
+const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/b8ac579b41f59b0b8eee6544255e0b19",
+  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/a0f405d26060f5c257d41ac333776498"};
 const dlUrl = f => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !DL_ASSET[f] ? "indir/" + f : DL_ASSET[f];
 // Inside Claude the viewer grants no plain downloads: the file is fetched and handed to the
 // platform's save dialog. A local build keeps the ordinary link.
