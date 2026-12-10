@@ -272,6 +272,8 @@ def build() -> dict:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     data = build()
+    from . import export
+    data["meta"]["ai"] = export.mark_ai(data)
     (OUT / "graph.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     from . import export
     data["meta"]["downloads"] = export.main(data)

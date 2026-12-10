@@ -28,6 +28,44 @@ PROBLEM = {
 }
 SMALL = {"ve", "ile", "veya", "için"}
 
+# The second reading of each broken-citation finding by language models
+# (`python -m trlaw.llmcheck`): a model's judgment, not a lawyer's.
+AI_FILE = Path(__file__).resolve().parent.parent / "out" / "llm" / "combined.jsonl"
+AI_LABEL = {"dogru": "Doğru", "tarihsel": "Doğru ama tarihsel ya da kasıtlı", "yanlis": "Yanlış",
+            "emin_degil": "Emin değilim"}
+
+
+def finding_key(kind_label: str, act_id: str, place: str, cited: str) -> str:
+    """Same key as trlaw.precision.key: kind, act id, place, citation text."""
+    import hashlib
+    return hashlib.sha1("\x1f".join(map(str, (kind_label, act_id, place, cited))).encode()).hexdigest()[:12]
+
+
+def ai_verdicts() -> dict[str, dict]:
+    if not AI_FILE.exists():
+        return {}
+    return {r["key"]: r for r in map(json.loads, AI_FILE.open(encoding="utf-8")) if r.get("verdict")}
+
+
+def mark_ai(d: dict) -> dict:
+    """Put the model reading on each finding of the page data, as ev["ai"]
+    (t: deliberate reference, y: finding wrong, e: unsure); right ones are left
+    plain. Returns the counts, for the page's caveat."""
+    ai, N = ai_verdicts(), d["nodes"]
+    code = {"tarihsel": "t", "yanlis": "y", "emin_degil": "e"}
+    n = {"read": 0, "dogru": 0, "tarihsel": 0, "yanlis": 0, "emin_degil": 0, "total": 0}
+    for i, rows in d["findings"].items():
+        for f in rows:
+            n["total"] += 1
+            v = ai.get(finding_key(PROBLEM[d["kinds"][f[0]]], N[int(i)][0], place_long(f[1]), f[2]))
+            if not v:
+                continue
+            n["read"] += 1
+            n[v["verdict"]] += 1
+            if v["verdict"] in code:
+                f[11] = {**(f[11] or {}), "ai": code[v["verdict"]]}
+    return n
+
 
 def tr_lower(s: str) -> str:
     return s.replace("I", "ı").replace("İ", "i").lower()
@@ -113,6 +151,7 @@ def tables(d: dict) -> dict[str, tuple[list[str], list[list]]]:
     cites = [[N[s][0], act_name(N[s]), place_long(a), N[t][0], act_name(N[t]), place_long(b)]
              for s, t, c, br, cl in d["edges"] if s != t for a, b in cl]
     found = []
+    ai = ai_verdicts()
     for i, rows in d["findings"].items():
         n = N[int(i)]
         for f in rows:
@@ -123,6 +162,8 @@ def tables(d: dict) -> dict[str, tuple[list[str], list[list]]]:
                           act_label(author), tr_date(authored),
                           "Yazıldığında da geçersizdi" if timeline == "born_broken" else "",
                           context, topic(n), act_link(n)])
+            v = ai.get(finding_key(*found[-1][0:1], found[-1][2], found[-1][3], found[-1][4])) or {}
+            found[-1] += [AI_LABEL.get(v.get("verdict"), ""), v.get("reason", "")]
     found.sort(key=lambda r: (r[1], r[3]))
     tops = [[t["name"], t["size"], sum(N[j][10] for j in range(len(N)) if N[j][15] == k),
              "; ".join(act_name(N[j]) for j in t["top"][:5])] for k, t in enumerate(topics)]
@@ -130,7 +171,8 @@ def tables(d: dict) -> dict[str, tuple[list[str], list[list]]]:
         "bozuk_atiflar": (["Sorun", "Atfın geçtiği mevzuat", "Mevzuat kimliği", "Atfın yeri", "Atıf ifadesi",
                            "Atıf yapılan mevzuat", "Atıf yapılan mevzuat kimliği", "Atıf yapılan hüküm",
                            "Hükmü kaldıran", "Kaldırılma tarihi", "Atfı metne getiren", "Getirilme tarihi",
-                           "Not", "Metinden alıntı", "Konu", "mevzuat.gov.tr bağlantısı"], found),
+                           "Not", "Metinden alıntı", "Konu", "mevzuat.gov.tr bağlantısı",
+                           "Yapay zekâ okuması", "Yapay zekâ gerekçesi (İngilizce)"], found),
         "mevzuat": (["Kimlik", "Tür", "Numara", "Kısa ad", "Tam ad", "Konu", "Atıf yaptığı mevzuat sayısı",
                      "Ona atıf yapan mevzuat sayısı", "Metnindeki bozuk atıf", "Ona yapılan bozuk atıf",
                      "mevzuat.gov.tr bağlantısı"], acts),
@@ -146,6 +188,18 @@ SHEETS = [("bozuk_atiflar", "Bozuk atıflar"), ("mevzuat", "Mevzuat"), ("konular
           ("atif_baglari", "Atıf bağları"), ("atiflar", "Tüm atıflar")]
 
 
+def ai_lines(ai: dict) -> list[tuple[str, bool]]:
+    if not ai.get("read"):
+        return []
+    n = lambda x: f"{x:,}".replace(",", ".")
+    return [
+        (f"Her bulgu ayrıca yapay zekâ modellerince (Claude) kaynak metinle karşılaştırıldı. {n(ai['read'])} bulgudan "
+         f"{n(ai['yanlis'])} tanesi hatalı bulundu; yüzde {round(100 * ai['tarihsel'] / ai['read'])} kadarı da bilerek "
+         "yapılmış atıf sayıldı (ör. geçiş hükmünün eski kanuna atfı), bunlar düzeltme gerektirmeyebilir.", False),
+        ("Modelin her bulgu için kararı ve gerekçesi Bozuk atıflar sayfasının son iki sütunundadır. Bu, bir hukukçu kontrolü değildir.", False),
+    ]
+
+
 def write_xlsx(t: dict, meta: dict, path: Path) -> None:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
@@ -159,10 +213,10 @@ def write_xlsx(t: dict, meta: dict, path: Path) -> None:
         (f"Kaynak: mevzuat.gov.tr'deki güncel metinler, {tr_date('.'.join(reversed(meta['as_of'].split('-'))))} itibarıyla. Kaynak kodu ve yöntem: https://github.com/eonurk/TR-law", False),
         ("", False),
         ("Önemli: bu sonuçlar tamamen doğru olmayabilir", True),
-        ("Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; çoğu bir hukukçu tarafından tek tek kontrol edilmedi.", False),
+        ("Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; bir hukukçu tarafından tek tek kontrol edilmedi.", False),
         ("Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir.", False),
-        ("Rastgele seçilen 150 bulgu kaynak metinle karşılaştırıldı: karar verilebilen 149 bulgunun 145'i doğru çıktı; doğruların beşte biri kadarı bilerek yapılmış atıflardı.", False),
-        ("Bu karşılaştırmayı bir hukukçu değil, bir yapay zekâ modeli (Claude) yaptı.", False),
+        *ai_lines(meta.get("ai") or {}),
+        ("Tarama kanunları, KHK'leri, Cumhurbaşkanlığı kararnamelerini, tüzükleri ve yönetmelikleri kapsar; tebliğler, genelgeler, Cumhurbaşkanı kararları ve milletlerarası andlaşmalar kapsam dışındadır.", False),
         ("mevzuat.gov.tr'deki metinler derlenmiş metinlerdir; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir.", False),
         ("Bu dosya hukuki görüş ya da tavsiye değildir. Bir bulguya dayanmadan önce ilgili hükmü resmî metinden doğrulayın.", False),
         ("Mevzuat Atıf Kontrolü bağımsız bir projedir; mevzuat.gov.tr, Cumhurbaşkanlığı ya da herhangi bir kamu kurumuyla bağlantısı yoktur.", False),
@@ -203,7 +257,7 @@ def write_sqlite(t: dict, path: Path) -> None:
     path.unlink(missing_ok=True)
     db = sqlite3.connect(path)
     cols = {
-        "bozuk_atiflar": "sorun, kaynak_mevzuat, kaynak_id, kaynak_yer, atif_ifadesi, hedef_mevzuat, hedef_id, hedef_hukum, kaldiran, kaldirilma_tarihi, getiren, getirilme_tarihi, notu, alinti, konu, baglanti",
+        "bozuk_atiflar": "sorun, kaynak_mevzuat, kaynak_id, kaynak_yer, atif_ifadesi, hedef_mevzuat, hedef_id, hedef_hukum, kaldiran, kaldirilma_tarihi, getiren, getirilme_tarihi, notu, alinti, konu, baglanti, yz_okumasi, yz_gerekce",
         "mevzuat": "id PRIMARY KEY, tur, numara, kisa_ad, tam_ad, konu, atif_yaptigi_mevzuat, atif_alan_mevzuat, bozuk_atif, ona_bozuk_atif, baglanti",
         "atif_baglari": "kaynak_id, kaynak, hedef_id, hedef, atif_sayisi INTEGER, bozuk_atif INTEGER",
         "atiflar": "kaynak_id, kaynak, kaynak_yer, hedef_id, hedef, hedef_hukum",

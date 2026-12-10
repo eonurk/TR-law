@@ -190,15 +190,21 @@ def removed_label(ann: dict) -> str:
 
 
 def removal_provenance(act: dict, art: dict) -> dict | None:
+    """The act that removed the text last. "(Mülga: 9/8/1991-KHK-443/43 md.;
+    Yeniden düzenleme: 26/4/2006-5491/4 md.; Mülga: 2/7/2018-KHK-703/187 md.)"
+    was removed by KHK 703, not KHK 443: it was in force from 2006 to 2018."""
+    def last(anns: list) -> dict | None:
+        hit = [a for a in anns or [] if a["kind"] in ("mulga", "iptal")]
+        return hit[-1] if hit else None
     for u in art.get("units") or []:
-        for ann in u.get("annotations") or []:
-            if ann["kind"] in ("mulga", "iptal"):
-                return {"removed_by": removed_label(ann),
-                        "date": ann.get("date"), "how": ann["label"]}
-    for ann in art.get("annotations") or []:
-        if ann["kind"] in ("mulga", "iptal"):
+        ann = last(u.get("annotations"))
+        if ann:
             return {"removed_by": removed_label(ann),
                     "date": ann.get("date"), "how": ann["label"]}
+    ann = last(art.get("annotations"))
+    if ann:
+        return {"removed_by": removed_label(ann),
+                "date": ann.get("date"), "how": ann["label"]}
     return None
 
 
@@ -350,6 +356,9 @@ def run(verbose: bool = False):
                         key = "kanun" if r.act_type in ("K",) else "kararname"
                         if key in aliases:
                             t, no, nm = aliases[key]
+                            # keep the defined act's number on the reference,
+                            # so a repealed one is reported by number
+                            r.act_no = r.act_no or no
                             tgt_id, st = C.resolve_act(t, no, nm, None)
                         else:
                             st = "bare_unresolved"

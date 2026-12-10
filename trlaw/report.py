@@ -390,10 +390,23 @@ def main():
           f"{pct(r['weighted_live'])} are live problems worth fixing. Wrong: "
           + "; ".join(f"#{n} {k} ({why}: {note})" for n, k, why, note in r["wrong_rows"]) + ".")
         w("")
-    w("A known class of false positives: mevzuat.gov.tr appends a table of amending acts to the end of a consolidated text "
-      "(“… EK VE DEĞİŞİKLİK GETİREN MEVZUATIN … LİSTE”). The parser reads that table as part of the last article, so its "
-      "entries (“8 inci maddenin ikinci fıkrası”) are taken for citations. About 20 of the published findings come from it.")
-    w("")
+    comb = OUT / "llm" / "combined.jsonl"
+    if comb.exists():
+        from collections import Counter as _C
+        from . import llmcheck
+        rows = llmcheck.load_packets()
+        got = llmcheck.answers("combined")
+        c = _C(got[p["key"]]["verdict"] for p in rows if p["key"] in got)
+        by = _C(got[p["key"]]["by"] for p in rows if p["key"] in got)
+        w(f"**Second reading of every finding** (`python -m trlaw.llmcheck`, `out/llm/combined.md`): each published broken "
+          f"citation, with its citing passage and the whole target article from the raw text, was read by a language model. "
+          f"Of {sum(c.values())} findings, the merged reading calls {c['dogru']} right and live, {c['tarihsel']} right but "
+          f"deliberate, {c['yanlis']} wrong and {c['emin_degil']} undecided. "
+          + ", ".join(f"{n} verdicts by {m}" for m, n in by.most_common())
+          + ". The second model re-read only the findings the first called wrong or could not decide. These are a model's "
+          "verdicts, not a lawyer's; on the hand-read sample they agree on right vs wrong for all but one finding, but call "
+          "more references deliberate.")
+        w("")
 
     # ---------------------------------------------------------------- 8
     w("## 8. How references were resolved, and what was skipped")

@@ -111,6 +111,13 @@ ABBR_RE = re.compile(r"(?<![\wÇĞİÖŞÜçğıöşü])(?P<ab>[A-ZÇĞİÖŞÜ]
 GEN_SUF = {"nin", "nın", "nun", "nün", "in", "ın", "un", "ün"}
 
 
+
+# "… maddesi ile [up to ~120 chars] kaldırılan / değiştirilen / eklenen": an
+# act does not amend itself, so this "bu Kanun" is the amending law
+AMENDING_SELF = re.compile(
+    r"[’'”]?\s*(?:ile|ve\s+\d+\s*\w*\s+maddeleri\s+ile)\s+(?:[^.;]{0,120}?\s)?"
+    r"(?:kaldırılan|yürürlükten\s+kaldırılan|değiştirilen|eklenen|yeniden\s+düzenlenen|ihdas\s+edilen)\b")
+
 def tr_lower(s: str) -> str:
     """Length-preserving Turkish lowercasing (offsets stay valid)."""
     return s.replace("İ", "i").replace("I", "ı").lower()
@@ -469,6 +476,12 @@ def extract(text: str, quote_open: bool = False, carry: dict | None = None):
             sc, via = {"scope": "possessive_no_owner"}, "possessive"
         else:
             sc, via = {"scope": "self", "act_type": None}, "default"
+        if sc.get("scope") == "self" and AMENDING_SELF.match(L[m.end():m.end() + 160]):
+            # "bu Kanunun 53 üncü maddesi ile kaldırılan Mükerrer 86 ncı madde",
+            # "Bu Kanunun 34 üncü maddesi ile Harçlar Kanununa … eklenen": an
+            # amending law's own transitional text, copied into the act it
+            # amended; its "bu Kanun" is the amending law
+            sc, via = {"scope": "blocked"}, "amending-self"
         r = Ref(scope=sc.get("scope"), act_type=sc.get("act_type"), act_no=sc.get("act_no"),
                 act_name=sc.get("act_name"), act_date=sc.get("act_date"), codes=codes, carried_kind=carried,
                 start=s, end=m.end(), is_list=len(codes) > 1, via=via + ("+same" if sc.get("via_same") else ""))

@@ -241,6 +241,8 @@ footer p{margin:0 0 4px;max-width:90ch}
 .kf-text mark{background:none;color:inherit;text-decoration:underline wavy var(--pen);text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-skip-ink:none}
 .kf-why{margin:12px 0 0;font-size:16px;line-height:1.5}
 .kf-more{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
+.kf-ai{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:var(--soft);max-width:62ch}
+.kf-ai b{font-weight:600;color:var(--paper-ink)}
 .kf-more a{margin-left:4px}
 .kn{grid-column:2;grid-row:1/span 4;align-self:start;margin:2px 0 0;padding:2px 0 2px 16px;border-left:2px solid var(--pen);font-size:15px;line-height:1.45;color:var(--pen)}
 .kn b{display:block;font-size:17px;font-weight:700}
@@ -968,6 +970,12 @@ function consequence(kind, f){
     default: return WHY[kind] || KIND[kind] || "";
   }
 }
+// The language-model second reading, shown only where it doubts the finding.
+const AI = {
+  t: "bu atıf bilerek yapılmış görünüyor (ör. bir geçiş hükmü ya da kaldırılan hükümleri sayan bir madde); düzeltme gerektirmeyebilir.",
+  y: "bu bulgu hatalı görünüyor; atıf büyük olasılıkla bozuk değil.",
+  e: "metinden karar verilemedi.",
+};
 function origin(f){
   const [, , , , , author, authored, , , timeline] = f;
   if (timeline === "born_broken") return "Atıf, metne yazıldığı gün de geçersiz bir hükmü gösteriyordu.";
@@ -1009,6 +1017,7 @@ function kFinding(from, f, here){
     ${passage(cited, context, targetPlace)}
     <div class="kn" role="note" aria-label="Kenar notu"><b>${esc(NOTE[kind] || KIND[kind])}</b>${tLine ? `<span class="kn-t">${tLine}</span>` : ""}${when ? `<span>${esc(when)}</span>` : ""}</div>
     <p class="kf-why">${esc(consequence(kind, f))}</p>
+    ${AI[ev.ai] ? `<p class="kf-ai"><b>Yapay zekâ okuması:</b> ${AI[ev.ai]}</p>` : ""}
     <p class="kf-more">${esc(o)}${url ? `<a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">Metni mevzuat.gov.tr'de açın</a>` : ""}</p>
   </li>`;
 }
@@ -1123,7 +1132,7 @@ function kxOverview(d3){
         <li><b>Mevzuat hazırlarken:</b> bir değişiklikten sonra metinde kalmış eski atıfları bulup düzeltmek için.</li>
         <li><b>Araştırırken:</b> verinin tamamını Excel ya da veritabanı olarak indirip kendi incelemenizi yapmak için.</li>
       </ul>
-      ${CAVEAT}
+      ${caveat()}
       <p class="kx-ways"><a class="kx-btn p" href="#kanun">Bir kanunu kontrol edin</a><a class="kx-btn" href="#kx-start">Konulara göre gezinin</a><a class="kx-btn" href="#indir">Veriyi indirin</a></p>
     </section>
     <h2 class="kx-h2" id="kx-start" tabindex="-1">Konulara göre gezinin</h2>
@@ -1276,8 +1285,8 @@ addEventListener("resize", () => { clearTimeout(kxTimer); kxTimer = setTimeout((
 // ---- Veriyi indir ---------------------------------------------------------------
 // The published page serves the Excel and zip files as artifact assets (/_blob/<id>);
 // a local build serves them from out/graph/indir/. Re-uploading assets changes these ids.
-const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/0dfa22ee8afbd575ed953ff5f1392495",
-  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/284eb26fa50b8d0d41d44f367dce1300"};
+const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/77cb15a10e9f51c108ca739556d703f6",
+  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/5cf9241d1c000d395b9ab8380af63918"};
 const dlUrl = f => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !DL_ASSET[f] ? "indir/" + f : DL_ASSET[f];
 // Inside Claude the viewer grants no plain downloads: the file is fetched and handed to the
 // platform's save dialog. A local build keeps the ordinary link.
@@ -1305,9 +1314,13 @@ document.addEventListener("click", async e => {
   }
 });
 // Shown on the home page and the downloads page: the results are machine-made and may be wrong.
-const CAVEAT = `<div class="caveat" role="note"><p class="caveat-h">Bu sonuçlar tamamen doğru olmayabilir</p>
-  <p>Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; çoğu bir hukukçu tarafından tek tek kontrol edilmedi. Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir. Rastgele seçilen 150 bulgu kaynak metinle tek tek karşılaştırıldı: karar verilebilen 149 bulgunun 145'i doğru çıktı. Doğruların beşte biri kadarı bilerek yapılmış atıflardı (ör. geçiş hükmünün eski kanuna atfı); bunlar düzeltme gerektirmez. Bu karşılaştırmayı bir hukukçu değil, bir yapay zekâ modeli (Claude) yaptı.</p>
-  <p>Kaynak olarak mevzuat.gov.tr'deki derlenmiş metinler kullanıldı; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir. Bu site hukuki görüş ya da tavsiye değildir. Bir bulguya dayanmadan önce ilgili hükmü resmî metinden doğrulayın.</p></div>`;
+function caveat(){
+  const ai = D?.meta?.ai || {}, pct = ai.read ? Math.round(100 * ai.tarihsel / ai.read) : 0;
+  const read = ai.read ? ` Her bulgu ayrıca yapay zekâ modellerince (Claude) kaynak metinle karşılaştırıldı: ${fmt(ai.read)} bulgudan ${fmt(ai.yanlis)} tanesi hatalı bulundu; yüzde ${pct} kadarı da bilerek yapılmış atıf sayıldı (ör. geçiş hükmünün eski kanuna atfı), bunlar düzeltme gerektirmeyebilir. Modelin kuşku duyduğu bulguların altında “Yapay zekâ okuması” notu var. Bu bir hukukçu kontrolü değildir.` : "";
+  return `<div class="caveat" role="note"><p class="caveat-h">Bu sonuçlar tamamen doğru olmayabilir</p>
+  <p>Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; bir hukukçu tarafından tek tek kontrol edilmedi. Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir.${read}</p>
+  <p>Tarama kanunları, KHK'leri, Cumhurbaşkanlığı kararnamelerini, tüzükleri ve yönetmelikleri kapsar; tebliğler, genelgeler, Cumhurbaşkanı kararları ve milletlerarası andlaşmalar kapsam dışındadır. Kaynak olarak mevzuat.gov.tr'deki derlenmiş metinler kullanıldı; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir. Bu site hukuki görüş ya da tavsiye değildir. Bir bulguya dayanmadan önce ilgili hükmü resmî metinden doğrulayın.</p></div>`;
+}
 function showIndir(){
   const m = D.meta, dl = m.downloads || {sizes: {}, rows: {}}, mb = b => b ? `${(b / 1048576).toLocaleString("tr-TR", {maximumFractionDigits: 1})} MB` : "";
   const day = new Date(m.as_of + "T12:00:00").toLocaleDateString("tr-TR", {day: "numeric", month: "long", year: "numeric"});
@@ -1316,7 +1329,7 @@ function showIndir(){
     <div class="kd-get"><a class="kx-btn p" href="${fname === "graph.json" ? fname : dlUrl(fname)}" download="${fname}" data-save="${fname}">${label}</a><span aria-live="polite">${mb(size)}</span></div></li>`;
   $("#kd-body").innerHTML = `<h1>Veriyi indirin</h1>
     <p class="lede">Haritadaki ve listelerdeki verinin tamamı indirilebilir. Kaynak, mevzuat.gov.tr'deki güncel metinler (${esc(day)} itibarıyla).</p>
-    ${CAVEAT}
+    ${caveat()}
     <ul class="kd-list">
       ${file("Excel dosyası", "Hukukçular için. Her sayfa ayrı bir tablo: bozuk atıflar, mevzuat listesi, konular, mevzuat çiftleri arasındaki atıflar ve bütün tek tek atıflar. Excel, Numbers ya da Google E-Tablolar ile açılır; her sütun filtrelenebilir.",
         "trlaw-mevzuat-atiflari.xlsx", "Excel dosyasını indir", dl.sizes["trlaw-mevzuat-atiflari.xlsx"],

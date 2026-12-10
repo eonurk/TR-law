@@ -325,6 +325,30 @@ def settle_status(a: Article) -> None:
         a.status = removed[-1]
 
 
+def _ann_date(an) -> tuple[int, int, int] | None:
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})$", getattr(an, "date", None) or "")
+    return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+
+
+def settle_reenacted(a: Article) -> None:
+    """The reverse case: "Ek Madde 70 – (Ek: …; Mülga: 31/5/2006-5510/106 md.)
+    a) (Mülga: …) b) (Yeniden düzenlenen bent: 1/7/2022-7417/2 md.) …". The
+    header removed the article, but a later act wrote one of its parts again,
+    so the article is in force for that part."""
+    if a.status not in ("mulga", "iptal") or not a.units:
+        return
+    gone = [d for an in a.annotations if an.kind in ("mulga", "iptal") and (d := _ann_date(an))]
+    if not gone:
+        return
+    for u in a.units:
+        if u.status != "in_force" or only_status(u.text):
+            continue
+        back = [d for an in u.annotations if an.kind in ("degisik", "ek") and an not in a.annotations and (d := _ann_date(an))]
+        if back and max(back) > max(gone):
+            a.status = "in_force"
+            return
+
+
 def merge_bent_continuations(a: Article) -> None:
     """Unlabelled paragraphs between bent (c) and bent (d) belong to the same
     fıkra (later insertions, run-on text), not to new ones: a new fıkra would
@@ -491,6 +515,23 @@ def parse_act(meta: dict, html: str) -> dict:
             continue
         if mode == "list":
             continue
+        if mode == "main" and p.in_table and len(t) < 260 and not re.search(r"[a-zçğıöşü]", t) and re.search(
+                r"DEĞİŞİKLİK\s+(?:GETİREN|YAPAN)", t) and re.search(r"YÜRÜRLÜĞE\s+GİRİŞ\s+TARİH", t):
+            # the same table with its heading in the table's own first cell
+            # ("… YÖNETMELİĞE EK VE DEĞİŞİKLİK GETİREN YÖNETMELİKLERİN
+            # YÜRÜRLÜĞE GİRİŞ TARİHLERİNİ GÖSTEREN TABLO"): only the full
+            # heading counts, since table mode does not end
+            mode = "table"; cur = None; continue
+        if mode == "main" and not p.in_table and len(t) < 220 and not re.search(r"[a-zçğıöşü]", t) and re.search(
+                r"DEĞİŞİKLİK\s+(?:GETİREN|YAPAN)|YÜRÜRLÜĞE\s+GİRİŞ\s+TARİH|GÖSTERİR\s+(?:LİSTE|TABLO|CETVEL)", t):
+            # the editors' table of amending acts and their dates, with its
+            # heading often broken over two or three lines ("5320 SAYILI
+            # KANUNA EK VE DEĞİŞİKLİK GETİREN" / "… YÜRÜRLÜĞE GİRİŞ
+            # TARİHLERİNİ" / "GÖSTERİR LİSTE"); its rows are not the last
+            # article's text
+            mode = "table"
+            cur = None
+            continue
         if markers and not p.in_table:
             p = Para(text=ANN_MARKER.sub(r"\1", t), bold_lead=p.bold_lead, footnotes=p.footnotes, in_table=p.in_table)
             t = p.text
@@ -641,6 +682,7 @@ def parse_act(meta: dict, html: str) -> dict:
     for a in articles:
         merge_bent_continuations(a)
         settle_status(a)
+        settle_reenacted(a)
     for ap in appendix:
         ap["articles"] = [asdict(a) for a in ap.pop("_arts")]
 

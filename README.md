@@ -6,9 +6,11 @@ or annulled text or at repealed laws, and names of institutions that no longer e
 text and to the act that removed its target.
 
 The checker is ordinary rule-based Python (regular expressions, scope rules, lookups); no language model finds or judges
-anything. How many of its findings are right is measured by reading a random sample against the source: in the first
-review, 145 of 149 sampled findings were right, and about three quarters were live problems worth fixing (see
-[Measured precision](#measured-precision)). That review was done by Claude, an AI model, not by a lawyer.
+anything. How many of its findings are right is measured afterwards, against the source texts: a random sample was read
+closely, and then every published finding was given a second reading by language models (Claude Haiku, with Claude Opus
+re-reading the ones Haiku doubted). Of the 1,174 published broken citations, the models judged 3 wrong, and about
+three in ten deliberate references that need no fixing (see [Measured precision](#measured-precision)). These checks were
+done by AI models, not by a lawyer.
 
 **Browse the findings:** [Mevzuat Atıf Kontrolü](https://claude.ai/artifact/Qe6jtPZNaDfkU13EAhkkq3), a page in Turkish for lawyers.
 Check one law's broken citations, explore the legislation by topic, or download the data as Excel or SQLite. It is built from
@@ -42,6 +44,11 @@ Under FSEK (Law 5846) Art. 31, legislation and court decisions are free to repro
 | KY | Agency and university regulations |
 | MK | List of repealed laws (titles only) |
 
+The current download has every text mevzuat.gov.tr lists in force in these categories: 918 laws, 63 decree-laws, 33
+presidential decrees, 107 bylaws, 327 presidential and Council of Ministers regulations, 3,664 agency and university
+regulations, and 168 repealed laws by title. It does not include communiqués (*tebliğ*), circulars, presidential decisions,
+international agreements or court decisions; references to them are recognised but not checked.
+
 Act ids are `TYPE-NUMBER-TERTIP`; for example `K-5237-5` is Law 5237 in the fifth Düstur series. The series matters because law numbers
 were reused across series.
 
@@ -58,7 +65,15 @@ python -m trlaw.report              # out/REPORT.md
 python -m trlaw.graph               # out/graph/: the browsing page for lawyers (index.html) and its downloads
 python -m trlaw.precision sample    # out/precision/isabet-ornegi.xlsx: random findings for a lawyer to mark
 python -m trlaw.precision score out/precision/isabet-ornegi.xlsx --by "Name"   # out/precision/sonuc-*.md
+python -m trlaw.llmcheck packets     # out/llm/packets.jsonl: each finding with its citing passage and target text
+python -m trlaw.llmcheck run --model claude-haiku-5-5   # a model's verdict on every finding (needs Anthropic API access)
+python -m trlaw.llmcheck merge --second claude-opus-5-5 # out/llm/combined.*: one verdict per finding
+python -m trlaw.llmcheck compare out/precision/isabet-ornegi-claude.xlsx --model combined   # agreement with a marked sample
 ```
+
+`llmcheck batches` and `llmcheck ingest` do the same without the API: they write the packets to text files for any reader
+(this run used Claude Code sub-agents) and read the answers back. `trlaw.graph` puts the merged verdicts on the page and in
+the downloads.
 
 Bill linting (step 2):
 
@@ -145,14 +160,38 @@ there for one.
   fixing. Leaving those out, 77% of findings are live problems: a regulation whose legal basis article was repealed, a
   law that still points at a repealed article, a clause that cites a bent the article never had.
 - 4 are wrong. Two read mevzuat.gov.tr's table of amending acts, appended after the last article, as if it were that
-  article's text (a whole class: about 20 published findings come from it). One tied a reference to another regulation's
-  article 8 to the citing regulation's own article 8. One misread the structure of Law 2547's article 7.
+  article's text. That was a whole class of about 20 findings; the parser now recognises the table and they are gone.
+  One tied a reference to another regulation's article 8 to the citing regulation's own article 8. One misread the
+  structure of Law 2547's article 7.
 - Some are drafting errors no amendment caused: Law 5510 temporary art. 60 cites a bent (e) its fourth paragraph never had;
   a regulation's article 16 letters its bents ğ, ı, i, skipping h, and then cites (h); Labour Law art. 30 says "aynı Kanun"
   after naming Law 5378 but means Law 506.
 
 The sample has 82 repealed-article findings and only 5–12 of each smaller kind, so the per-kind figures for the small
 kinds have wide intervals; the report gives them.
+
+**Second reading of every finding** (Dec 10, 2026; [`out/llm/combined.md`](out/llm/combined.md)). `trlaw.llmcheck` gives a
+model each finding with the citing passage and the whole target article, taken from the raw downloaded text, and asks for
+one of the four verdicts and a one-sentence reason. Claude Haiku read all of them. The 62 it called wrong or could not
+decide were read again by Claude Opus, and its wrong verdicts were checked by hand against the texts (two were overruled).
+
+- Of 1,174 published broken citations (1,065 distinct), the merged reading calls 829 right and live, 342 right but
+  deliberate, and 3 wrong. The 3 are known one-offs: Military Penal Code art. 193 naming article 169 of the old 1286
+  code, a regulation citing article 8 of another regulation named just before, and Law 2547 art. 7(e).
+- On the 142 sampled findings both readings could decide, the merged reading and the close reading agree on right vs wrong
+  for 141. The models call more references deliberate than the close reading did (46 against 29), so the split between
+  live and deliberate is the softer number.
+- The models' wrong verdicts found program errors, which were fixed rather than just labelled: a repealed article whose
+  part was later written again (5434 ek madde 70) counted as wholly repealed; the editors' table of amending acts with its
+  heading in a table cell; an amending law's own transitional text copied into the act it amended, where "bu Kanunun 53
+  üncü maddesi ile kaldırılan" means the amending law; and a removal credited to the first repeal of an article that was
+  re-enacted and repealed again.
+- Many of Haiku's doubts were about the material it was shown, not the finding: "MADDE 2" matched inside "EK MADDE 2", the
+  citing passage was found in the purpose article instead of the citing one, and long articles were cut. Those were
+  fixed before the second reading.
+
+The verdicts are a model's, not a lawyer's. The page shows them under the findings the models doubted, and the Excel and
+SQLite downloads carry them in two columns.
 
 ## Bill linting
 
@@ -219,6 +258,7 @@ trlaw/graph.py     act-to-act citation graph, topic groups, out/graph/index.html
 trlaw/graph_page.html the page template (Turkish UI: Keşfet, Kanun kontrolü, Veriyi indir)
 trlaw/export.py    out/graph/indir/: Excel workbook and SQLite database of the same data
 trlaw/precision.py random sample of findings for hand review, and its scoring
+trlaw/llmcheck.py  second reading of every finding by a language model (packets, batches, merge, agreement)
 trlaw/billfetch.py law texts and committee reports from tbmm.gov.tr
 trlaw/bill.py      law text -> amending operations
 trlaw/billcheck.py backtest, lint, post-bill model
@@ -227,4 +267,5 @@ data/index/        listing snapshot (raw texts and parses are not committed)
 data/bills/        law texts from tbmm.gov.tr
 out/               findings, stats, redirect clauses, report; bill results in out/bills/ and out/BILLS.md
 out/precision/     the random sample (blank), marked copies, and their scores
+out/llm/           packets, each model's verdicts (*.jsonl), summaries (*.md), the merged verdicts (combined.*)
 ```

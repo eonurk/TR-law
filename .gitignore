@@ -17,3 +17,7 @@ out/graph/indir/
 
 # local tool settings
 .claude/
+
+# llmcheck working files: batch packets and raw answers (merged into out/llm/*.jsonl)
+out/llm/batches/
+out/llm/batches2/
