@@ -247,7 +247,7 @@ def run(verbose: bool = False):
     OUT.mkdir(exist_ok=True)
     stats = Counter()
     findings: list[dict] = []
-    resolved_refs: list[dict] = []  # for the Lean layer
+    resolved_refs: list[dict] = []  # every resolved reference, for the graph and exports
     atif_clauses: list[dict] = []
 
     # aliases ("Kanun: 5018 sayılı ... Kanununu") per act

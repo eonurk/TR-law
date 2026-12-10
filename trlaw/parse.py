@@ -6,8 +6,8 @@ bent "a)" -> alt bent "1)" / "aa)". Older acts number fıkras implicitly
 (one paragraph each); we keep those but mark `fikra_explicit = False` so
 fıkra-level checks only run where the numbering is printed.
 
-Every article gets an integer code so that Lean can compare provisions by
-Nat equality:  code = kind * 1_000_000 + number * 100 + suffix
+Every article gets an integer code so provisions compare as integers:
+    code = kind * 1_000_000 + number * 100 + suffix
 (kind: 0 madde, 1 ek, 2 geçici, 3 mükerrer, 4 ek geçici; suffix: /A = 1 ...).
 """
 

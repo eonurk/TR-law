@@ -3,9 +3,12 @@
 This tool reads the in-force Turkish legislation and resolves every reference one provision makes to another, at the level of
 article (*madde*), paragraph (*fıkra*), clause (*bent*) and sub-clause. It reports references that point at nothing, at repealed
 or annulled text or at repealed laws, and names of institutions that no longer exist. Each finding is traced to the amendment that wrote the citing
-text and to the act that removed its target. The Lean 4 kernel re-checks that each article-level verdict agrees with the
-article table it was read from. That is a consistency check, not a proof that a finding is right: how many findings are right
-is measured by reading a random sample against the source (see [Measured precision](#measured-precision)).
+text and to the act that removed its target.
+
+The checker is ordinary rule-based Python (regular expressions, scope rules, lookups); no language model finds or judges
+anything. How many of its findings are right is measured by reading a random sample against the source: in the first
+review, 145 of 149 sampled findings were right, and about three quarters were live problems worth fixing (see
+[Measured precision](#measured-precision)). That review was done by Claude, an AI model, not by a lawyer.
 
 **Browse the findings:** [Mevzuat Atıf Kontrolü](https://claude.ai/artifact/Qe6jtPZNaDfkU13EAhkkq3), a page in Turkish for lawyers.
 Check one law's broken citations, explore the legislation by topic, or download the data as Excel or SQLite. It is built from
@@ -15,7 +18,7 @@ The findings are in [`out/REPORT.md`](out/REPORT.md). The machine-readable list 
 
 The plan has three steps:
 
-1. **A reference layer, its article-level verdicts re-checked in Lean:** done; see below.
+1. **A reference layer:** done; see below.
 2. **Bill linting:** run the same checks on a law's amendments against the corpus before they take effect. Done for
    laws adopted by the Assembly; see [`out/BILLS.md`](out/BILLS.md) and [Bill linting](#bill-linting).
 3. **A rules layer:** read the obligations and conditions in each provision and look for logical conflicts.
@@ -51,12 +54,10 @@ python -m trlaw.fetch texts         # data/raw/ (about 1.5 h for core types at 1
 python -m trlaw.fetch texts --types KurumVeKurulusYonetmeligi   # agency regulations (about 1 h more)
 python -m trlaw.parse               # data/parsed/*.json
 python -m trlaw.check               # out/findings.jsonl, out/stats.json
-python -m trlaw.leangen             # lean/TRLaw/Gen/*.lean
-(cd lean && lake build)             # kernel-checks every verdict (a few minutes)
 python -m trlaw.report              # out/REPORT.md
 python -m trlaw.graph               # out/graph/: the browsing page for lawyers (index.html) and its downloads
 python -m trlaw.precision sample    # out/precision/isabet-ornegi.xlsx: random findings for a lawyer to mark
-python -m trlaw.precision score out/precision/isabet-ornegi.xlsx   # out/precision/sonuc.md
+python -m trlaw.precision score out/precision/isabet-ornegi.xlsx --by "Name"   # out/precision/sonuc-*.md
 ```
 
 Bill linting (step 2):
@@ -66,12 +67,8 @@ python -m trlaw.billfetch laws --since 01.01.2024   # data/bills/law-NNNN.htm fr
 python -m trlaw.billcheck backtest                  # out/bill_backtest.json: parser vs the corpus's amendment marks
 python -m trlaw.billcheck pending                   # lint every law the corpus has not absorbed: out/bills/
 python -m trlaw.billcheck lint 7599                 # one law: out/bills/law-7599.json
-python -m trlaw.billlean 7599                       # lean/TRLaw/Bills/L7599.lean
-(cd lean && lake build)
 python -m trlaw.billreport                          # out/BILLS.md
 ```
-
-Lean 4.36 is pinned in `lean/lean-toolchain`; there are no Lean dependencies beyond core.
 
 ## How it works
 
@@ -126,36 +123,36 @@ was written. A reference fails if its target does not exist or is not in force. 
 footnotes. Abolished institutions are matched against a curated list, together with the blanket redirect clauses
 ("… yapılan atıflar … yapılmış sayılır") that keep them working.
 
-**Lean** (`lean/`). `TRLaw/Kernel.lean` defines an act as three lists of provision codes (in force, repealed, annulled) and a
-claim as a reference with its verdict. `Act.check` recomputes every verdict, and `Act.check_sound` proves that a passing check means
-each verdict is what the table gives. `trlaw/leangen.py` writes one table, one claim list and one theorem per cited act:
-
-```lean
-theorem a_K_5510_5_refs_checked : a_K_5510_5.check a_K_5510_5_claims = true := by decide +kernel
-```
-
-`lake build` evaluates all of them in the kernel. `#print axioms` on a generated theorem lists only `propext`: no `sorry` and no
-`Lean.ofReduceBool`, so the compiler is not trusted.
-
-What this buys is narrow, and it should be quoted that way. The tables and the verdicts both come from the same parse, so the
-kernel checks that two parts of the pipeline agree; it caught one real disagreement (an agency regulation that embeds a second
-document numbered from "MADDE 1", see the report, section 7). It does not check that the parser read the tables or the references
-correctly: a misread table is accepted as it is. And only article-level verdicts (in force, repealed, annulled) are encoded:
-references to repealed laws, paragraph- and clause-level findings, old act names and outdated institution names have no Lean
-counterpart. Say "re-checked in Lean", not "proved correct".
-
 ## Measured precision
 
-Whether a finding is right is measured, not proved. `python -m trlaw.precision sample` draws a stratified random sample of
+Whether a finding is right is measured, not assumed. `python -m trlaw.precision sample` draws a stratified random sample of
 the published broken-citation findings (150 by default, at least 6 of each kind, fixed seed) into a workbook: each row has
 the citing text, the quoted passage, the target, what removed it, links to both texts on mevzuat.gov.tr, and columns for a
-verdict (Doğru / Yanlış / Emin değilim) and the reason for a wrong one. A lawyer marks it against the source;
-`python -m trlaw.precision score <file>` then reports precision per kind with 95% Wilson intervals and an overall figure
-weighted by each kind's share of all findings, plus the reasons and rows judged wrong. Each row carries a stable key, so a
-marked sample still scores after the data is regenerated.
+verdict and the reason for a wrong one. The verdicts are *Doğru* (right), *Doğru ama tarihsel ya da kasıtlı* (right, but the
+reference is deliberate: a transitional provision naming the law it replaced, an entry-into-force clause listing articles,
+a text that itself calls the target *mülga*), *Yanlış* (wrong) and *Emin değilim* (unsure).
+`python -m trlaw.precision score <file> --by <reviewer>` reports precision per kind with 95% Wilson intervals, an overall
+figure weighted by each kind's share of all findings, and the rows judged wrong. Each row carries a stable key, so a marked
+sample still scores after the data is regenerated.
 
-No sample has been marked yet, so no precision figure is published. Until one is, the findings are candidates for review,
-not verdicts.
+**First review** (Dec 10, 2026; [`out/precision/sonuc-isabet-ornegi-claude.md`](out/precision/sonuc-isabet-ornegi-claude.md)).
+The 150-row sample (seed 2026) was read by Claude, an AI model, against the raw texts downloaded from mevzuat.gov.tr, not
+against the parser's output. **It is not a lawyer's review**; the blank workbook, `out/precision/isabet-ornegi.xlsx`, is
+there for one.
+
+- 145 of 149 judged findings are right (one unsure: whether Law 2981 is in fact repealed). Weighted by kind: 98.8%.
+- 29 of the 145 are deliberate references: the target is gone, but the citing text meant it that way, and nothing needs
+  fixing. Leaving those out, 77% of findings are live problems: a regulation whose legal basis article was repealed, a
+  law that still points at a repealed article, a clause that cites a bent the article never had.
+- 4 are wrong. Two read mevzuat.gov.tr's table of amending acts, appended after the last article, as if it were that
+  article's text (a whole class: about 20 published findings come from it). One tied a reference to another regulation's
+  article 8 to the citing regulation's own article 8. One misread the structure of Law 2547's article 7.
+- Some are drafting errors no amendment caused: Law 5510 temporary art. 60 cites a bent (e) its fourth paragraph never had;
+  a regulation's article 16 letters its bents ğ, ı, i, skipping h, and then cites (h); Labour Law art. 30 says "aynı Kanun"
+  after naming Law 5378 but means Law 506.
+
+The sample has 82 repealed-article findings and only 5–12 of each smaller kind, so the per-kind figures for the small
+kinds have wide intervals; the report gives them.
 
 ## Bill linting
 
@@ -192,19 +189,6 @@ repealing one keeps its place. Two things are checked against the model:
 A law that has left no mark in the corpus has not been consolidated, so the corpus is still its pre-bill state; those are the laws
 `billcheck pending` lints.
 
-**Lean** (`lean/TRLaw/BillKernel.lean`). An act is a list of articles, an article a list of fıkras, a fıkra a list of bents, each with
-a status. Places are positions. `Op` is the set of structural steps, `applyAll` runs them, `check` recomputes claimed verdicts and
-`check_sound` proves what a passing check means. `Op.frame` proves that a step on one act leaves the others alone. For each law,
-`trlaw/billlean.py` writes the acts as the corpus has them (`pre`), the bill's steps (`ops`) and three theorems, all proved with
-`decide +kernel`:
-
-- the claims the operations rest on hold before the bill;
-- the claims about the new text hold after it;
-- the claims about existing references hold before and after it.
-
-The steps are first replayed in a Python mirror of the kernel, so a disagreement with the linter is reported with names, not
-as a failed `decide`.
-
 ## Limits
 
 - **Editorial texts.** The consolidated texts are the editors' rendering, not the Resmî Gazete originals. A missing provision can
@@ -212,8 +196,13 @@ as a failed `decide`.
 - **Uncovered citations.** References to other kinds of documents are recognised but not resolved: regulations cited from laws,
   communiqués, EU acts, international agreements.
 - **Precision first.** The scope rules prefer to skip doubtful references, and the skip counters are in the report. Every
-  dangling/missing candidate was read by hand, in the core legislation and in the agency regulations. The repealed-provision
-  and outdated-name findings are too many for that; the report quotes samples.
+  dangling/missing candidate was read by hand, in the core legislation and in the agency regulations. The others are measured
+  on a random sample (see [Measured precision](#measured-precision)).
+- **Editors' tables.** mevzuat.gov.tr appends a table of amending acts to many texts. Where the parser does not recognise its
+  heading, the table is read as the last article's text and its entries become false findings (about 20 at present).
+- **Deliberate references.** About a fifth of the findings point at a repealed provision on purpose (transitional
+  provisions, entry-into-force clauses). They are reported, because a reader still cannot find the target, but they are
+  not errors in the law.
 - **Repealed-law list.** mevzuat.gov.tr's list is partial, so some citations of repealed laws show up only as unresolved.
 - **Abolished institutions.** The list (`OUTDATED` in `check.py`) is curated by hand and incomplete.
 
@@ -225,7 +214,6 @@ trlaw/textify.py   Word HTML -> paragraphs + footnotes
 trlaw/parse.py     paragraphs -> article tree with status and provenance
 trlaw/refs.py      reference extraction and scope rules
 trlaw/check.py     resolution and findings
-trlaw/leangen.py   Lean module generator
 trlaw/report.py    out/REPORT.md
 trlaw/graph.py     act-to-act citation graph, topic groups, out/graph/index.html
 trlaw/graph_page.html the page template (Turkish UI: Keşfet, Kanun kontrolü, Veriyi indir)
@@ -234,13 +222,9 @@ trlaw/precision.py random sample of findings for hand review, and its scoring
 trlaw/billfetch.py law texts and committee reports from tbmm.gov.tr
 trlaw/bill.py      law text -> amending operations
 trlaw/billcheck.py backtest, lint, post-bill model
-trlaw/billlean.py  Lean module generator for one law
 trlaw/billreport.py out/BILLS.md
-lean/TRLaw/Kernel.lean      hand-written kernel and soundness lemma
-lean/TRLaw/BillKernel.lean  hand-written bill kernel: structure, steps, lookups, soundness
-lean/TRLaw/Gen/             generated tables, claims, theorems
-lean/TRLaw/Bills/           generated per-law modules
 data/index/        listing snapshot (raw texts and parses are not committed)
 data/bills/        law texts from tbmm.gov.tr
 out/               findings, stats, redirect clauses, report; bill results in out/bills/ and out/BILLS.md
+out/precision/     the random sample (blank), marked copies, and their scores
 ```

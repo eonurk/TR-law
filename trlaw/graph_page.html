@@ -1276,8 +1276,8 @@ addEventListener("resize", () => { clearTimeout(kxTimer); kxTimer = setTimeout((
 // ---- Veriyi indir ---------------------------------------------------------------
 // The published page serves the Excel and zip files as artifact assets (/_blob/<id>);
 // a local build serves them from out/graph/indir/. Re-uploading assets changes these ids.
-const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/1d653d8bd475c53ef2327868b86c5c48",
-  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/f9dc332c6f3f39c0eda330153b40904d"};
+const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/0dfa22ee8afbd575ed953ff5f1392495",
+  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/284eb26fa50b8d0d41d44f367dce1300"};
 const dlUrl = f => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !DL_ASSET[f] ? "indir/" + f : DL_ASSET[f];
 // Inside Claude the viewer grants no plain downloads: the file is fetched and handed to the
 // platform's save dialog. A local build keeps the ordinary link.
@@ -1306,7 +1306,7 @@ document.addEventListener("click", async e => {
 });
 // Shown on the home page and the downloads page: the results are machine-made and may be wrong.
 const CAVEAT = `<div class="caveat" role="note"><p class="caveat-h">Bu sonuçlar tamamen doğru olmayabilir</p>
-  <p>Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; çoğu bir hukukçu tarafından tek tek kontrol edilmedi. Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir. Bulguların ne kadarının doğru olduğu henüz ölçülmedi.</p>
+  <p>Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; çoğu bir hukukçu tarafından tek tek kontrol edilmedi. Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir. Rastgele seçilen 150 bulgu kaynak metinle tek tek karşılaştırıldı: karar verilebilen 149 bulgunun 145'i doğru çıktı. Doğruların beşte biri kadarı bilerek yapılmış atıflardı (ör. geçiş hükmünün eski kanuna atfı); bunlar düzeltme gerektirmez. Bu karşılaştırmayı bir hukukçu değil, bir yapay zekâ modeli (Claude) yaptı.</p>
   <p>Kaynak olarak mevzuat.gov.tr'deki derlenmiş metinler kullanıldı; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir. Bu site hukuki görüş ya da tavsiye değildir. Bir bulguya dayanmadan önce ilgili hükmü resmî metinden doğrulayın.</p></div>`;
 function showIndir(){
   const m = D.meta, dl = m.downloads || {sizes: {}, rows: {}}, mb = b => b ? `${(b / 1048576).toLocaleString("tr-TR", {maximumFractionDigits: 1})} MB` : "";

@@ -1,5 +1,0 @@
-name = "TRLaw"
-defaultTargets = ["TRLaw"]
-
-[[lean_lib]]
-name = "TRLaw"

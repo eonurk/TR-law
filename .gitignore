@@ -7,9 +7,6 @@ data/parsed/
 data/resolved_refs.json
 data/*.log
 
-# Lean build output
-lean/.lake/
-
 __pycache__/
 *.pyc
 .DS_Store

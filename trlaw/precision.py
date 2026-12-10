@@ -31,14 +31,14 @@ from . import export
 
 OUT = export.ROOT / "out" / "precision"
 MIN_PER_KIND = 6
-VERDICTS = ["Doğru", "Yanlış", "Emin değilim"]
+HIST = "Doğru ama tarihsel ya da kasıtlı"
+VERDICTS = ["Doğru", HIST, "Yanlış", "Emin değilim"]
 REASONS = [
     "Atıf yanlış okundu",
     "Yanlış mevzuata bağlandı",
     "Atıf yapılan hüküm aslında yürürlükte",
     "Atıf, değişiklik ya da yeniden düzenleme ile geçerli hale gelmiş",
     "mevzuat.gov.tr metni eksik ya da hatalı derlenmiş",
-    "Bulgu doğru ama önemsiz (ör. tarihsel atıf, geçici madde)",
     "Diğer (nota yazın)",
 ]
 COLS = ["No", "Sorun", "Atfın geçtiği mevzuat", "Atfın yeri", "Atıf ifadesi", "Metinden alıntı",
@@ -109,19 +109,21 @@ def write_sample(rows: list[list], sizes: dict[str, int], meta: dict, seed: int,
         ("1. \"Atfın geçtiği metin\" bağlantısını açın ve \"Atfın yeri\"ndeki maddeyi bulun.", 0),
         ("2. Atıf ifadesinin gerçekten \"Atıf yapılan mevzuat\" ve \"Atıf yapılan hüküm\"e yöneldiğini kontrol edin.", 0),
         ("3. \"Atıf yapılan metin\" bağlantısını açın: hüküm gerçekten mülga mı, iptal mi, ya da hiç yok mu?", 0),
-        ("4. \"Karar\" sütununa Doğru, Yanlış ya da Emin değilim yazın (listeden seçebilirsiniz).", 0),
+        ("4. \"Karar\" sütununda listeden seçin: Doğru, Doğru ama tarihsel ya da kasıtlı, Yanlış ya da Emin değilim.", 0),
         ("5. Yanlışsa \"Yanlışsa neden\" sütunundan bir neden seçin; gerekirse \"Açıklama\"ya kısa bir not yazın.", 0),
         ("", 0),
         ("Bir bulgu ne zaman doğrudur?", 12),
         ("Metindeki atıf, bugün yürürlükte olmayan (ya da hiç var olmayan) bir hükmü gösteriyorsa ve bunu okuyan biri", 0),
         ("hükmü metinden bulamayacaksa, bulgu doğrudur. Kaldırılan hükmün yerine başka bir hüküm konmuş ve atıf ona", 0),
         ("kendiliğinden yönelmişse (ör. \"yapılan atıflar … yapılmış sayılır\" hükmü varsa) bulgu yanlıştır.", 0),
+        ("Atıf gerçekten yürürlükte olmayan bir hükmü gösteriyor ama bu bilerek yapılmışsa \"Doğru ama tarihsel ya da kasıtlı\" seçin:", 0),
+        ("geçiş hükmünün eski kanuna atfı, bir yürürlük maddesinin madde listesi, metnin kendisinin \"mülga\" dediği hüküm gibi.", 0),
         ("", 0),
         ("Örnekteki bulgu türleri (türü az olanlardan daha fazla seçildi; sonuç türlerin gerçek oranına göre tartılır)", 12),
     ] + [(f"{k}: {taken[k]} satır (toplam {sizes[k]:,})".replace(",", "."), 0) for k in sorted(sizes, key=sizes.get, reverse=True)] + [
         ("", 0),
         ("\"Anahtar\" sütununu değiştirmeyin: sonuçlar veriyle bu sütun üzerinden eşleşir.", 0),
-        ("Bitince dosyayı kaydedip geri gönderin; isabet oranı şu komutla hesaplanır: python -m trlaw.precision score <dosya>", 0),
+        ("Bitince dosyayı kaydedip geri gönderin; isabet oranı şu komutla hesaplanır: python -m trlaw.precision score <dosya> --by \"<inceleyen>\"", 0),
     ]
     for r, (text, size) in enumerate(lines, 1):
         c = info.cell(row=r, column=1, value=text)
@@ -178,7 +180,7 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return (max(0.0, c - h), min(1.0, c + h))
 
 
-def score(path: Path) -> dict:
+def score(path: Path, by: str = "") -> dict:
     from openpyxl import load_workbook
 
     ws = load_workbook(path, read_only=True)["Örnek"]
@@ -206,47 +208,57 @@ def score(path: Path) -> dict:
             wrong.append((r[ix["No"]], kind, r[ix["Yanlışsa neden"]] or "", r[ix["Açıklama"]] or ""))
     total = sum(sizes.values())
     kinds = []
-    est, judged_all, right_all = 0.0, 0, 0
+    est, est_live, judged_all, right_all, hist_all = 0.0, 0.0, 0, 0, 0
     for k in sorted(sizes, key=sizes.get, reverse=True):
         c = per.get(k, Counter())
-        right, bad = c["Doğru"], c["Yanlış"]
+        live, hist, bad = c["Doğru"], c[HIST], c["Yanlış"]
+        right = live + hist
         n = right + bad
         lo, hi = wilson(right, n)
         p = right / n if n else None
-        kinds.append({"kind": k, "population": sizes[k], "judged": n, "right": right, "wrong": bad,
+        kinds.append({"kind": k, "population": sizes[k], "judged": n, "right": right, "historical": hist, "wrong": bad,
                       "unsure": c["Emin değilim"], "blank": c["boş"], "precision": p, "ci95": [lo, hi]})
         if p is not None:
             est += sizes[k] / total * p
+            est_live += sizes[k] / total * live / n
+        hist_all += hist
         judged_all += n
         right_all += right
     covered = sum(sizes[k["kind"]] for k in kinds if k["judged"]) / total
     # weighted Wilson-style interval is overkill here; report the stratified point estimate and,
     # for reference, the unweighted interval over all judged rows
-    res = {"file": str(path), "scored": date.today().isoformat(), "rows": len(rows), "judged": judged_all,
-           "right": right_all, "weighted_precision": est / covered if covered else None,
+    res = {"file": path.name, "by": by, "scored": date.today().isoformat(), "rows": len(rows), "judged": judged_all,
+           "right": right_all, "historical": hist_all, "weighted_precision": est / covered if covered else None,
+           "weighted_live": est_live / covered if covered else None,
            "population_covered": covered, "unweighted_ci95": wilson(right_all, judged_all),
            "kinds": kinds, "wrong_reasons": dict(reasons), "wrong_rows": wrong, "no_longer_in_data": gone}
     return res
 
 
-def write_score(res: dict) -> None:
+def write_score(res: dict) -> Path:
     pct = lambda x: "–" if x is None else f"%{x * 100:.1f}".replace(".", ",")
+    stem = Path(res["file"]).stem
     L = ["# Bozuk atıf bulgularının isabeti", "",
-         f"Dosya: `{res['file']}`, hesaplandı: {res['scored']}.", "",
-         f"İşaretlenen {res['judged']} satırın {res['right']}'i doğru. Türlerin gerçek oranına göre tartılmış isabet: "
-         f"**{pct(res['weighted_precision'])}** (tartısız %95 aralık: {pct(res['unweighted_ci95'][0])}–{pct(res['unweighted_ci95'][1])}).", "",
-         "| Bulgu türü | Toplam | İşaretlenen | Doğru | Yanlış | Emin değil | Boş | İsabet | %95 aralık |",
-         "|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+         f"Dosya: `{res['file']}`" + (f", inceleyen: {res['by']}" if res["by"] else "") + f", hesaplandı: {res['scored']}.", "",
+         f"İşaretlenen {res['judged']} satırın {res['right']}'i doğru; bunların {res['historical']}'i tarihsel ya da kasıtlı bir atıf "
+         "(atıf gerçekten yürürlükte olmayan bir hükmü gösteriyor ama bu bilerek yapılmış). "
+         f"Türlerin gerçek oranına göre tartılmış isabet **{pct(res['weighted_precision'])}** "
+         f"(tartısız %95 aralık: {pct(res['unweighted_ci95'][0])}–{pct(res['unweighted_ci95'][1])}); "
+         f"tarihsel ve kasıtlı atıflar dışarıda bırakılırsa, düzeltilmesi gereken gerçek sorunların payı **{pct(res['weighted_live'])}**.", "",
+         "| Bulgu türü | Toplam | İşaretlenen | Doğru | …tarihsel/kasıtlı | Yanlış | Emin değil | Boş | İsabet | %95 aralık |",
+         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for k in res["kinds"]:
-        L.append(f"| {k['kind']} | {k['population']} | {k['judged']} | {k['right']} | {k['wrong']} | {k['unsure']} | {k['blank']} | "
-                 f"{pct(k['precision'])} | {pct(k['ci95'][0])}–{pct(k['ci95'][1])} |")
+        L.append(f"| {k['kind']} | {k['population']} | {k['judged']} | {k['right']} | {k['historical']} | {k['wrong']} | {k['unsure']} | "
+                 f"{k['blank']} | {pct(k['precision'])} | {pct(k['ci95'][0])}–{pct(k['ci95'][1])} |")
     if res["wrong_reasons"]:
         L += ["", "## Yanlış bulguların nedenleri", ""] + [f"- {r}: {n}" for r, n in Counter(res["wrong_reasons"]).most_common()]
         L += ["", "| No | Tür | Neden | Açıklama |", "|---:|---|---|---|"] + [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in res["wrong_rows"]]
     if res["no_longer_in_data"]:
         L += ["", f"Güncel veride artık bulunmayan satırlar: {', '.join(map(str, res['no_longer_in_data']))}."]
-    (OUT / "sonuc.md").write_text("\n".join(L) + "\n")
-    (OUT / "sonuc.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    out = OUT / f"sonuc-{stem}.md"
+    out.write_text("\n".join(L) + "\n")
+    out.with_suffix(".json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    return out
 
 
 def main() -> None:
@@ -257,6 +269,7 @@ def main() -> None:
     s.add_argument("--seed", type=int, default=2026)
     c = sub.add_parser("score")
     c.add_argument("file", type=Path)
+    c.add_argument("--by", default="", help="who marked the file, recorded in the result")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.cmd == "sample":
@@ -270,9 +283,8 @@ def main() -> None:
         for k, v in sorted(Counter(r[1] for r in rows).items(), key=lambda x: -x[1]):
             print(f"  {v:4}  {k}  (toplam {sizes[k]})")
     else:
-        res = score(a.file)
-        write_score(res)
-        print((OUT / "sonuc.md").read_text())
+        res = score(a.file, a.by)
+        print(write_score(res).read_text())
 
 
 if __name__ == "__main__":

@@ -405,8 +405,7 @@ def backtest(laws: list[str] | None = None) -> dict:
 # An article is a list of fıkras and a fıkra a list of bents, both by
 # position: inserting a fıkra after the thirteenth makes the old fourteenth
 # the fifteenth ("teselsül"). Repealing keeps the place (Turkish practice: a
-# repealed fıkra keeps its number). `trlaw.billlean` encodes the same model in
-# Lean and recomputes it in the kernel.
+# repealed fıkra keeps its number).
 
 ST = {"in_force": "resolves", "processed": "resolves", "mulga": "repealed", "iptal": "annulled"}
 
@@ -516,8 +515,7 @@ def is_title_line(t: str, nxt: str | None) -> bool:
 
 
 def pos_lookup(a: "PA | None", fk: int, b: int) -> str:
-    """The verdict at a position; the same function as `Art.lookup` in
-    lean/TRLaw/BillKernel.lean (an absent article is missing)."""
+    """The verdict at a position (an absent article is missing)."""
     if a is None:
         return "missing"
     if fk == 0 or a.st != "resolves":
@@ -616,7 +614,7 @@ class Post:
         return None
 
     def apply(self, aid: str, o: Op, blocks: list[list[str]], codes_new: list[int]) -> list[tuple]:
-        """Apply one operation; returns the structural steps taken (for Lean)."""
+        """Apply one operation; returns the structural steps taken."""
         loc, steps = o.loc, []
         depth = loc.depth()
         if loc.section or (loc.annex and not loc.art):

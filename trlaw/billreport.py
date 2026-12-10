@@ -38,15 +38,13 @@ def main() -> None:
     cov = coverage()
     bt = json.loads((OUT / "bill_backtest.json").read_text())
     summ = json.loads((OUT / "bills" / "summary.json").read_text())
-    lean = {s["law"]: s for s in json.loads((OUT / "bills" / "lean_summary.json").read_text())} \
-        if (OUT / "bills" / "lean_summary.json").exists() else {}
     L: list[str] = []
     L.append("# Bill linting")
     L.append("")
     L.append("Step 2 checks a law's amending operations against the corpus before they take effect. It reads the law text as")
     L.append("adopted by the Grand National Assembly, turns each amending sentence into operations, and checks them against the")
     L.append("consolidated corpus. Then it applies them to a model of the amended articles and checks the references in the new text")
-    L.append("against that post-bill state. For laws with structural changes, the Lean kernel re-checks those verdicts against the same model.")
+    L.append("against that post-bill state.")
     L.append("")
     L.append("## Parser coverage")
     L.append("")
@@ -99,14 +97,12 @@ def main() -> None:
     L.append("been consolidated yet. For such a law the corpus is still its pre-bill state, so it can be linted as a bill. Of the")
     L.append(f"{len(summ['laws'])} fetched laws with no marks, most approve international agreements and amend nothing. These amend:")
     L.append("")
-    L.append("| law | accepted | title | operations | errors | warnings | Lean |")
-    L.append("|---|---|---|---:|---:|---:|---|")
+    L.append("| law | accepted | title | operations | errors | warnings |")
+    L.append("|---|---|---|---:|---:|---:|")
     for r in pending:
         s = r["by_severity"]
-        lv = lean.get(r["law"])
-        lcell = f"`TRLaw.Bills.L{r['law']}`: {lv['pre_claims'] + lv['post_claims'] + lv['impact']} claims" if lv else ""
         L.append(f"| {r['law']} | {r['accepted']} | {md_escape(r['title'][:70])} | {r['stats']['ops']} | "
-                 f"{s.get('error', 0)} | {s.get('warning', 0)} | {lcell} |")
+                 f"{s.get('error', 0)} | {s.get('warning', 0)} |")
     L.append("")
     if stale:
         L.append("Older laws with no marks were linted too, but against today's corpus rather than the one they amended, so their")
@@ -153,7 +149,6 @@ def main() -> None:
     demo = OUT / "bills" / "law-DEMO.json"
     if demo.exists():
         res = json.loads(demo.read_text())
-        lv = lean.get("DEMO", {})
         L.append("## A bill with errors in it")
         L.append("")
         L.append("Enacted laws are mostly clean, as they should be. To show what the linter catches, `examples/law-DEMO.htm` is a short")
@@ -181,11 +176,6 @@ def main() -> None:
         L.append("among them, mostly procurement regulations) would name the fıkra the bill inserts, not the list of exclusion grounds")
         L.append("they mean. None of this is a syntax error, and nothing in the bill's own text shows it.")
         L.append("")
-        if lv:
-            L.append(f"`lean/TRLaw/Bills/LDEMO.lean` proves these in the kernel: {lv['pre_faults']} pre-bill faults (`pre_faults_ok`),")
-            L.append(f"the missing bent in the new text (`post_faults`), and {lv['impact']} broken references, {lv['moved']} of them moved")
-            L.append("(`impact_ok`). Wording (`ibare_not_found`) and the bill's own article numbers are checked in Python only.")
-            L.append("")
     L.append("## Findings the linter can report")
     L.append("")
     L.append("| kind | meaning |")

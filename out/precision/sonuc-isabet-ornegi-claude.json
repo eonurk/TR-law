@@ -1,0 +1,184 @@
+{
+ "file": "isabet-ornegi-claude.xlsx",
+ "by": "Claude (yapay zekâ), hukukçu değil",
+ "scored": "2026-12-10",
+ "rows": 150,
+ "judged": 149,
+ "right": 145,
+ "historical": 29,
+ "weighted_precision": 0.987936772046589,
+ "weighted_live": 0.769650434203415,
+ "population_covered": 1.0,
+ "unweighted_ci95": [
+  0.9330117272497277,
+  0.989511983572457
+ ],
+ "kinds": [
+  {
+   "kind": "Mülga maddeye atıf",
+   "population": 832,
+   "judged": 82,
+   "right": 82,
+   "historical": 18,
+   "wrong": 0,
+   "unsure": 0,
+   "blank": 0,
+   "precision": 1.0,
+   "ci95": [
+    0.9552478052599207,
+    1.0
+   ]
+  },
+  {
+   "kind": "Mülga kanuna atıf",
+   "population": 246,
+   "judged": 27,
+   "right": 27,
+   "historical": 8,
+   "wrong": 0,
+   "unsure": 1,
+   "blank": 0,
+   "precision": 1.0,
+   "ci95": [
+    0.8754409628553641,
+    1.0
+   ]
+  },
+  {
+   "kind": "AYM'nin iptal ettiği hükme atıf",
+   "population": 74,
+   "judged": 12,
+   "right": 10,
+   "historical": 0,
+   "wrong": 2,
+   "unsure": 0,
+   "blank": 0,
+   "precision": 0.8333333333333334,
+   "ci95": [
+    0.5519636426153274,
+    0.9530358523851776
+   ]
+  },
+  {
+   "kind": "Eski kanun adıyla atıf",
+   "population": 19,
+   "judged": 7,
+   "right": 7,
+   "historical": 0,
+   "wrong": 0,
+   "unsure": 0,
+   "blank": 0,
+   "precision": 1.0,
+   "ci95": [
+    0.6456611570247934,
+    1.0
+   ]
+  },
+  {
+   "kind": "Mülga fıkraya atıf",
+   "population": 16,
+   "judged": 7,
+   "right": 7,
+   "historical": 3,
+   "wrong": 0,
+   "unsure": 0,
+   "blank": 0,
+   "precision": 1.0,
+   "ci95": [
+    0.6456611570247934,
+    1.0
+   ]
+  },
+  {
+   "kind": "Var olmayan fıkraya atıf",
+   "population": 7,
+   "judged": 6,
+   "right": 5,
+   "historical": 0,
+   "wrong": 1,
+   "unsure": 0,
+   "blank": 0,
+   "precision": 0.8333333333333334,
+   "ci95": [
+    0.43649056343635395,
+    0.9699474141282697
+   ]
+  },
+  {
+   "kind": "Var olmayan bende atıf",
+   "population": 5,
+   "judged": 5,
+   "right": 4,
+   "historical": 0,
+   "wrong": 1,
+   "unsure": 0,
+   "blank": 0,
+   "precision": 0.8,
+   "ci95": [
+    0.3755282641185388,
+    0.9637768390302125
+   ]
+  },
+  {
+   "kind": "Belirsiz “aynı Kanun” atfı",
+   "population": 2,
+   "judged": 2,
+   "right": 2,
+   "historical": 0,
+   "wrong": 0,
+   "unsure": 0,
+   "blank": 0,
+   "precision": 1.0,
+   "ci95": [
+    0.34237195288961925,
+    1.0
+   ]
+  },
+  {
+   "kind": "Ad ile numara çelişiyor",
+   "population": 1,
+   "judged": 1,
+   "right": 1,
+   "historical": 0,
+   "wrong": 0,
+   "unsure": 0,
+   "blank": 0,
+   "precision": 1.0,
+   "ci95": [
+    0.20654329147389294,
+    1.0
+   ]
+  }
+ ],
+ "wrong_reasons": {
+  "Atıf yanlış okundu": 3,
+  "Yanlış mevzuata bağlandı": 1
+ },
+ "wrong_rows": [
+  [
+   12,
+   "AYM'nin iptal ettiği hükme atıf",
+   "Atıf yanlış okundu",
+   "Kanun metni değil: mevzuat.gov.tr'nin metnin sonuna eklediği değişiklik tablosu son maddenin metni sanılmış."
+  ],
+  [
+   98,
+   "Var olmayan fıkraya atıf",
+   "Yanlış mevzuata bağlandı",
+   "Atıf başka bir yönetmeliğin (Hizmet Kalitesi Yönetmeliği) 8 inci maddesine; aynı yönetmeliğe bağlanmış."
+  ],
+  [
+   117,
+   "AYM'nin iptal ettiği hükme atıf",
+   "Atıf yanlış okundu",
+   "Kanun metni değil: metnin sonundaki değişiklik tablosu son maddenin metni sanılmış."
+  ],
+  [
+   140,
+   "Var olmayan bende atıf",
+   "Atıf yanlış okundu",
+   "2547 m.7'nin numarasız ilk paragrafında (e) bendi var; madde yapısı yanlış okunmuş."
+  ]
+ ],
+ "no_longer_in_data": []
+}

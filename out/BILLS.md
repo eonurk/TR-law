@@ -3,7 +3,7 @@
 Step 2 checks a law's amending operations against the corpus before they take effect. It reads the law text as
 adopted by the Grand National Assembly, turns each amending sentence into operations, and checks them against the
 consolidated corpus. Then it applies them to a model of the amended articles and checks the references in the new text
-against that post-bill state. For laws with structural changes, the Lean kernel re-checks those verdicts against the same model.
+against that post-bill state.
 
 ## Parser coverage
 
@@ -53,9 +53,9 @@ A law that has left no mark anywhere in the corpus, and was adopted shortly befo
 been consolidated yet. For such a law the corpus is still its pre-bill state, so it can be linted as a bill. Of the
 92 fetched laws with no marks, most approve international agreements and amend nothing. These amend:
 
-| law | accepted | title | operations | errors | warnings | Lean |
-|---|---|---|---:|---:|---:|---|
-| 7599 | 3/12/2026 | YENİLENEBİLİR ENERJİ KAYNAKLARININ ELEKTRİK ENERJİSİ ÜRETİMİ AMAÇLI KU | 18 | 0 | 0 | `TRLaw.Bills.L7599`: 26 claims |
+| law | accepted | title | operations | errors | warnings |
+|---|---|---|---:|---:|---:|
+| 7599 | 3/12/2026 | YENİLENEBİLİR ENERJİ KAYNAKLARININ ELEKTRİK ENERJİSİ ÜRETİMİ AMAÇLI KU | 18 | 0 | 0 |
 
 Older laws with no marks were linted too, but against today's corpus rather than the one they amended, so their
 findings describe what has changed since:
@@ -123,10 +123,6 @@ No finding for article 6 (the control). The 28 shifted references keep
 their numbers. After the bill, “10 uncu maddenin dördüncü fıkrası” in 26 provisions (18 other acts
 among them, mostly procurement regulations) would name the fıkra the bill inserts, not the list of exclusion grounds
 they mean. None of this is a syntax error, and nothing in the bill's own text shows it.
-
-`lean/TRLaw/Bills/LDEMO.lean` proves these in the kernel: 2 pre-bill faults (`pre_faults_ok`),
-the missing bent in the new text (`post_faults`), and 57 broken references, 28 of them moved
-(`impact_ok`). Wording (`ibare_not_found`) and the bill's own article numbers are checked in Python only.
 
 ## Findings the linter can report
 
