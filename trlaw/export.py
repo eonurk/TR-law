@@ -155,8 +155,15 @@ def write_xlsx(t: dict, meta: dict, path: Path) -> None:
     info = wb.active
     info.title = "Okuyun"
     lines = [
-        ("Türk mevzuatında atıflar ve bozuk atıflar", True),
-        (f"Kaynak: mevzuat.gov.tr'deki güncel metinler, {tr_date('.'.join(reversed(meta['as_of'].split('-'))))} itibarıyla. TR-law ile tarandı.", False),
+        ("Mevzuat Atıf Kontrolü: Türk mevzuatında atıflar ve bozuk atıflar", True),
+        (f"Kaynak: mevzuat.gov.tr'deki güncel metinler, {tr_date('.'.join(reversed(meta['as_of'].split('-'))))} itibarıyla. Kaynak kodu ve yöntem: https://github.com/eonurk/TR-law", False),
+        ("", False),
+        ("Önemli: bu sonuçlar tamamen doğru olmayabilir", True),
+        ("Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; çoğu bir hukukçu tarafından tek tek kontrol edilmedi.", False),
+        ("Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir. Bulguların ne kadarının doğru olduğu henüz ölçülmedi.", False),
+        ("mevzuat.gov.tr'deki metinler derlenmiş metinlerdir; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir.", False),
+        ("Bu dosya hukuki görüş ya da tavsiye değildir. Bir bulguya dayanmadan önce ilgili hükmü resmî metinden doğrulayın.", False),
+        ("Mevzuat Atıf Kontrolü bağımsız bir projedir; mevzuat.gov.tr, Cumhurbaşkanlığı ya da herhangi bir kamu kurumuyla bağlantısı yoktur.", False),
         ("", False),
         ("Sayfalar", True),
         ("Bozuk atıflar: mülga, iptal edilmiş ya da hiç var olmayan bir hükme yapılan her atıf, satır satır.", False),
@@ -168,7 +175,6 @@ def write_xlsx(t: dict, meta: dict, path: Path) -> None:
         ("Okurken", True),
         ("Fıkra numaraları paragraf sırasıyla sayılır. Harfli bölümlere ayrılmış uzun maddelerde 12'den büyük numaralar \"paragraf\" olarak yazıldı.", False),
         ("Konu adları, her grubun içindeki temel kanuna göre verildi.", False),
-        ("Bu dosya hukuki görüş değildir; her bulguyu mevzuat.gov.tr'deki metinle doğrulayın.", False),
     ]
     for r, (text, bold) in enumerate(lines, 1):
         c = info.cell(row=r, column=1, value=text)

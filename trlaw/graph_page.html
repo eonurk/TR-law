@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mevzuat atıf ağı</title>
+<title>Mevzuat Atıf Kontrolü</title>
 <script type="application/json" id="graph-data"></script>
 <script>
 if (location.protocol === "file:" && !document.getElementById("graph-data").textContent) {
@@ -29,7 +29,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;
 [hidden]{display:none!important}
 .band{padding-block:clamp(20px,3vw,36px) 16px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;border-bottom:1px solid var(--rule)}
-.brand{font-weight:700;white-space:nowrap}
+.brand{font-weight:700;white-space:nowrap;color:inherit;text-decoration:none}
 .mast{font-family:"Public Sans",system-ui,sans-serif}
 .nav{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
 .nav a,.action{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border:1px solid transparent;border-radius:6px;color:var(--blue);text-decoration:none}
@@ -268,6 +268,18 @@ footer p{margin:0 0 4px;max-width:90ch}
 .kx-note{margin:0;font-size:15px;color:var(--soft);max-width:62ch}
 .kx-ways{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
 .kx-h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em;line-height:1.1;margin:0 0 10px;padding-top:32px;border-top:1px solid var(--hair)}
+.kx-sub{font-size:19px;font-weight:700;margin:28px 0 10px}
+.kx-uses{list-style:none;margin:0 0 26px;padding:0;max-width:62ch}
+.kx-uses li{padding:10px 0;border-top:1px solid var(--hair);font-size:16.5px;line-height:1.55}
+.kx-uses li:last-child{border-bottom:1px solid var(--hair)}
+.caveat{border:1.5px solid var(--pen);border-radius:8px;padding:16px 18px;margin:8px 0 6px;max-width:66ch;background:var(--pen-wash)}
+.caveat p{margin:0 0 8px;font-size:15.5px;line-height:1.55}
+.caveat p:last-child{margin:0}
+.caveat .caveat-h{font-weight:700;color:var(--pen);font-size:16.5px}
+.kd .caveat{margin:20px 0 8px}
+.kc-warn{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
+.site-foot{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--hair);max-width:none}
+.site-foot p{margin:0 auto;max-width:880px;font-size:13.5px;line-height:1.55;color:var(--soft)}
 .kx-crumb{margin:0 0 10px;font-size:15px}
 .kx-map{position:relative;margin-top:28px;border-top:2px solid var(--paper-ink);border-bottom:1px solid var(--hair)}
 .kx-map{overflow:hidden}
@@ -342,6 +354,7 @@ svg.hl .an{opacity:.25}svg.hl .an.on{opacity:1}
 .kd-sec h2{font-size:20px;font-weight:700;margin:0}
 .kd-cols li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:12px 0;font-size:15.5px}
 .kd-cols li span{white-space:normal;font-size:15.5px;color:var(--paper-ink)}
+@media(max-width:560px){.mast{flex-wrap:wrap;row-gap:4px}.brand{flex-basis:100%}.nav{margin-left:-10px}}
 @media(max-width:640px){.kd-file{grid-template-columns:minmax(0,1fr)}.kd-get{min-width:0}.kd-cols li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.ego-head{grid-template-columns:minmax(0,1fr)}.ego{grid-template-columns:minmax(0,1fr);row-gap:14px}.ego .col.out{order:3}.hub{order:2;margin-top:0}.ego .col.in{order:1}.wires{display:none}.ego .col.in .rows::after,.ego .col.out h2::before{content:"↓";display:block;text-align:center;color:var(--mute);font-size:20px}.probs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}.net{border-right:0;height:68svh;min-height:420px}aside{height:auto;min-height:0;border-top:1px solid var(--rule)}}
@@ -351,7 +364,7 @@ svg.hl .an{opacity:.25}svg.hl .an.on{opacity:1}
 </head>
 <body>
 <header class="band mast">
-  <span class="brand">TR-law</span>
+  <a class="brand" href="#">Mevzuat Atıf Kontrolü</a>
   <nav class="nav" aria-label="Görünüm">
     <a id="kesfet-nav" href="#" aria-current="page">Keşfet</a>
     <a id="kanun-nav" href="#kanun">Kanun kontrolü</a>
@@ -433,9 +446,13 @@ svg.hl .an{opacity:.25}svg.hl .an.on{opacity:1}
 </div>
 
 <footer class="band">
-  <p>Kaynak: mevzuat.gov.tr'deki derlenmiş metinler (<span data-m="as_of">8 Aralık 2026</span> itibarıyla), TR-law ile tarandı. Atıflar madde düzeyinde çözülür ve mevzuat çiftleri arasında toplanır; aynı mevzuatın kendi içindeki atıflar çizilmez.</p>
+  <p>Kaynak: mevzuat.gov.tr'deki derlenmiş metinler (<span data-m="as_of">8 Aralık 2026</span> itibarıyla). Atıflar madde düzeyinde çözülür ve mevzuat çiftleri arasında toplanır; aynı mevzuatın kendi içindeki atıflar çizilmez.</p>
 </footer>
 </section>
+
+<footer class="band kc site-foot">
+  <p><b>Mevzuat Atıf Kontrolü</b> bağımsız bir projedir; mevzuat.gov.tr, Cumhurbaşkanlığı ya da herhangi bir kamu kurumuyla bağlantısı yoktur. Sonuçlar otomatik taramadan çıkar, hatalı ya da eksik olabilir ve hukuki görüş değildir. Kaynak: mevzuat.gov.tr'deki derlenmiş metinler (<span data-m="as_of">8 Aralık 2026</span> itibarıyla). Yöntem ve kaynak kodu: <a class="lnk" href="https://github.com/eonurk/TR-law" target="_blank" rel="noopener">GitHub</a>.</p>
+</footer>
 
 <script>
 {
@@ -1010,9 +1027,10 @@ function showKanun(hash){
   kAct = i;
   if (row) kOpen.own = Math.max(kOpen.own, row);
   const own = outF.get(i) || [], inc = inF.get(i) || [], url = link(i);
-  const sum = !own.length && !inc.length ? `<p class="kc-ok">Bu kanunda bozuk atıf bulunmadı. Başka bir kanun arayabilirsiniz.</p>`
+  const sum = !own.length && !inc.length ? `<p class="kc-ok">Tarama bu kanunda bozuk atıf bulmadı. Bu, hiç bozuk atıf olmadığı anlamına gelmez: program bazı atıfları okuyamamış ya da gözden kaçırmış olabilir.</p>`
     : `<p class="kc-sum">${[own.length && `Bu kanunun metninde <strong>${fmt(own.length)} bozuk atıf</strong> var.`,
-       inc.length && `Başka mevzuattaki <strong>${fmt(inc.length)} atıf</strong> da bu kanunun artık var olmayan bir hükmünü gösteriyor.`].filter(Boolean).join(" ")}</p>`;
+       inc.length && `Başka mevzuattaki <strong>${fmt(inc.length)} atıf</strong> da bu kanunun artık var olmayan bir hükmünü gösteriyor.`].filter(Boolean).join(" ")}</p>
+       <p class="kc-warn">Bu liste otomatik taramadan çıkar ve hatalı olabilir. Bir bulguya dayanmadan önce hükmü resmî metinden doğrulayın.</p>`;
   $("#kbody").innerHTML = `<section class="kc-act" aria-labelledby="kc-law">
     <h2 class="kc-law" id="kc-law">${esc(name(i))}</h2>
     ${url ? `<p class="kc-src"><a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">Kanunun güncel metnini mevzuat.gov.tr'de açın</a></p>` : ""}
@@ -1095,11 +1113,17 @@ function kxOverview(d3){
   const ex = N.findIndex(n => n[0] === "K-657-5"), exF = (outF.get(ex) || []).find(f => f[1] === "madde 210/2");
   const m = D.meta;
   body.innerHTML = `<section class="kx-intro">
-      <h1>Kanunlardaki bozuk atıflar</h1>
+      <h1>Mevzuattaki bozuk atıfları bulun</h1>
       <p class="kx-what">Kanunlar birbirine atıf yapar: “… 209 uncu madde ile …”, “… 5510 sayılı Kanunun 4 üncü maddesi …” gibi. Atıf yapılan hüküm sonradan kaldırılır ya da Anayasa Mahkemesince iptal edilirse, atıf metinde olduğu gibi kalır ve artık var olmayan bir hükmü gösterir. Biz buna <strong>bozuk atıf</strong> diyoruz.</p>
       ${exF ? `<p class="kx-ex">Örnek, Devlet Memurları Kanunundan:</p><ul class="klist kx-exlist">${kFinding(ex, exF, ex)}</ul>` : ""}
-      <p class="kx-what">Bu sayfa, mevzuat.gov.tr'deki <b>${fmt(m.acts)}</b> kanun, KHK, Cumhurbaşkanlığı kararnamesi, tüzük ve yönetmeliği okudu. Aralarındaki <b>${fmt(m.cross_refs)}</b> atfı tek tek kontrol etti ve <strong>${fmt(m.broken)} bozuk atıf</strong> buldu. Her bulgu, atfın geçtiği metin ve atıf yapılan hükme ne olduğuyla birlikte gösteriliyor.</p>
-      <p class="kx-note">Bulgular otomatik taramadan çıkar ve hukuki görüş değildir. Kullanmadan önce mevzuat.gov.tr'deki metinle doğrulayın.</p>
+      <p class="kx-what">Bir bilgisayar programı mevzuat.gov.tr'deki <b>${fmt(m.acts)}</b> kanun, KHK, Cumhurbaşkanlığı kararnamesi, tüzük ve yönetmeliği okudu, aralarındaki <b>${fmt(m.cross_refs)}</b> atfı kontrol etti ve <strong>${fmt(m.broken)} olası bozuk atıf</strong> buldu. Her bulgu, atfın geçtiği metin ve atıf yapılan hükme ne olduğuyla birlikte gösteriliyor.</p>
+      <h2 class="kx-sub">Kimin işine yarar?</h2>
+      <ul class="kx-uses">
+        <li><b>Dilekçe, sözleşme ya da görüş yazarken:</b> dayandığınız hüküm başka bir maddeye gönderme yapıyorsa, o maddenin hâlâ yürürlükte olup olmadığını görmek için.</li>
+        <li><b>Mevzuat hazırlarken:</b> bir değişiklikten sonra metinde kalmış eski atıfları bulup düzeltmek için.</li>
+        <li><b>Araştırırken:</b> verinin tamamını Excel ya da veritabanı olarak indirip kendi incelemenizi yapmak için.</li>
+      </ul>
+      ${CAVEAT}
       <p class="kx-ways"><a class="kx-btn p" href="#kanun">Bir kanunu kontrol edin</a><a class="kx-btn" href="#kx-start">Konulara göre gezinin</a><a class="kx-btn" href="#indir">Veriyi indirin</a></p>
     </section>
     <h2 class="kx-h2" id="kx-start" tabindex="-1">Konulara göre gezinin</h2>
@@ -1252,8 +1276,8 @@ addEventListener("resize", () => { clearTimeout(kxTimer); kxTimer = setTimeout((
 // ---- Veriyi indir ---------------------------------------------------------------
 // The published page serves the Excel and zip files as artifact assets (/_blob/<id>);
 // a local build serves them from out/graph/indir/. Re-uploading assets changes these ids.
-const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/a971c7f43c8cac377359c80744596a81",
-  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/39f08544c71686bad76da041258fd6e8"};
+const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/1d653d8bd475c53ef2327868b86c5c48",
+  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/f9dc332c6f3f39c0eda330153b40904d"};
 const dlUrl = f => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !DL_ASSET[f] ? "indir/" + f : DL_ASSET[f];
 // Inside Claude the viewer grants no plain downloads: the file is fetched and handed to the
 // platform's save dialog. A local build keeps the ordinary link.
@@ -1280,6 +1304,10 @@ document.addEventListener("click", async e => {
       : code === "fetch" ? "Dosya alınamadı. Sayfayı yenileyip yeniden deneyin." : "İndirme şu an yapılamıyor.");
   }
 });
+// Shown on the home page and the downloads page: the results are machine-made and may be wrong.
+const CAVEAT = `<div class="caveat" role="note"><p class="caveat-h">Bu sonuçlar tamamen doğru olmayabilir</p>
+  <p>Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; çoğu bir hukukçu tarafından tek tek kontrol edilmedi. Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir. Bulguların ne kadarının doğru olduğu henüz ölçülmedi.</p>
+  <p>Kaynak olarak mevzuat.gov.tr'deki derlenmiş metinler kullanıldı; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir. Bu site hukuki görüş ya da tavsiye değildir. Bir bulguya dayanmadan önce ilgili hükmü resmî metinden doğrulayın.</p></div>`;
 function showIndir(){
   const m = D.meta, dl = m.downloads || {sizes: {}, rows: {}}, mb = b => b ? `${(b / 1048576).toLocaleString("tr-TR", {maximumFractionDigits: 1})} MB` : "";
   const day = new Date(m.as_of + "T12:00:00").toLocaleDateString("tr-TR", {day: "numeric", month: "long", year: "numeric"});
@@ -1287,7 +1315,8 @@ function showIndir(){
   const file = (title, text, fname, label, size, extra = "") => `<li class="kd-file"><div><h2>${title}</h2><p>${text}</p>${extra}</div>
     <div class="kd-get"><a class="kx-btn p" href="${fname === "graph.json" ? fname : dlUrl(fname)}" download="${fname}" data-save="${fname}">${label}</a><span aria-live="polite">${mb(size)}</span></div></li>`;
   $("#kd-body").innerHTML = `<h1>Veriyi indirin</h1>
-    <p class="lede">Haritadaki ve listelerdeki verinin tamamı indirilebilir. Kaynak, mevzuat.gov.tr'deki güncel metinler (${esc(day)} itibarıyla). Bu veri hukuki görüş değildir; bir bulguyu kullanmadan önce mevzuat.gov.tr'deki metinle doğrulayın.</p>
+    <p class="lede">Haritadaki ve listelerdeki verinin tamamı indirilebilir. Kaynak, mevzuat.gov.tr'deki güncel metinler (${esc(day)} itibarıyla).</p>
+    ${CAVEAT}
     <ul class="kd-list">
       ${file("Excel dosyası", "Hukukçular için. Her sayfa ayrı bir tablo: bozuk atıflar, mevzuat listesi, konular, mevzuat çiftleri arasındaki atıflar ve bütün tek tek atıflar. Excel, Numbers ya da Google E-Tablolar ile açılır; her sütun filtrelenebilir.",
         "trlaw-mevzuat-atiflari.xlsx", "Excel dosyasını indir", dl.sizes["trlaw-mevzuat-atiflari.xlsx"],

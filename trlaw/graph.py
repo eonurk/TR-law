@@ -159,6 +159,15 @@ def topics(ids: list[str], pair: Counter, in_acts: Counter) -> tuple[dict[str, i
     return of, out
 
 
+def fetched_on() -> str:
+    """The day the texts were downloaded: the newest file in data/raw (the build day if absent)."""
+    import datetime
+    import os
+    raw = ROOT / "data" / "raw"
+    stamps = [e.stat().st_mtime for d in os.scandir(raw) if d.is_dir() for e in os.scandir(d) if e.is_file()] if raw.is_dir() else []
+    return datetime.date.fromtimestamp(max(stamps)).isoformat() if stamps else datetime.date.today().isoformat()
+
+
 def build() -> dict:
     acts: dict[str, dict] = {}
     for t in TYPES[:-1]:
@@ -255,7 +264,7 @@ def build() -> dict:
             "kinds": {k: kinds[k] for k in KINDS},
             "by_type": dict(Counter(TYPES[n[1]] for n in nodes)), "regions": regions,
             "topics": [{"name": t["name"], "size": t["size"], "top": [ix[a] for a in t["top"]]} for t in topic_list],
-            "as_of": __import__("datetime").date.today().isoformat()}
+            "as_of": fetched_on()}
     return {"meta": meta, "types": TYPES, "kinds": KINDS, "nodes": nodes, "edges": out_edges,
             "findings": fnd, "outdated": old}
 
