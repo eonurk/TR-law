@@ -1325,8 +1325,7 @@ addEventListener("resize", () => { clearTimeout(kxTimer); kxTimer = setTimeout((
 // ---- Veriyi indir ---------------------------------------------------------------
 // The published page serves the Excel and zip files as artifact assets (/_blob/<id>);
 // a local build serves them from out/graph/indir/. Re-uploading assets changes these ids.
-const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/b8ac579b41f59b0b8eee6544255e0b19",
-  "trlaw-mevzuat-atiflari.sqlite.zip": "/_blob/a0f405d26060f5c257d41ac333776498"};
+const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/b8ac579b41f59b0b8eee6544255e0b19"};
 const dlUrl = f => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !DL_ASSET[f] ? "indir/" + f : DL_ASSET[f];
 // Inside Claude the viewer grants no plain downloads: the file is fetched and handed to the
 // platform's save dialog. A local build keeps the ordinary link.
@@ -1375,8 +1374,6 @@ function showIndir(){
       ${file("Excel dosyası", "Hukukçular için. Her sayfa ayrı bir tablo: bozuk atıflar, mevzuat listesi, konular, mevzuat çiftleri arasındaki atıflar ve bütün tek tek atıflar. Excel, Numbers ya da Google E-Tablolar ile açılır; her sütun filtrelenebilir.",
         "trlaw-mevzuat-atiflari.xlsx", "Excel dosyasını indir", dl.sizes["trlaw-mevzuat-atiflari.xlsx"],
         `<p class="soft">${fmt(r.bozuk_atiflar || m.broken)} bozuk atıf, ${fmt(r.mevzuat || m.acts)} mevzuat, ${fmt(r.atiflar || m.cross_refs)} atıf, ${fmt(r.konular || m.topics.length)} konu.</p>`)}
-      ${file("SQLite veritabanı", "Sorgu yazmak isteyenler için aynı tablolar tek bir veritabanında: <code>bozuk_atiflar</code>, <code>mevzuat</code>, <code>konular</code>, <code>atif_baglari</code>, <code>atiflar</code>. Zip içinde gelir; DB Browser for SQLite gibi bir programla açılır.",
-        "trlaw-mevzuat-atiflari.sqlite.zip", "Veritabanını indir", dl.sizes["trlaw-mevzuat-atiflari.sqlite.zip"])}
       ${file("Ham veri (JSON)", "Geliştiriciler için. Bu sayfanın kullandığı dosyanın kendisi: mevzuat, atıf bağları, bulgular ve konular.",
         "graph.json", "JSON dosyasını indir", dl.sizes["graph.json"])}
     </ul>
