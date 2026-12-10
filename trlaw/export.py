@@ -62,8 +62,10 @@ def mark_ai(d: dict) -> dict:
                 continue
             n["read"] += 1
             n[v["verdict"]] += 1
+            # "ar": the model's reason, for the Excel file the page builds in the browser.
+            f[11] = {**(f[11] or {}), "ar": v.get("reason", "")}
             if v["verdict"] in code:
-                f[11] = {**(f[11] or {}), "ai": code[v["verdict"]]}
+                f[11]["ai"] = code[v["verdict"]]
     return n
 
 

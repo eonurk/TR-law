@@ -1323,10 +1323,154 @@ let kxTimer;
 addEventListener("resize", () => { clearTimeout(kxTimer); kxTimer = setTimeout(() => { if (D && !$("#kesfet-mode").hidden && Math.abs($("#kx-map")?.clientWidth - kxW) > 40) showKesfet(location.hash.slice(1)); }, 200); });
 
 // ---- Veriyi indir ---------------------------------------------------------------
-// The published page serves the Excel and zip files as artifact assets (/_blob/<id>);
-// a local build serves them from out/graph/indir/. Re-uploading assets changes these ids.
-const DL_ASSET = {"trlaw-mevzuat-atiflari.xlsx": "/_blob/b8ac579b41f59b0b8eee6544255e0b19"};
-const dlUrl = f => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !DL_ASSET[f] ? "indir/" + f : DL_ASSET[f];
+// ---- Excel workbook, built in the browser from graph.json ---------------------
+// Same sheets and columns as trlaw/export.py writes locally. The published page
+// ships no binary file: the workbook is assembled here when the reader asks for it.
+const XL_TYPE = ["Kanun", "Kanun hükmünde kararname", "Cumhurbaşkanlığı kararnamesi", "Tüzük",
+  "Cumhurbaşkanlığı / Bakanlar Kurulu yönetmeliği", "Kurum ve kuruluş yönetmeliği", "Yürürlükten kalkmış kanun"];
+const XL_PROBLEM = {ref_to_repealed:"Mülga maddeye atıf", ref_to_repealed_fikra:"Mülga fıkraya atıf",
+  annulled:"AYM'nin iptal ettiği hükme atıf", ref_to_repealed_act:"Mülga kanuna atıf",
+  dangling_ref:"Var olmayan maddeye atıf", missing_fikra:"Var olmayan fıkraya atıf", missing_bent:"Var olmayan bende atıf",
+  ambiguous_same:"Belirsiz “aynı Kanun” atfı", old_act_name:"Eski kanun adıyla atıf", name_number_conflict:"Ad ile numara çelişiyor"};
+const XL_AI = {t: "Doğru ama tarihsel ya da kasıtlı", y: "Yanlış", e: "Emin değilim"};
+function xlTables(){
+  const N = D.nodes, topics = D.meta.topics, topic = n => n[15] >= 0 ? topics[n[15]].name : "";
+  const acts = N.map((n, i) => [n[0], XL_TYPE[n[1]], n[2], name(i), tcase(n[3]), topic(n), n[9], n[8], n[10], n[12], link(i)]);
+  const links = [], cites = [];
+  for (const [s, t, c, b, cl] of D.edges) {
+    if (s === t) continue;
+    links.push([N[s][0], name(s), N[t][0], name(t), c, b]);
+    for (const [a, z] of cl || []) cites.push([N[s][0], name(s), placeLong(a), N[t][0], name(t), placeLong(z)]);
+  }
+  const found = [];
+  for (const [i, rows] of Object.entries(D.findings)) {
+    const n = N[+i];
+    for (const f of rows) {
+      const [k, place, cited, tgt, tplace, author, authored, remover, removed, timeline, context] = f, ev = f[11] || {};
+      const target = tgt === +i ? "Aynı mevzuat" : tgt >= 0 ? name(tgt) : (ev.cited_name || "");
+      found.push([XL_PROBLEM[D.kinds[k]], name(+i), n[0], placeLong(place), cited, target, tgt >= 0 ? N[tgt][0] : "",
+        placeLong(tplace), actLabel(remover), trDate(removed), actLabel(author), trDate(authored),
+        timeline === "born_broken" ? "Yazıldığında da geçersizdi" : "", context, topic(n), link(+i),
+        ev.ai ? XL_AI[ev.ai] : "ar" in ev ? "Doğru" : "", ev.ar || ""]);
+    }
+  }
+  found.sort((a, b) => a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : a[3] < b[3] ? -1 : a[3] > b[3] ? 1 : 0);
+  const tops = topics.map((t, k) => [t.name, t.size, N.reduce((x, n) => x + (n[15] === k ? n[10] : 0), 0),
+    t.top.slice(0, 5).map(j => name(j)).join("; ")]);
+  return [
+    ["Bozuk atıflar", ["Sorun", "Atfın geçtiği mevzuat", "Mevzuat kimliği", "Atfın yeri", "Atıf ifadesi",
+      "Atıf yapılan mevzuat", "Atıf yapılan mevzuat kimliği", "Atıf yapılan hüküm", "Hükmü kaldıran", "Kaldırılma tarihi",
+      "Atfı metne getiren", "Getirilme tarihi", "Not", "Metinden alıntı", "Konu", "mevzuat.gov.tr bağlantısı",
+      "Yapay zekâ okuması", "Yapay zekâ gerekçesi (İngilizce)"], found],
+    ["Mevzuat", ["Kimlik", "Tür", "Numara", "Kısa ad", "Tam ad", "Konu", "Atıf yaptığı mevzuat sayısı",
+      "Ona atıf yapan mevzuat sayısı", "Metnindeki bozuk atıf", "Ona yapılan bozuk atıf", "mevzuat.gov.tr bağlantısı"], acts],
+    ["Konular", ["Konu", "Mevzuat sayısı", "Bozuk atıf", "Öne çıkan mevzuat"], tops],
+    ["Atıf bağları", ["Atıf yapan kimlik", "Atıf yapan", "Atıf yapılan kimlik", "Atıf yapılan", "Atıf sayısı", "Bozuk atıf sayısı"], links],
+    ["Tüm atıflar", ["Atıf yapan kimlik", "Atıf yapan", "Atfın yeri", "Atıf yapılan kimlik", "Atıf yapılan", "Atıf yapılan hüküm"], cites],
+  ];
+}
+function xlReadme(){
+  const m = D.meta, ai = m.ai || {}, n = x => fmt(x), [y, mo, d] = String(m.as_of).split("-");
+  return [
+    ["Mevzuat Atıf Kontrolü: Türk mevzuatında atıflar ve bozuk atıflar", 2],
+    [`Kaynak: mevzuat.gov.tr'deki güncel metinler, ${d}.${mo}.${y} itibarıyla. Kaynak kodu ve yöntem: https://github.com/eonurk/TR-law`, 0],
+    ["", 0],
+    ["Önemli: bu sonuçlar tamamen doğru olmayabilir", 3],
+    ["Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; bir hukukçu tarafından tek tek kontrol edilmedi.", 0],
+    ["Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir.", 0],
+    ...(ai.read ? [
+      [`Her bulgu ayrıca yapay zekâ modellerince (Claude) kaynak metinle karşılaştırıldı. ${n(ai.read)} bulgudan ${n(ai.yanlis)} tanesi hatalı bulundu; yüzde ${Math.round(100 * ai.tarihsel / ai.read)} kadarı da bilerek yapılmış atıf sayıldı (ör. geçiş hükmünün eski kanuna atfı), bunlar düzeltme gerektirmeyebilir.`, 0],
+      ["Modelin her bulgu için kararı ve gerekçesi Bozuk atıflar sayfasının son iki sütunundadır. Bu, bir hukukçu kontrolü değildir.", 0]] : []),
+    ["Tarama kanunları, KHK'leri, Cumhurbaşkanlığı kararnamelerini, tüzükleri ve yönetmelikleri kapsar; tebliğler, genelgeler, Cumhurbaşkanı kararları ve milletlerarası andlaşmalar kapsam dışındadır.", 0],
+    ["mevzuat.gov.tr'deki metinler derlenmiş metinlerdir; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir.", 0],
+    ["Bu dosya hukuki görüş ya da tavsiye değildir. Bir bulguya dayanmadan önce ilgili hükmü resmî metinden doğrulayın.", 0],
+    ["Mevzuat Atıf Kontrolü bağımsız bir projedir; mevzuat.gov.tr, Cumhurbaşkanlığı ya da herhangi bir kamu kurumuyla bağlantısı yoktur.", 0],
+    ["", 0],
+    ["Sayfalar", 3],
+    ["Bozuk atıflar: mülga, iptal edilmiş ya da hiç var olmayan bir hükme yapılan her atıf, satır satır.", 0],
+    ["Mevzuat: taranan her kanun, KHK, CBK, tüzük ve yönetmelik; atıf ve bozuk atıf sayılarıyla.", 0],
+    ["Konular: birbirine sık atıf yapan mevzuatın oluşturduğu konu grupları.", 0],
+    ["Atıf bağları: iki mevzuat arasındaki atıfların toplamı (bir satır = bir mevzuat çifti).", 0],
+    ["Tüm atıflar: mevzuat arasındaki her tek atıf, maddesiyle.", 0],
+    ["", 0],
+    ["Okurken", 3],
+    ["Fıkra numaraları paragraf sırasıyla sayılır. Harfli bölümlere ayrılmış uzun maddelerde 12'den büyük numaralar \"paragraf\" olarak yazıldı.", 0],
+    ["Konu adları, her grubun içindeki temel kanuna göre verildi.", 0],
+  ];
+}
+const xlEsc = v => String(v).slice(0, 32767).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F￾￿]/g, "")
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const xlCol = j => { let s = ""; for (j++; j; j = Math.floor((j - 1) / 26)) s = String.fromCharCode(65 + (j - 1) % 26) + s; return s; };
+function xlCell(v, ref, style){
+  if (v === null || v === undefined || v === "") return "";
+  const st = style ? ` s="${style}"` : "";
+  return typeof v === "number" && isFinite(v) ? `<c r="${ref}"${st}><v>${v}</v></c>`
+    : `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xlEsc(v)}</t></is></c>`;
+}
+const XL_NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+function xlSheet(head, rows){
+  const width = head.map((h, j) => {
+    const sample = rows.slice(0, 300).map(r => String(r[j] ?? "").length).sort((a, b) => a - b);
+    return Math.max(12, Math.min(60, Math.max(h.length, sample.length ? sample[Math.floor(sample.length * .9)] : 0) + 2));
+  });
+  const out = [`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${XL_NS}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>`,
+    width.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join(""), "</cols><sheetData>",
+    `<row r="1">${head.map((h, j) => xlCell(h, xlCol(j) + 1, 1)).join("")}</row>`];
+  rows.forEach((r, i) => out.push(`<row r="${i + 2}">${r.map((v, j) => xlCell(v, xlCol(j) + (i + 2))).join("")}</row>`));
+  out.push(`</sheetData><autoFilter ref="A1:${xlCol(head.length - 1)}${rows.length + 1}"/></worksheet>`);
+  return out.join("");
+}
+const xlCrcTable = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function xlCrc(b){ let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = xlCrcTable[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+async function xlDeflate(b){
+  if (typeof CompressionStream !== "function") return null;
+  try { return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); }
+  catch { return null; }
+}
+// A plain zip writer: deflate where the browser can, stored otherwise.
+async function xlZip(files){
+  const enc = new TextEncoder(), parts = [], central = [];
+  let off = 0;
+  const dt = new Date(), time = (dt.getHours() << 11) | (dt.getMinutes() << 5) | (dt.getSeconds() >> 1);
+  const date = ((dt.getFullYear() - 1980) << 9) | ((dt.getMonth() + 1) << 5) | dt.getDate();
+  for (const [path, text] of files) {
+    const nm = enc.encode(path), raw = enc.encode(text), crc = xlCrc(raw), z = await xlDeflate(raw);
+    const body = z || raw, method = z ? 8 : 0;
+    const h = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, method, 2], [10, time, 2], [12, date, 2], [14, crc, 4],
+     [18, body.length, 4], [22, raw.length, 4], [26, nm.length, 2], [28, 0, 2]].forEach(([o, v, n]) => n === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
+    const c = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, method, 2], [12, time, 2], [14, date, 2], [16, crc, 4],
+     [20, body.length, 4], [24, raw.length, 4], [28, nm.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, off, 4]]
+      .forEach(([o, v, n]) => n === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+    parts.push(h, nm, body); central.push(c, nm);
+    off += 30 + nm.length + body.length;
+  }
+  const size = central.reduce((t, p) => t + p.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, files.length, 2], [10, files.length, 2], [12, size, 4], [16, off, 4], [20, 0, 2]]
+    .forEach(([o, v, n]) => n === 4 ? e.setUint32(o, v, true) : e.setUint16(o, v, true));
+  return new Blob([...parts, ...central, e], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+async function buildXlsx(){
+  const sheets = xlTables(), x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const readme = `${x}<worksheet ${XL_NS}><cols><col min="1" max="1" width="120" customWidth="1"/></cols><sheetData>${
+    xlReadme().map(([t, st], i) => `<row r="${i + 1}">${xlCell(t, "A" + (i + 1), st)}</row>`).join("")}</sheetData></worksheet>`;
+  const names = ["Okuyun", ...sheets.map(s => s[0])];
+  const files = [
+    ["[Content_Types].xml", `${x}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${
+      names.map((_, k) => `<Override PartName="/xl/worksheets/sheet${k + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+    ["_rels/.rels", `${x}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `${x}<workbook ${XL_NS} ${R}><sheets>${names.map((n, k) => `<sheet name="${xlEsc(n)}" sheetId="${k + 1}" r:id="rId${k + 1}"/>`).join("")}</sheets><definedNames>${
+      sheets.map(([n, h, rows], k) => `<definedName name="_xlnm._FilterDatabase" localSheetId="${k + 1}" hidden="1">'${xlEsc(n)}'!$A$1:$${xlCol(h.length - 1)}$${rows.length + 1}</definedName>`).join("")}</definedNames></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `${x}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${
+      names.map((_, k) => `<Relationship Id="rId${k + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${k + 1}.xml"/>`).join("")}<Relationship Id="rId${names.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", `${x}<styleSheet ${XL_NS}><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ["xl/worksheets/sheet1.xml", readme],
+    ...sheets.map(([, h, rows], k) => [`xl/worksheets/sheet${k + 2}.xml`, xlSheet(h, rows)]),
+  ];
+  return xlZip(files);
+}
 // Inside Claude the viewer grants no plain downloads: the file is fetched and handed to the
 // platform's save dialog. A local build keeps the ordinary link.
 const isLocal = () => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -1334,23 +1478,30 @@ let dlNs;
 const downloadsNs = () => dlNs ||= (typeof window.claude?.use === "function" ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null));
 document.addEventListener("click", async e => {
   const a = e.target.closest("[data-save]");
-  if (!a || isLocal()) return;
+  if (!a || (isLocal() && !a.dataset.build)) return;
   e.preventDefault();
-  const note = a.nextElementSibling, was = note.textContent, say = t => { note.textContent = t; };
-  const ns = await downloadsNs();
-  if (!ns) { say("Bu görünümde indirme yapılamıyor. Sayfayı claude.ai'de açın."); return; }
+  if (a.dataset.busy) return;
+  const note = a.nextElementSibling, was = note.dataset.was ??= note.textContent, say = t => { note.textContent = t; };
+  const ns = isLocal() ? null : await downloadsNs();
+  if (!isLocal() && !ns) { say("Bu görünümde indirme yapılamıyor. Sayfayı claude.ai'de açın."); return; }
   say("Dosya hazırlanıyor…");
+  a.dataset.busy = "1";
   try {
-    const r = await fetch(a.getAttribute("href"));
-    if (!r.ok) throw {code: "fetch"};
-    await ns.save({filename: a.dataset.save, data: await r.blob()});
+    let blob;
+    if (a.dataset.build) { await new Promise(r => setTimeout(r, 30)); blob = await buildXlsx(); }
+    else { const r = await fetch(a.getAttribute("href")); if (!r.ok) throw {code: "fetch"}; blob = await r.blob(); }
+    if (ns) await ns.save({filename: a.dataset.save, data: blob});
+    else {
+      const u = URL.createObjectURL(blob), t = Object.assign(document.createElement("a"), {href: u, download: a.dataset.save});
+      document.body.append(t); t.click(); t.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000);
+    }
     say(`İndirildi. ${was}`);
   } catch (err) {
     const code = err?.code;
     say(code === "declined" ? was : code === "rate_limited" ? "Açık bir indirme penceresi var; onu kapatıp yeniden deneyin."
       : code === "host_unavailable" ? "Bu uygulama dosya kaydedemiyor. Sayfayı bir tarayıcıda açın."
       : code === "fetch" ? "Dosya alınamadı. Sayfayı yenileyip yeniden deneyin." : "İndirme şu an yapılamıyor.");
-  }
+  } finally { delete a.dataset.busy; }
 });
 // Shown on the home page and the downloads page: the results are machine-made and may be wrong.
 function caveat(){
@@ -1366,7 +1517,7 @@ function showIndir(){
   const day = new Date(m.as_of + "T12:00:00").toLocaleDateString("tr-TR", {day: "numeric", month: "long", year: "numeric"});
   const r = dl.rows || {};
   const file = (title, text, fname, label, size, extra = "") => `<li class="kd-file"><div><h2>${title}</h2><p>${text}</p>${extra}</div>
-    <div class="kd-get"><a class="kx-btn p" href="${fname === "graph.json" ? fname : dlUrl(fname)}" download="${fname}" data-save="${fname}">${label}</a><span aria-live="polite">${mb(size)}</span></div></li>`;
+    <div class="kd-get"><a class="kx-btn p" href="${fname === "graph.json" ? fname : "#indir"}" ${fname === "graph.json" ? `download="${fname}"` : `data-build="xlsx"`} data-save="${fname}">${label}</a><span aria-live="polite">${mb(size)}</span></div></li>`;
   $("#kd-body").innerHTML = `<h1>Veriyi indirin</h1>
     <p class="lede">Haritadaki ve listelerdeki verinin tamamı indirilebilir. Kaynak, mevzuat.gov.tr'deki güncel metinler (${esc(day)} itibarıyla).</p>
     ${caveat()}
