@@ -222,6 +222,22 @@ footer p{margin:0 0 4px;max-width:90ch}
 .kc-picks{margin:14px 0 0;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 18px}
 .kc-picks button{font:inherit;background:none;border:0;padding:4px 0;color:var(--paper-ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--hair);text-decoration-thickness:2px;text-underline-offset:4px;min-height:32px}
 .kc-picks button:hover,.kc-picks button:focus-visible{text-decoration-color:var(--blue)}
+.kc-prof{margin-top:36px}
+.kc-prof h2{font-size:20px;font-weight:700;margin:0}
+.kc-prof>p{margin:4px 0 0;color:var(--soft);font-size:15.5px;max-width:62ch}
+.kp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.kp-tabs button{font:inherit;font-size:14.5px;padding:6px 12px;min-height:36px;border:1px solid var(--hair);border-radius:999px;background:none;color:var(--paper-ink);cursor:pointer}
+.kp-tabs button:hover{border-color:var(--soft)}
+.kp-tabs button[aria-pressed=true]{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--bg, #fff)}
+.kp-tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.kp-list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--hair);max-width:720px}
+.kp-list li{border-bottom:1px solid var(--hair)}
+.kp-list button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;padding:11px 2px;cursor:pointer;font-size:16px}
+.kp-list button:hover .kp-n,.kp-list button:focus-visible .kp-n{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:4px}
+.kp-list button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.kp-c{flex:none;font-size:14.5px;color:var(--soft);text-align:right}
+.kp-c strong{color:var(--pen);font-weight:600}
+@media (max-width:560px){.kp-list button{flex-direction:column;gap:2px}.kp-c{text-align:left}}
 .kc-act{margin-top:clamp(40px,6vw,64px);padding-top:28px;border-top:2px solid var(--paper-ink)}
 .kc-law{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .kc-src{margin:8px 0 0;font-size:15px}
@@ -274,10 +290,13 @@ footer p{margin:0 0 4px;max-width:90ch}
 .kx-uses{list-style:none;margin:0 0 26px;padding:0;max-width:62ch}
 .kx-uses li{padding:10px 0;border-top:1px solid var(--hair);font-size:16.5px;line-height:1.55}
 .kx-uses li:last-child{border-bottom:1px solid var(--hair)}
-.caveat{border:1.5px solid var(--pen);border-radius:8px;padding:16px 18px;margin:8px 0 6px;max-width:66ch;background:var(--pen-wash)}
-.caveat p{margin:0 0 8px;font-size:15.5px;line-height:1.55}
-.caveat p:last-child{margin:0}
-.caveat .caveat-h{font-weight:700;color:var(--pen);font-size:16.5px}
+.caveat{border-left:3px solid var(--pen);padding:2px 0 2px 14px;margin:8px 0 6px;max-width:66ch;font-size:15px;line-height:1.55}
+.caveat p{margin:0}
+.caveat b{color:var(--pen)}
+.caveat details{margin-top:4px;color:var(--soft)}
+.caveat summary{cursor:pointer;color:var(--paper-ink);text-decoration:underline;text-decoration-color:var(--hair);text-decoration-thickness:2px;text-underline-offset:4px;width:max-content;max-width:100%;min-height:28px;padding:2px 0}
+.caveat summary:hover,.caveat summary:focus-visible{text-decoration-color:var(--blue)}
+.caveat details p{margin:8px 0 0}
 .kd .caveat{margin:20px 0 8px}
 .kc-warn{margin:6px 0 0;font-size:14.5px;color:var(--soft)}
 .site-foot{padding-top:24px;padding-bottom:40px;border-top:1px solid var(--hair);max-width:none}
@@ -386,6 +405,12 @@ svg.hl .an{opacity:.25}svg.hl .an.on{opacity:1}
     <ul id="kres"></ul>
     <div class="kc-picks" id="kpicks">Sık bakılanlar:</div>
   </div>
+  <section class="kc-prof" id="kprof" aria-labelledby="kprof-h">
+    <h2 id="kprof-h">Mesleğinize göre temel kanunlar</h2>
+    <p>Alanınızı seçin; o alanın temel kanunlarını ve her birinde kaç bozuk atıf bulunduğunu görün.</p>
+    <div class="kp-tabs" role="group" aria-label="Meslek" id="kp-tabs"></div>
+    <ul class="kp-list" id="kp-list"></ul>
+  </section>
   <div id="kbody"><p class="kc-ok">Yükleniyor…</p></div>
 </main>
 
@@ -1316,10 +1341,11 @@ document.addEventListener("click", async e => {
 // Shown on the home page and the downloads page: the results are machine-made and may be wrong.
 function caveat(){
   const ai = D?.meta?.ai || {}, pct = ai.read ? Math.round(100 * ai.tarihsel / ai.read) : 0;
-  const read = ai.read ? ` Her bulgu ayrıca yapay zekâ modellerince (Claude) kaynak metinle karşılaştırıldı: ${fmt(ai.read)} bulgudan ${fmt(ai.yanlis)} tanesi hatalı bulundu; yüzde ${pct} kadarı da bilerek yapılmış atıf sayıldı (ör. geçiş hükmünün eski kanuna atfı), bunlar düzeltme gerektirmeyebilir. Modelin kuşku duyduğu bulguların altında “Yapay zekâ okuması” notu var. Bu bir hukukçu kontrolü değildir.` : "";
-  return `<div class="caveat" role="note"><p class="caveat-h">Bu sonuçlar tamamen doğru olmayabilir</p>
-  <p>Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; bir hukukçu tarafından tek tek kontrol edilmedi. Bazı bulgular yanlış olabilir, bazı bozuk atıflar da gözden kaçmış olabilir.${read}</p>
-  <p>Tarama kanunları, KHK'leri, Cumhurbaşkanlığı kararnamelerini, tüzükleri ve yönetmelikleri kapsar; tebliğler, genelgeler, Cumhurbaşkanı kararları ve milletlerarası andlaşmalar kapsam dışındadır. Kaynak olarak mevzuat.gov.tr'deki derlenmiş metinler kullanıldı; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir. Bu site hukuki görüş ya da tavsiye değildir. Bir bulguya dayanmadan önce ilgili hükmü resmî metinden doğrulayın.</p></div>`;
+  const read = ai.read ? `<p>Her bulgu ayrıca yapay zekâ modellerince (Claude) kaynak metinle karşılaştırıldı: ${fmt(ai.read)} bulgudan ${fmt(ai.yanlis)} tanesi hatalı bulundu; yüzde ${pct} kadarı da bilerek yapılmış atıf sayıldı (ör. geçiş hükmünün eski kanuna atfı), bunlar düzeltme gerektirmeyebilir. Modelin kuşku duyduğu bulguların altında “Yapay zekâ okuması” notu var. Bu, bir hukukçu kontrolü değildir.</p>` : "";
+  return `<div class="caveat" role="note"><p><b>Otomatik taramadır, hatalı bulgu olabilir.</b> Bir bulguya dayanmadan önce hükmü resmî metinden doğrulayın.</p>
+  <details><summary>Ne kadar güvenilir, neleri kapsıyor?</summary>
+  <p>Bulgular bir bilgisayar programının mevzuat metinlerini otomatik taramasıyla çıkarıldı; bir hukukçu tarafından tek tek kontrol edilmedi. Bazı bozuk atıflar gözden kaçmış da olabilir.</p>${read}
+  <p>Tarama kanunları, KHK'leri, Cumhurbaşkanlığı kararnamelerini, tüzükleri ve yönetmelikleri kapsar; tebliğler, genelgeler, Cumhurbaşkanı kararları ve milletlerarası andlaşmalar kapsam dışındadır. Kaynak, mevzuat.gov.tr'deki derlenmiş metinlerdir; bağlayıcı olan, Resmî Gazete'de yayımlanan metindir. Bu site hukuki görüş ya da tavsiye değildir.</p></details></div>`;
 }
 function showIndir(){
   const m = D.meta, dl = m.downloads || {sizes: {}, rows: {}}, mb = b => b ? `${(b / 1048576).toLocaleString("tr-TR", {maximumFractionDigits: 1})} MB` : "";
@@ -1340,7 +1366,7 @@ function showIndir(){
         "graph.json", "JSON dosyasını indir", dl.sizes["graph.json"])}
     </ul>
     <section class="kd-sec"><h2>Excel'deki sayfalar</h2><ul class="kx-list kd-cols">
-      <li><b>Bozuk atıflar</b><span>Sorun, atfın geçtiği mevzuat ve yeri, atıf ifadesi, atıf yapılan hüküm, hükmü kaldıran ve tarihi, atfı metne getiren ve tarihi, metinden alıntı, mevzuat.gov.tr bağlantısı.</span></li>
+      <li><b>Bozuk atıflar</b><span>Sorun, atfın geçtiği mevzuat ve yeri, atıf ifadesi, atıf yapılan hüküm, hükmü kaldıran ve tarihi, atfı metne getiren ve tarihi, metinden alıntı, mevzuat.gov.tr bağlantısı, yapay zekâ okuması ve gerekçesi.</span></li>
       <li><b>Mevzuat</b><span>Her kanun, KHK, CBK, tüzük ve yönetmelik: türü, numarası, adı, konusu, atıf sayıları ve bozuk atıf sayıları.</span></li>
       <li><b>Konular</b><span>Konu adı, içindeki mevzuat sayısı, bozuk atıf sayısı ve öne çıkan mevzuat.</span></li>
       <li><b>Atıf bağları</b><span>İki mevzuat arasındaki atıfların toplamı ve bunların kaçının bozuk olduğu.</span></li>
@@ -1375,6 +1401,36 @@ function route(){
   location.replace(act ? "#kanun/" + act : "#");
 }
 
+// Core laws per profession, by act id. Kept short on purpose: the laws a
+// practitioner in that field cites every week.
+const PROFS = [
+  ["Avukatlar", ["K-2709-5", "K-6100-5", "K-5271-5", "K-5237-5", "K-2004-3", "K-2577-5", "K-4721-5", "K-6098-5", "K-5326-5", "K-1136-5"]],
+  ["Mali müşavirler ve muhasebeciler", ["K-213-4", "K-193-4", "K-5520-5", "K-3065-5", "K-6183-3", "K-488-5", "K-492-5", "K-6102-5", "K-3568-5"]],
+  ["İnsan kaynakları ve iş hukuku", ["K-4857-5", "K-5510-5", "K-6331-5", "K-6356-5", "K-4447-5", "K-7036-5", "K-5953-3"]],
+  ["Kamu personeli", ["K-657-5", "KHK-375-5", "K-5434-3", "K-4688-5", "K-6245-3", "K-2914-5"]],
+  ["Kamu ihalesi ve kamu maliyesi", ["K-4734-5", "K-4735-5", "K-5018-5", "K-2886-5", "K-6085-5"]],
+  ["İmar, inşaat ve tapu", ["K-3194-5", "K-634-5", "K-2942-5", "K-6306-5", "K-4708-5", "K-3402-5", "K-2644-3", "K-3621-5", "K-2863-5"]],
+  ["Sağlık", ["K-1219-3", "K-3359-5", "K-1593-3", "K-6197-3", "K-1262-3", "K-5258-5", "K-6283-3"]],
+  ["Ticaret, bankacılık ve finans", ["K-6102-5", "K-5411-5", "K-6362-5", "K-6502-5", "K-4054-5", "K-5941-5", "K-5464-5", "K-6493-5"]],
+  ["Eğitim", ["K-1739-5", "K-2547-5", "K-222-4", "K-5580-5", "K-2914-5"]],
+  ["Enerji, çevre ve maden", ["K-2872-5", "K-6446-5", "K-4646-5", "K-5346-5", "K-3213-5", "K-5627-5"]],
+  ["Ulaştırma", ["K-2918-5", "K-4925-5", "K-2920-5", "K-618-3"]],
+  ["Belediyeler", ["K-5393-5", "K-5216-5", "K-5302-5", "K-2464-5", "K-3194-5"]],
+  ["Tarım, orman ve hayvancılık", ["K-5488-5", "K-5996-5", "K-5403-5", "K-6831-3", "K-1380-5"]],
+];
+let kProf = 0;
+function showProf(){
+  const ix = new Map(N.map((n, i) => [n[0], i]));
+  $("#kp-tabs").innerHTML = PROFS.map(([t], k) => `<button type="button" data-prof="${k}" aria-pressed="${k === kProf}">${esc(t)}</button>`).join("");
+  $("#kp-list").innerHTML = PROFS[kProf][1].map(id => ix.get(id)).filter(i => i !== undefined).map(i => {
+    const own = N[i][10], inc = N[i][12];
+    const c = own || inc
+      ? [own && `metninde <strong>${fmt(own)}</strong>`, inc && `başka metinlerden <strong>${fmt(inc)}</strong>`].filter(Boolean).join(", ") + " bozuk atıf"
+      : "bozuk atıf bulunmadı";
+    return `<li><button type="button" data-kanun="${i}"><span class="kp-n">${esc(name(i))}</span><span class="kp-c">${c}</span></button></li>`;
+  }).join("");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-prof]"); if (b && D) { kProf = +b.dataset.prof; showProf(); } });
 load().then(d => {
   D = d;
   N = d.nodes;
@@ -1382,6 +1438,7 @@ load().then(d => {
   indexFindings();
   $("#kpicks").insertAdjacentHTML("beforeend", PICKS.map(id => N.findIndex(n => n[0] === id)).filter(i => i >= 0)
     .map(i => `<button type="button" data-kanun="${i}">${esc(PICK_LABEL[N[i][0]] || short(i))}</button>`).join(""));
+  showProf();
   route();
   addEventListener("hashchange", route);
 }).catch(() => { $("#kx-body").textContent = $("#kbody").textContent = "Veri yüklenemedi. Sayfayı yenileyin."; });
